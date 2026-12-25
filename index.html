@@ -71,19 +71,52 @@ select{background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:1
 #mapBox iframe{width:100%;height:100%;border:0}
 .starlink{margin-top:12px;font-size:14px}
 .starlink table{font-size:13px;margin-top:8px}
+.dailybtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.dailybtns button{min-height:48px;padding:10px 20px;border-radius:12px;cursor:pointer;font-weight:700}
+#copyDailyBtn{border:0;background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f}
+#resetDailyBtn{background:#04182b;color:#bfe9e2;border:1px solid #1c5a72}
+#copyDailyStatus{font-size:13px;color:#9fc6c9;line-height:1.6;flex:1 1 200px}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.score{background:#08233c;border:1px solid #16465e;border-radius:14px;padding:14px}
+.score h3{margin:0;font-size:17px;color:#7ef0c9}.score .num{font-size:34px;font-weight:800;color:#fff;float:right;line-height:1}
+.score p{clear:both;margin:8px 0 0;font-size:13px;color:#9fc6c9;line-height:1.7}
+.checklist{display:grid;gap:8px;margin-top:12px}
+.checkitem{display:flex;gap:12px;align-items:flex-start;background:#08233c;border:1px solid #16465e;border-radius:14px;padding:13px;cursor:pointer;line-height:1.65}
+.checkitem.now{border-color:#ffc46b;box-shadow:0 0 0 1px #ffc46b66}
+.checkitem input{width:24px;height:24px;min-height:24px;margin-top:2px;accent-color:#2ee6a8;flex:0 0 auto;cursor:pointer}
+.checkitem .when{flex:0 0 92px;color:#7ef0c9;font-size:13px;line-height:1.6}
+.checkitem .when b{display:block;color:#fff;font-size:15px}
+.checkitem .what{flex:1;min-width:0}.checkitem .what b{font-size:16px}
+.checkitem .what p{margin:3px 0 0;color:#9fc6c9;font-size:14px}
+.checkitem.done{opacity:.62}.checkitem.done .what b{text-decoration:line-through}
+.nowtag{display:inline-block;font-size:12px;color:#03251f;background:#ffc46b;border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:700;vertical-align:2px}
+#dailyText{white-space:pre-wrap;word-break:break-word;background:#04182b;border:1px solid #16465e;border-radius:14px;padding:14px;font-size:14px;line-height:1.75;color:#d9fff2;font-family:inherit;margin:12px 0 0}
 @media(max-width:760px){.gpsnet{grid-template-columns:1fr}}
+@media(max-width:560px){.checkitem .when{flex-basis:70px}.checkitem{gap:9px;padding:11px}}
+#satMap{height:360px;border-radius:14px;overflow:hidden;border:1px solid #16465e;background:#04182b;margin-top:10px;z-index:0}
+.leaflet-container{font:inherit}
+.flightrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 0;border-bottom:1px solid #12384a;font-size:14px;line-height:1.6}
+.flightrow b{color:#7ef0c9;font-size:15px}.flightrow span{color:#9fc6c9}
+.plane-icon{background:transparent;border:0;color:#ffc46b;font-size:20px;text-shadow:0 0 4px #000;text-align:center;line-height:1}
+.rtbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.rtbtns button{min-height:44px;padding:9px 18px;border-radius:12px;cursor:pointer;font-weight:700;background:#04182b;color:#bfe9e2;border:1px solid #1c5a72}
+.rtbtns button.on{background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;border-color:transparent}
+.rtbtns select{min-height:44px}
+.rtbtns .note{flex:1 1 220px;margin:0}
 .wxnow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.wxnow .t{font-size:54px;font-weight:800;color:#fff}
-.hourly{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:12px}.hourly div,.day{background:#08233c;border:1px solid #16465e;border-radius:12px;padding:9px;font-size:13px;line-height:1.6}
+.hourly{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:12px}
+.hourly div{transition:border-color .3s,background .3s}.hourly div.playing{border-color:#ffc46b;background:#2c2410;box-shadow:0 0 0 1px #ffc46b88}
+#wxPlayBtn{min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid #1c5a72;background:#08233c;color:#bfe9e2;cursor:pointer;font-weight:700;margin-left:10px;vertical-align:2px}.hourly div,.day{background:#08233c;border:1px solid #16465e;border-radius:12px;padding:9px;font-size:13px;line-height:1.6}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
 .note{font-size:13px;color:#8fb6bc;line-height:1.7}.err{color:#ffc46b}
 footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-width:1080px;margin:auto}
 @media(max-width:560px){.hero h1{font-size:28px}section{padding:16px 12px}.grid{grid-template-columns:1fr 1fr}th:nth-child(4),td:nth-child(4){display:none}}
 </style></head><body>
 <header class="hero"><h1>抗衰老<span>空间</span></h1>
-<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气。一个页面，全部可调参数模拟。</p>
+<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气。一个页面，全部可调参数模拟。</p>
 <div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
 <nav>
-<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#gpsnet">GPS·星链</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
+<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·卫星航班</a><a href="#gpsnet">GPS·星链</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
 </nav><main>
 
 <section id="hallmarks"><h2><i>01</i> 十二衰老标志</h2><p class="sub">López-Otín 等《Cell》2023 框架。拖动年龄，看各标志模拟负荷；点任意一张卡看干预杠杆。<span class="badge sim">测试数据（模拟）</span></p>
@@ -153,6 +186,52 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <div id="wx"><p class="note">正在获取实时预报…</p></div>
 <h3 id="ziwuTitle" style="margin:20px 0 8px">子午流注 · 十二时辰</h3><div id="ziwu"></div></section>
 
+<section id="daily"><h2><i>今日</i> 当天饮食起居 · 天时地利人和</h2><p class="sub">天时（节气 · 五运六气 · 子午流注 · 当天天气寒热燥湿）× 地利（定位城市纬度、海拔、湿度、光照）× 人和（你的状态）三者综合，生成今日三餐、饮水、运动、午休、泡脚、睡眠、穿衣与禁忌。调下面的人和滑杆，或切换上方城市，建议实时更新。健脾养菌思路，食材茶饮仅作日常参考，不开药方、不给剂量，非医疗建议。<span class="badge">天气为真实预报</span> <span class="badge sim">节气/运气/流注为传统理论参考</span></p>
+<div class="ctrl">
+<label>昨夜睡眠质量 <output id="rSleepOut"></output><input type="range" id="rSleep" min="0" max="100" value="65"></label>
+<label>今日精力 <output id="rEnergyOut"></output><input type="range" id="rEnergy" min="0" max="100" value="60"></label>
+<label>今日心情 <output id="rMoodOut"></output><input type="range" id="rMood" min="0" max="100" value="65"></label>
+<label>计划运动量 <output id="rExOut"></output><input type="range" id="rEx" min="0" max="100" value="50"></label>
+<label>脾胃倾向 <select id="rGut" style="width:100%;margin-top:6px"><option value="cold">怕冷 · 吃凉易不适</option><option value="mid" selected>平和</option><option value="hot">易上火 · 口干烦热</option></select></label>
+</div>
+<div id="dailyBody"><p class="note">正在结合当天天气生成今日饮食起居…</p></div>
+<div class="dailybtns"><button id="copyDailyBtn" type="button">生成今日清单并复制</button><button id="resetDailyBtn" type="button">重置今日打卡</button><span id="copyDailyStatus">打卡进度保存在本机浏览器（按当天日期），明天自动换新清单；清单复制后可粘贴到微信等任意地方。</span></div>
+<pre id="dailyText" hidden></pre>
+</section>
+
+<section id="magsat"><h2><i>实时</i> 磁场变化 · 卫星图 · 航空飞行 · 动态轨迹</h2><p class="sub">地磁 Kp 与太阳风来自 NOAA SWPC 公开接口，附近航班来自 OpenSky Network，卫星底图为 Esri World Imagery，均为打开页面时实时获取（免 key）。GPS 轨迹、航班航迹、Kp 曲线与天气按下方间隔自动刷新；各数据源本身有数分钟到数十分钟延迟，下方逐项标注。</p>
+<div class="rtbtns"><label style="font-size:14px;color:#bfe9e2">自动刷新间隔
+<select id="refreshSel" aria-label="自动刷新间隔"><option value="0">关</option><option value="30">30 秒</option><option value="60" selected>1 分钟</option><option value="300">5 分钟</option></select></label>
+<span class="note" id="refreshStatus">自动刷新开：Kp 曲线、附近航班与天气定时更新（航班受 OpenSky 免费额度限制，最快 30 秒一次）。</span></div>
+
+<h3 style="margin:18px 0 4px">地磁活动 · 太阳风 <span class="badge">真实数据 · NOAA SWPC</span> <span class="badge sim">橙色虚线 = 模拟曲线（测试数据）</span></h3>
+<div class="metrics" id="magMetrics"><div class="metric"><b>—</b><span>正在获取 Kp 指数…</span></div></div>
+<canvas id="magCanvas" width="900" height="300"></canvas>
+<p class="note" id="magNote" style="margin:8px 0 0">绿线为 NOAA 实测 Kp（每 3 小时一个值，UTC）；橙色虚线为「体感波动指数」模拟曲线（测试数据，仅示意画法，不代表真实生理效应）。</p>
+<div class="detail" id="magTip" style="margin-top:12px">结合天时地利人和的当日提示生成中…</div>
+<div class="detail" style="margin-top:12px"><b>磁场与睡眠情绪：证据怎么说</b><br>
+部分观察性研究报道地磁活动较强时，人群睡眠质量、心率变异性或情绪评分有小幅关联，但效应量小、结果不一致，且多为相关性研究，无法证明因果；也有研究未发现明确影响。日常地磁变化（Kp 0–4）对绝大多数人没有可感知的健康影响，Kp≥5 的地磁暴主要影响电网、卫星与极光，指南针读数也会偏移。本页据此只给作息层面的保守提示，不把失眠或情绪问题归因于磁场；持续睡不好请就医评估。</div>
+<div class="rtbtns"><button id="magRefreshBtn" type="button">立即刷新磁场数据</button><span class="note" id="magStatus">数据源：NOAA Space Weather Prediction Center（services.swpc.noaa.gov）。Kp 为 3 小时均值，发布延迟约数分钟至数十分钟；太阳风为 L1 点实时监测，传到地球约需 30–60 分钟。</span></div>
+
+<h3 style="margin:22px 0 4px">卫星图 · 定位点视图 <span class="badge">Esri World Imagery 卫星瓦片</span></h3>
+<p class="note" style="margin:0">地图中心跟随当前城市 / GPS 定位点，可缩放拖动；卫星与街道底图可切换。卫星影像为存档拼接图（数月至数年前的拍摄），不是实时画面。</p>
+<div class="rtbtns"><button id="satBtn" type="button" class="on">卫星视图</button><button id="streetBtn" type="button">街道视图</button>
+<button id="centerBtn" type="button">回到定位点</button><span class="note" id="satStatus"></span></div>
+<div id="satMap"></div>
+
+<h3 style="margin:22px 0 4px">附近航班 · 航迹 <span class="badge">真实数据 · OpenSky Network</span></h3>
+<div class="rtbtns"><label style="font-size:14px;color:#bfe9e2">搜索半径
+<select id="flightRadius" aria-label="航班搜索半径"><option value="50">50 公里</option><option value="100" selected>100 公里</option><option value="200">200 公里</option></select></label>
+<button id="flightBtn" type="button">查询附近航班</button>
+<span class="note" id="flightStatus">点「查询附近航班」，或等自动刷新。数据为 ADS-B 众包接收，延迟约 5–15 秒，覆盖取决于当地接收站，地面航班与军机常缺失；匿名接口有额度限制，频繁刷新会被限流。</span></div>
+<div id="flightList"><p class="note">尚未查询航班。</p></div>
+
+<h3 style="margin:22px 0 4px">GPS 动态轨迹</h3>
+<p class="note" style="margin:0">在上方 GPS 面板打开「持续追踪」后，移动路径会实时画在街道地图与卫星图上（青色线），下方统计距离与速度。轨迹只在本页内存中，刷新页面即清空，不上传、不保存。</p>
+<div class="metrics" id="trackMetrics"></div>
+<div class="rtbtns"><button id="clearTrackBtn" type="button">清除轨迹</button><span class="note" id="trackStatus">暂无轨迹。打开持续追踪并移动后开始记录（移动超过约 10 米记一个点）。</span></div>
+</section>
+
 <section id="cell"><h2><i>04</i> 细胞 · 线粒体模拟</h2><p class="sub">锚定文献斜率（ATP 约每十年 −8%、端粒约 −24 bp/年）的示意模型，干预系数为示意值。<span class="badge sim">测试数据（模拟）</span></p>
 <div class="ctrl">
 <label>年龄 <output id="cAgeOut"></output><input type="range" id="cAge" min="20" max="90" value="45"></label>
@@ -193,7 +272,7 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <div class="ctrl"><label>年份 <output id="yOut"></output><input type="range" id="year" min="2020" max="2035" value="2026"></label></div>
 <div class="metrics" id="wuyunMetrics"></div><div class="detail" id="wuyunDetail"></div></section>
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气数据来自 Open-Meteo，打开页面时实时获取。GPS 定位经你授权后由浏览器获取，坐标用于识别城市与加载当地天气；星链上网需终端硬件与订阅，本页无法直接接入。身体不适请咨询医生。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 OpenSky Network，卫星底图为 Esri World Imagery，均为打开页面时实时获取，各源延迟见模块内标注。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存；星链上网需终端硬件与订阅，本页无法直接接入。身体不适请咨询医生。</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -253,7 +332,7 @@ var PRESET=[
 ].map(function(c){return{name:c[0],lat:c[1],lon:c[2],tz:c[3],region:c[4]}});
 var REGIONS=["华南","华东","华北","西南","西北","港澳台","北美","欧洲","亚太"];
 var selRegion=null;
-var curCityObj=PRESET.filter(function(c){return c.name==='洛杉矶'})[0],wxToken=0;
+var curCityObj=PRESET.filter(function(c){return c.name==='洛杉矶'})[0],wxToken=0,wxData=null,lastAlt=null;
 try{var saved=JSON.parse(localStorage.getItem('kangshuai-city')||'null');
 if(saved&&saved.name&&isFinite(saved.lat)&&isFinite(saved.lon))curCityObj=saved;}catch(e){}
 function cityParts(tz){try{var f=new Intl.DateTimeFormat('zh-CN',{timeZone:tz||undefined,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'});
@@ -281,8 +360,9 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-region]'),function
 var rc=PRESET.map(function(c,i){return[c,i]}).filter(function(x){return x[0].region===selRegion});
 $('regionCities').innerHTML='<div class="chips">'+rc.map(function(x){return '<button type="button" class="chip'+(x[1]===idx?' on':'')+'" data-rcity="'+x[1]+'">'+esc(x[0].name)+'</button>'}).join('')+'</div>';
 Array.prototype.forEach.call(document.querySelectorAll('[data-rcity]'),function(b){b.onclick=function(){selectCity(PRESET[+b.dataset.rcity])}})}
-function selectCity(c){curCityObj=c;if(c.region)selRegion=c.region;try{localStorage.setItem('kangshuai-city',JSON.stringify(c))}catch(e){}
-$('cityResults').innerHTML='';syncCityUI();renderZiwu();loadWx()}
+function selectCity(c){curCityObj=c;wxData=null;if(c.region)selRegion=c.region;try{localStorage.setItem('kangshuai-city',JSON.stringify(c))}catch(e){}
+$('cityResults').innerHTML='';syncCityUI();renderZiwu();loadWx();if(typeof renderDaily==='function')renderDaily();
+if(typeof onCityForRealTime==='function')onCityForRealTime()}
 $('city').addEventListener('change',function(){if(this.value!=='custom')selectCity(PRESET[+this.value])});
 var searchTimer=null;
 function searchCity(){var q=$('citySearch').value.trim();if(!q){$('cityResults').innerHTML='';return}
@@ -307,15 +387,19 @@ fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
 if(token!==wxToken)return;
 if(d.timezone&&!c0.tz){c0.tz=d.timezone;try{localStorage.setItem('kangshuai-city',JSON.stringify(c0))}catch(e){}}
 var c=d.current,nowH=+c.time.slice(11,13);renderZiwu(nowH);
+wxData={temp:c.temperature_2m,feels:c.apparent_temperature,humidity:c.relative_humidity_2m,wind:c.wind_speed_10m,code:c.weather_code,
+hi:d.daily.temperature_2m_max[0],lo:d.daily.temperature_2m_min[0],sunrise:d.daily.sunrise[0].slice(11,16),sunset:d.daily.sunset[0].slice(11,16),uv:d.daily.uv_index_max[0]};
+if(typeof renderDaily==='function')renderDaily();
 var zi=ziOf(nowH);
 var hours='';var idx=d.hourly.time.indexOf(c.time.slice(0,13)+':00');if(idx<0)idx=nowH;
 for(var i=0;i<24;i++){var j=idx+i;if(j>=d.hourly.time.length)break;var hh=+d.hourly.time[j].slice(11,13),hz=ziOf(hh);
-hours+='<div>'+d.hourly.time[j].slice(11,16)+'<br><b>'+Math.round(d.hourly.temperature_2m[j])+'°</b> '+(WCODE[d.hourly.weather_code[j]]||'')+'<br>降水 '+(d.hourly.precipitation_probability[j]==null?'—':d.hourly.precipitation_probability[j])+'%<br><span style="color:#7ef0c9">'+hz[0]+' '+hz[2]+'</span></div>'}
+hours+='<div data-hourcard="'+i+'">'+d.hourly.time[j].slice(11,16)+'<br><b>'+Math.round(d.hourly.temperature_2m[j])+'°</b> '+(WCODE[d.hourly.weather_code[j]]||'')+'<br>降水 '+(d.hourly.precipitation_probability[j]==null?'—':d.hourly.precipitation_probability[j])+'%<br><span style="color:#7ef0c9">'+hz[0]+' '+hz[2]+'</span></div>'}
 var days=d.daily.time.map(function(t,i){return '<div class="day">'+t.slice(5)+'<br><b>'+Math.round(d.daily.temperature_2m_min[i])+'~'+Math.round(d.daily.temperature_2m_max[i])+'°C</b><br>'+(WCODE[d.daily.weather_code[i]]||'')+'<br>日出 '+d.daily.sunrise[i].slice(11,16)+' 日落 '+d.daily.sunset[i].slice(11,16)+'<br>UV 峰值 '+d.daily.uv_index_max[i]+'</div>'}).join('');
 $('wx').innerHTML='<div class="wxnow"><div class="t">'+Math.round(c.temperature_2m)+'°C</div><div><b>'+esc(name)+'</b>'+(c0.admin?' <span class="note">'+esc(c0.admin)+'</span>':'')+' · '+(WCODE[c.weather_code]||'')+'<br>体感 '+Math.round(c.apparent_temperature)+'°C · 湿度 '+c.relative_humidity_2m+'% · 风速 '+c.wind_speed_10m+' km/h<br>当地时间 '+c.time.replace('T',' ')+(d.timezone?'（'+esc(d.timezone)+'）':'')+' · 当令 <b style="color:#2ee6a8">'+zi[0]+' '+zi[2]+'</b>：'+zi[3]+'</div></div>'
-+'<h3 style="margin:16px 0 4px">未来 24 小时（逐时对照子午流注）</h3><div class="hourly">'+hours+'</div>'
++'<h3 style="margin:16px 0 4px">未来 24 小时（逐时对照子午流注）<button id="wxPlayBtn" type="button">▶ 播放逐时变化</button> <span class="note" id="wxPlayLabel"></span></h3><div class="hourly">'+hours+'</div>'
 +'<h3 style="margin:16px 0 4px">7 天预报</h3><div class="days">'+days+'</div>'
-+'<p class="note">数据来源：Open-Meteo，打开页面时实时获取。</p>';
++'<p class="note">数据来源：Open-Meteo，打开页面时实时获取，并按下方刷新间隔自动更新；逐时动画为预报值的逐时演示，非实测回放。</p>';
+if(typeof bindWxPlay==='function')bindWxPlay();
 }).catch(function(){if(token===wxToken)loadMet(lat,lon,name,token)})}
 function loadMet(lat,lon,name,token){fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+lat+'&lon='+lon)
 .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
@@ -331,6 +415,10 @@ return '<div>'+hh+':00<br><b>'+Math.round(t.data.instant.details.air_temperature
 var byDay={};ts.forEach(function(t){var k=t.time.slice(0,10),v=t.data.instant.details.air_temperature;
 if(!byDay[k])byDay[k]=[v,v];byDay[k][0]=Math.min(byDay[k][0],v);byDay[k][1]=Math.max(byDay[k][1],v)});
 var days=Object.keys(byDay).slice(0,7).map(function(k){return '<div class="day">'+k.slice(5)+'<br><b>'+Math.round(byDay[k][0])+'~'+Math.round(byDay[k][1])+'°C</b></div>'}).join('');
+var todayRange=byDay[Object.keys(byDay)[0]]||[det.air_temperature,det.air_temperature];
+wxData={temp:det.air_temperature,feels:det.air_temperature,humidity:det.relative_humidity,wind:det.wind_speed*3.6,code:null,
+hi:todayRange[1],lo:todayRange[0],sunrise:null,sunset:null,uv:null};
+if(typeof renderDaily==='function')renderDaily();
 $('wx').innerHTML='<div class="wxnow"><div class="t">'+Math.round(det.air_temperature)+'°C</div><div><b>'+esc(name)+'</b> · '+(sym?esc(sym.symbol_code.replace(/_/g,' ')):'')+'<br>湿度 '+Math.round(det.relative_humidity)+'% · 风速 '+det.wind_speed+' m/s<br>当令 <b style="color:#2ee6a8">'+zi[0]+' '+zi[2]+'</b>：'+zi[3]+'</div></div>'
 +'<h3 style="margin:16px 0 4px">未来 24 小时（逐时对照子午流注）</h3><div class="hourly">'+hours+'</div>'
 +'<h3 style="margin:16px 0 4px">7 天温度范围</h3><div class="days">'+days+'</div>'
@@ -340,7 +428,9 @@ function setLocate(msg,err){var el=$('locateStatus');el.textContent=msg;el.style
 function setGpsStatus(msg,err){var el=$('gpsStatus');el.textContent=msg;el.style.color=err?'#ffc46b':'#9fc6c9'}
 function compass(deg){var dirs=['北','东北','东','东南','南','西南','西','西北'];
 return dirs[Math.round((((deg%360)+360)%360)/45)%8]}
-function renderGPS(pos){var c=pos.coords;
+function renderGPS(pos){var c=pos.coords;var newAlt=(c.altitude!=null&&isFinite(c.altitude))?c.altitude:null;
+if(newAlt!=null&&(lastAlt==null||Math.abs(newAlt-lastAlt)>30)){lastAlt=newAlt;if(typeof renderDaily==='function')renderDaily()}
+if(typeof onGpsForRealTime==='function')onGpsForRealTime(c.latitude,c.longitude,c.accuracy);
 function num(v,d,u){return v==null||!isFinite(v)?'—':v.toFixed(d)+(u||'')}
 var speedTxt=c.speed==null||!isFinite(c.speed)?'—':(c.speed*3.6).toFixed(1)+' km/h';
 var headTxt=c.heading==null||!isFinite(c.heading)?'—':Math.round(c.heading)+'° '+compass(c.heading);
@@ -441,6 +531,7 @@ var b=$('trackBtn');b.textContent='持续追踪：开';b.classList.add('on');b.s
 setGpsStatus('持续追踪中：移动约 300 米更新具体地址，超过约 5 公里更新城市天气…');
 watchId=navigator.geolocation.watchPosition(function(pos){
 renderGPS(pos);var lat=pos.coords.latitude,lon=pos.coords.longitude;
+if(typeof recordTrackPoint==='function')recordTrackPoint(lat,lon,pos);
 if(trackFirst||!lastTrackCity||haversineKm(lastTrackCity[0],lastTrackCity[1],lat,lon)>5){
 trackFirst=false;lastTrackCity=[lat,lon];lastAddrPos=[lat,lon];reverseAndSelect(lat,lon,pos.coords.accuracy)}
 else if(!lastAddrPos||haversineKm(lastAddrPos[0],lastAddrPos[1],lat,lon)>0.3){
@@ -484,6 +575,415 @@ $('pingBtn').onclick=pingTest;
 renderNet();
 syncCityUI();renderZiwu();loadWx();
 try{if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(function(st){if(st.state==='granted')autoLocate(true)}).catch(function(){})}}catch(e){}
+/* 当天饮食起居：天时 × 地利 × 人和 */
+var TERMS=[["小寒",1,5],["大寒",1,20],["立春",2,4],["雨水",2,19],["惊蛰",3,5],["春分",3,20],["清明",4,4],["谷雨",4,20],["立夏",5,5],["小满",5,21],["芒种",6,5],["夏至",6,21],["小暑",7,7],["大暑",7,22],["立秋",8,7],["处暑",8,23],["白露",9,7],["秋分",9,23],["寒露",10,8],["霜降",10,23],["立冬",11,7],["小雪",11,22],["大雪",12,7],["冬至",12,21]];
+var COASTAL={"广州":1,"深圳":1,"三亚":1,"海口":1,"上海":1,"青岛":1,"厦门":1,"福州":1,"天津":1,"香港":1,"澳门":1,"台北":1,"高雄":1,"洛杉矶":1,"旧金山":1,"西雅图":1,"纽约":1,"温哥华":1,"伦敦":1,"罗马":1,"阿姆斯特丹":1,"东京":1,"首尔":1,"新加坡":1,"曼谷":1,"吉隆坡":1,"悉尼":1,"墨尔本":1,"奥克兰":1};
+var dailyItems=[],dailyMeta=null;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function termOf(y,m,d){var cur=TERMS[23],next=TERMS[0],curDate=new Date(y-1,11,21);
+for(var i=0;i<TERMS.length;i++){var t=TERMS[i],dt=new Date(y,t[1]-1,t[2]);
+if(dt<=new Date(y,m-1,d)){cur=t;curDate=dt;next=TERMS[(i+1)%24]}}
+var days=Math.round((new Date(y,m-1,d)-curDate)/864e5);
+return{name:cur[0],days:days,next:next[0]}}
+function seasonOf(termName,lat){var idx=0;TERMS.forEach(function(t,i){if(t[0]===termName)idx=i});
+var s=idx<2||idx>=20?"冬":idx<8?"春":idx<14?"夏":"秋";
+if(lat<-10)s={"冬":"夏","夏":"冬","春":"秋","秋":"春"}[s];
+if(Math.abs(lat)<10)s="热带";
+return s}
+function wuyunOf(y){var gan='甲乙丙丁戊己庚辛壬癸',zhi='子丑寅卯辰巳午未申酉戌亥';
+var gi=((y-4)%10+10)%10,zi=((y-4)%12+12)%12;
+var yun=['土','金','水','木','火'][gi%5],tai=gi%2===0;
+var sitian=['少阴君火','太阴湿土','少阳相火','阳明燥金','太阳寒水','厥阴风木'][zi%6];
+var zaiquan=['阳明燥金','太阳寒水','厥阴风木','少阴君火','太阴湿土','少阳相火'][zi%6];
+return{ganzi:gan[gi]+zhi[zi],yun:yun,tai:tai,sitian:sitian,zaiquan:zaiquan,
+zang:{土:'脾',金:'肺',水:'肾',木:'肝',火:'心'}[yun]}}
+function dailyKey(){var p=cityParts(curCityObj.tz);return 'kangshuai-daily-'+p.year+'-'+p.month+'-'+p.day}
+function loadDailyState(){try{return JSON.parse(localStorage.getItem(dailyKey())||'{}')}catch(e){return{}}}
+function saveDailyState(st){try{localStorage.setItem(dailyKey(),JSON.stringify(st))}catch(e){}}
+function renhe(){return{sleep:+$('rSleep').value,energy:+$('rEnergy').value,mood:+$('rMood').value,ex:+$('rEx').value,gut:$('rGut').value}}
+function fmtHour(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){hh++;mm=0}
+return String(hh%24).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
+function renderDaily(){if(!$('dailyBody'))return;
+var p=cityParts(curCityObj.tz),nowH=+p.hour,term=termOf(+p.year,+p.month,+p.day);
+var wy=wuyunOf(+p.year),season=seasonOf(term.name,curCityObj.lat),zi=ziOf(nowH),r=renhe();
+var wx=wxData,hi=wx?wx.hi:null,lo=wx?wx.lo:null,temp=wx?wx.temp:null,feels=wx?wx.feels:null;
+var hum=wx?wx.humidity:null,wind=wx?wx.wind:null,code=wx?wx.code:null,uv=wx?wx.uv:null;
+var rain=code!=null&&code>=51,snow=code!=null&&code>=71&&code<=77;
+var hot=hi!=null&&hi>=30,cold=lo!=null&&lo<=5,wet=rain||(hum!=null&&hum>=75),dry=hum!=null&&hum<=35;
+var dayLen=null;if(wx&&wx.sunrise&&wx.sunset){var sr=wx.sunrise.split(':'),ss=wx.sunset.split(':');
+dayLen=(+ss[0]+ss[1]/60)-(+sr[0]+sr[1]/60)}
+/* 三项评分与依据 */
+var tScore=84,tWhy=[term.name+(term.days===0?'（今日交节）':'后第 '+(term.days+1)+' 天')+' · 下一节气'+term.next,
+wy.ganzi+'年 '+wy.yun+'运'+(wy.tai?'太过':'不及')+' · 司天'+wy.sitian+' / 在泉'+wy.zaiquan+'，重在养'+wy.zang,
+'当令'+zi[0]+' '+zi[2]];
+if(wx){tWhy.push(curCityObj.name+'今日 '+Math.round(lo)+'~'+Math.round(hi)+'°C'+(code!=null?' '+(WCODE[code]||''):'')+'，湿度 '+Math.round(hum)+'%'+(uv!=null?'，UV 峰值 '+uv:''));
+if(hi>=32)tScore-=10;else if(hi>=28)tScore-=5;if(lo<=-2)tScore-=10;else if(lo<=5)tScore-=5;
+if(rain)tScore-=9;if(snow)tScore-=8;if(wind>32)tScore-=7;if(uv!=null&&uv>=8)tScore-=4;
+if(hum>=88||hum<=22)tScore-=6;if(hi-lo>=12)tScore-=4;
+tWhy.push(hot?'天热防暑、补水补盐':cold?'天寒护阳、避风寒':wet?'湿气偏重，饮食重在健脾祛湿':dry?'空气偏干，饮食重在润燥':'寒热燥湿较平和，顺时调养即可')}
+else{tScore-=6;tWhy.push('当天天气加载中，先按节气与时辰生成，天气到达后自动修正')}
+if(term.days<=1)tScore-=4;
+var coastal=COASTAL[curCityObj.name]?true:null;
+var dScore=80,dWhy=[curCityObj.name+' 纬度 '+Math.abs(curCityObj.lat).toFixed(1)+'°'+(curCityObj.lat>=0?'N':'S')
++(coastal?' · 沿海城市，海风湿度影响明显':' · 沿海/内陆以实测湿度为准')
++(lastAlt!=null?' · GPS 海拔约 '+Math.round(lastAlt)+' 米':'')];
+if(Math.abs(curCityObj.lat)>=20&&Math.abs(curCityObj.lat)<=42)dScore+=6;
+if(Math.abs(curCityObj.lat)>55){dScore-=7;dWhy.push('高纬度日照偏弱，注意晨间见光')}
+if(Math.abs(curCityObj.lat)<10)dWhy.push('低纬热带，防暑防潮优先于四季进补');
+if(curCityObj.lat<-10)dWhy.push('南半球季节与节气历法相反，饮食按当地实际季节（'+season+'）走');
+if(hum!=null){if(hum>=40&&hum<=65){dScore+=7;dWhy.push('湿度 '+Math.round(hum)+'% 舒适区间')}else if(hum>85||hum<25){dScore-=8;dWhy.push('湿度 '+Math.round(hum)+'% 偏离舒适区')}}
+if(dayLen!=null){dWhy.push('今日昼长约 '+dayLen.toFixed(1)+' 小时（日出 '+wx.sunrise+' · 日落 '+wx.sunset+'）');
+if(dayLen>=10&&dayLen<=14.5)dScore+=5;if(dayLen<9)dScore-=6}
+if(lastAlt!=null&&lastAlt>2500){dScore-=10;dWhy.push('海拔较高，运动降强度、多饮水、忌熬夜')}
+else if(lastAlt!=null&&lastAlt>1200){dScore-=3;dWhy.push('中等海拔，运动循序渐进')}
+if(coastal)dScore+=3;
+var gutTxt=r.gut==='cold'?'脾胃怕冷':r.gut==='hot'?'易上火':'脾胃平和';
+var rScore=Math.round(r.sleep*.35+r.energy*.3+r.mood*.2+(100-Math.abs(r.ex-50)*1.4)*.15);
+var rWhy=['睡眠 '+r.sleep+' · 精力 '+r.energy+' · 心情 '+r.mood+' · 计划运动量 '+r.ex+' · '+gutTxt];
+if(r.sleep<45)rWhy.push('昨夜睡得差：今日降强度、午休封顶、提前熄灯');
+if(r.energy<40)rWhy.push('精力偏低：运动改散步拉伸，三餐温热好消化');
+if(r.mood<40)rWhy.push('心情偏低：多见晨光、轻运动、与人说说话');
+if(r.ex>=75&&r.energy>=60)rWhy.push('运动量大：蛋白与碳水跟上，补水补盐');
+tScore=clamp(Math.round(tScore),35,98);dScore=clamp(Math.round(dScore),35,98);rScore=clamp(rScore,20,98);
+/* 饮食主题：季节 × 天气 × 脾胃 */
+var theme={春:{name:'疏肝健脾',food:'芽菜、韭菜、山药、春笋、鸡蛋',tea:'菊花茶或玫瑰花茶'},
+夏:{name:'清暑养心',food:'冬瓜、绿豆、莲子、苦瓜、鸭肉',tea:'荷叶茶或淡竹叶茶（温饮，不冰镇）'},
+秋:{name:'润燥养肺',food:'梨、银耳、百合、莲藕、芝麻',tea:'蜂蜜柚子茶或麦冬茶'},
+冬:{name:'温补藏精',food:'山药、小米、黑豆、核桃、牛羊肉',tea:'红枣桂圆茶或陈皮普洱茶'},
+热带:{name:'清热祛湿',food:'冬瓜、薏米、赤小豆、椰子水、鱼虾',tea:'薏米茶或菊花茶'}}[season];
+var dampFix=wet?'；湿重加薏米、赤小豆、茯苓、陈皮入膳，少甜腻油炸':'';
+var dryFix=dry?'；偏干加梨、银耳、百合润燥，汤水多一点':'';
+var gutFix=r.gut==='cold'?'全天温热熟食，忌生冷冰饮，可用生姜、胡椒调味':r.gut==='hot'?'清淡少辣少酒，忌燥热油炸，多蔬果汤水':'五味调和，不过寒过热';
+var tea=r.gut==='cold'?'生姜红枣茶或陈皮普洱茶':r.gut==='hot'?'菊花茶或金银花茶（淡饮）':theme.tea;
+var ferment='酸奶、味噌、泡菜、纳豆等发酵食物选一（养菌）';
+var fiber='全谷、豆类、菌菇、深色蔬菜轮换（纤维多样养菌群）';
+var breakfast=(season==='冬'||cold||r.gut==='cold'?'小米山药粥 + 鸡蛋 + 温牛奶/豆浆':'杂粮粥/全麦面包 + 鸡蛋 + '+ferment)
++'；配'+theme.food.split('、').slice(0,2).join('、')+'。辰时胃经当令，吃温热七分饱。';
+var lunch='主食杂粮饭，蛋白选鱼/鸡/豆腐，蔬菜两份（'+fiber+'）；主题食材：'+theme.food+dampFix+dryFix+'。午餐吃饱不吃撑，餐后散步 10 分钟。';
+var dinner=(r.ex>=60?'运动日蛋白补足：鱼/蛋/豆制品 + 主食适量':'清淡七分饱：蔬菜汤 + 豆腐/鱼虾 + 少量杂粮')
++'；'+gutFix+'。睡前 3 小时吃完，酉时后不再进大餐。';
+var waterMl=1600+(hot?450:0)+(dry?200:0)+(r.ex>=60?400:r.ex>=35?200:0)+(lastAlt!=null&&lastAlt>2000?300:0);
+var wakeH=6.5;if(wx&&wx.sunrise){var s2=wx.sunrise.split(':');wakeH=clamp(+s2[0]+s2[1]/60,6,7.5)}
+var bedTxt=r.sleep<45?'22:15':r.energy<40?'22:30':'23:00';
+var exWhen=rain||snow?'室内：原地快走、弹力带、拉伸（雨雪天不外出硬练）'
+:hot?'清晨或日落后（避开正午高温与强 UV）':cold?'上午 10 点后或下午申时（避开清晨寒气）':'下午申时 15–17 点（膀胱经当令，体能高峰）';
+var exWhat=r.energy<40||r.sleep<40?'低强度：散步 20–30 分钟 + 拉伸，今日以恢复为主'
+:r.ex<25?'轻量：散步 + 关节活动，久坐每小时起身 3 分钟'
+:r.ex>=70?'力量训练 + 有氧 30 分钟，练后蛋白+碳水，补水补盐'
+:'快走/慢跑/骑行 30–45 分钟（能说话的强度）+ 简单力量';
+var cloth=wx?((lo<=0?'羽绒服+保暖内层，帽子手套护头颈':lo<=8?'厚外套/薄羽绒，内搭毛衣，护好脖颈腰腹':lo<=15?'外套+长袖，早晚温差大用洋葱式穿法':hi>=30?'透气速干短袖，遮阳帽+防晒，浅色衣物':hi>=24?'短袖/薄长袖，带一件薄外套应对空调':'长袖+薄外套，舒适透气')
++(rain?'；带伞，鞋袜防湿，湿衣及时换':snow?'；防滑鞋，防寒防冻':wind>32?'；风大加防风外层':'')
++(uv!=null&&uv>=6?'；UV 偏强，防晒霜+遮阳':'')):'天气加载后按温度增减衣物，遵循「春捂秋冻」不过头';
+var taboo=[];
+if(r.gut==='cold')taboo.push('忌生冷冰饮、空腹吃凉水果');
+if(r.gut==='hot')taboo.push('忌辛辣燥热、烈酒、熬夜上火');
+if(r.sleep<50)taboo.push('咖啡因 12 点后停，午休不超过 20 分钟');
+else taboo.push('咖啡因 14 点后停，以免扰眠');
+if(hot)taboo.push('忌正午暴晒运动、一次猛灌冰水');
+if(cold)taboo.push('忌清晨空腹剧烈运动、洗冷水澡');
+if(wet)taboo.push('忌久坐潮湿环境、甜腻冷饮助湿');
+if(dry)taboo.push('忌辛辣烧烤加重燥气');
+taboo.push('晚餐忌过饱过晚，睡前忌刷手机强光');
+var soak=r.gut==='hot'||hot?'温水泡脚 10 分钟即可，水温不过热，泡到微汗即停'
+:'温水泡脚 15–20 分钟（戌时心包经当令），水没过脚踝，泡后擦干穿袜保暖';
+dailyItems=[
+['wake',fmtHour(wakeH),'卯时 · 大肠经','起床见光 + 温水','起床后 30 分钟内见自然光 10 分钟校准生物钟'+(wx&&wx.sunrise?'（今日日出 '+wx.sunrise+'）':'')+'；温水一杯，排便不憋。',Math.floor(wakeH),9],
+['breakfast','07:00–09:00','辰时 · 胃经','早餐 · '+theme.name,breakfast,7,9],
+['tea','09:00–11:00','巳时 · 脾经','茶饮与专注',tea+'，小口慢饮；巳时脾经运化，适合处理要事，久坐起身活动。',9,11],
+['lunch','11:30–13:00','午时 · 心经','午餐',lunch,11,13],
+['nap','13:00 前后','午时 · 心经','午休 '+(r.sleep<50?'15–20 分钟封顶':'20–30 分钟'),(r.sleep<50?'昨夜睡差更要控制午休时长，睡久了今晚更难睡；':'小憩养心，')+'躺不下就闭目养神，闹钟定好不贪睡。',13,14],
+['water','全天分次','申时重点','饮水约 '+waterMl+' ml','晨起、上午、下午、运动前后分次小口喝'+(hot?'；天热出汗多，适当补盐/电解质':'')+'，申时膀胱经当令多饮水助代谢，睡前 1 小时减量。',14,17],
+['exercise','见说明','申时 · 膀胱经','运动：'+exWhen,exWhat+'。',15,19],
+['dinner','17:30–19:00','酉时 · 肾经','晚餐',dinner,17,19],
+['cloth','出门前','—','穿衣：'+cloth.split('；')[0],cloth+'。',6,20],
+['soak','19:00–21:00','戌时 · 心包经','泡脚放松',soak+'。糖尿病足、静脉曲张、皮肤破损者先咨询医生。',19,21],
+['taboo','全天','—','今日禁忌',taboo.join('；')+'。',0,24],
+['sleep',bedTxt+' 前','亥时 · 三焦经','熄灯入睡（目标 '+bedTxt+'）','21 点后调暗灯光、放下手机，亥时百脉休养；'+(r.sleep<45?'昨夜睡差，今晚提前上床补觉，不靠周末猛补。':'固定作息比补觉更养人。'),21,24]
+];
+dailyMeta={date:p.year+'-'+p.month+'-'+p.day,city:curCityObj.name,term:term.name,season:season,
+tScore:tScore,dScore:dScore,rScore:rScore,tWhy:tWhy,dWhy:dWhy,rWhy:rWhy,zi:zi};
+var st=loadDailyState(),checks=st.checks||{};
+var doneN=dailyItems.filter(function(it){return checks[it[0]]}).length;
+function scoreCard(name,score,why){return '<div class="score"><span class="num">'+score+'</span><h3>'+name+'</h3>'
++'<div class="bar"><i style="width:'+score+'%"></i></div><p>'+why.map(esc).join('<br>')+'</p></div>'}
+$('dailyBody').innerHTML='<p class="note" style="margin:0 0 4px"><b style="color:#d9fff2;font-size:16px">'
++esc(curCityObj.name)+' · '+p.year+'-'+p.month+'-'+p.day+'（'+esc(p.weekday||'')+'）· '+term.name+' · 当地'+season+'季 · 当令'+zi[0]+' '+zi[2]+'</b>'
++(wx?' · 今日 '+Math.round(lo)+'~'+Math.round(hi)+'°C，当前 '+Math.round(temp)+'°C，湿度 '+Math.round(hum)+'%':' · 天气加载中…')+'</p>'
++'<div class="scoregrid">'+scoreCard('天时',tScore,tWhy)+scoreCard('地利',dScore,dWhy)+scoreCard('人和',rScore,rWhy)+'</div>'
++'<p class="note" style="margin:0">综合 '+(Math.round((tScore+dScore+rScore)/3))+' 分 · 今日主题：<b style="color:#7ef0c9">'+theme.name+'</b>，'+gutFix+'。打卡进度 <b id="dailyProgress" style="color:#2ee6a8">'+doneN+' / '+dailyItems.length+'</b></p>'
++'<div class="bar" style="margin-top:6px"><i id="dailyBar" style="width:'+Math.round(doneN/dailyItems.length*100)+'%"></i></div>'
++'<div class="checklist">'+dailyItems.map(function(it){
+var isNow=nowH>=it[5]&&nowH<it[6]&&it[0]!=='taboo'&&it[0]!=='cloth';
+return '<label class="checkitem'+(checks[it[0]]?' done':'')+(isNow?' now':'')+'">'
++'<input type="checkbox" data-check="'+it[0]+'"'+(checks[it[0]]?' checked':'')+' aria-label="'+esc(it[3])+'">'
++'<span class="when"><b>'+esc(it[1])+'</b>'+esc(it[2])+'</span>'
++'<span class="what"><b>'+esc(it[3])+'</b>'+(isNow?'<span class="nowtag">现在</span>':'')+'<p>'+esc(it[4])+'</p></span></label>'}).join('')+'</div>';
+Array.prototype.forEach.call(document.querySelectorAll('[data-check]'),function(cb){
+cb.onchange=function(){var s2=loadDailyState();s2.checks=s2.checks||{};s2.checks[cb.dataset.check]=cb.checked;
+s2.renhe=renhe();saveDailyState(s2);
+cb.closest('.checkitem').classList.toggle('done',cb.checked);
+var n=dailyItems.filter(function(it){return s2.checks[it[0]]}).length;
+if($('dailyProgress'))$('dailyProgress').textContent=n+' / '+dailyItems.length;
+if($('dailyBar'))$('dailyBar').style.width=Math.round(n/dailyItems.length*100)+'%'}});
+if(typeof renderMagTip==='function')renderMagTip()}
+function dailyTextBuild(){if(!dailyMeta)return'';
+var st=loadDailyState(),checks=st.checks||{},m=dailyMeta;
+var lines=['【今日饮食起居】'+m.city+' '+m.date+' · '+m.term+' · '+m.season+'季',
+'天时 '+m.tScore+' / 地利 '+m.dScore+' / 人和 '+m.rScore,
+'依据：'+m.tWhy.join('；'),'地利：'+m.dWhy.join('；'),'人和：'+m.rWhy.join('；'),''];
+dailyItems.forEach(function(it){lines.push((checks[it[0]]?'☑ ':'☐ ')+it[1]+'（'+it[2]+'）'+it[3]+'：'+it[4])});
+lines.push('','参考信息，非医疗建议；身体不适请咨询医生。');
+return lines.join('\n')}
+(function(){var st=loadDailyState();
+if(st.renhe){['rSleep','rEnergy','rMood','rEx'].forEach(function(id){var k={rSleep:'sleep',rEnergy:'energy',rMood:'mood',rEx:'ex'}[id];
+if(st.renhe[k]!=null)$(id).value=st.renhe[k]});
+if(st.renhe.gut)$('rGut').value=st.renhe.gut}
+function saveRenhe(){var s2=loadDailyState();s2.renhe=renhe();saveDailyState(s2)}
+bind('rSleep','rSleepOut',function(v){return v},function(){saveRenhe();renderDaily()});
+bind('rEnergy','rEnergyOut',function(v){return v},function(){saveRenhe();renderDaily()});
+bind('rMood','rMoodOut',function(v){return v},function(){saveRenhe();renderDaily()});
+bind('rEx','rExOut',function(v){return v},function(){saveRenhe();renderDaily()});
+$('rGut').onchange=function(){saveRenhe();renderDaily()};
+$('copyDailyBtn').onclick=function(){var txt=dailyTextBuild();var pre=$('dailyText');
+pre.hidden=false;pre.textContent=txt;
+function ok(){$('copyDailyStatus').textContent='今日清单已生成并复制，粘贴到微信/备忘录即可分享。'}
+function fallback(){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok()}
+catch(e){$('copyDailyStatus').textContent='复制失败，清单已显示在下方，长按选中手动复制。'}}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fallback);
+else fallback()};
+$('resetDailyBtn').onclick=function(){var s2=loadDailyState();s2.checks={};saveDailyState(s2);renderDaily();
+$('copyDailyStatus').textContent='今日打卡已重置。'};
+renderDaily();
+var lastDailyHour=+cityParts(curCityObj.tz).hour;
+setInterval(function(){var h=+cityParts(curCityObj.tz).hour;
+if(h!==lastDailyHour){lastDailyHour=h;renderDaily()}},60000)})();
+/* 磁场 · 卫星图 · 航班 · 实时轨迹 */
+var magData=null,magLoading=false;
+function gScale(kp){return kp>=9?'G5 极强':kp>=8?'G4 强':kp>=7?'G3 强':kp>=6?'G2 中等':kp>=5?'G1 弱地磁暴':'G0 无地磁暴'}
+function kpWord(kp){return kp>=5?'地磁暴':kp>=4?'活跃':kp>=3?'较活跃':'平静'}
+function magLocalEstimate(lat,lon){var phi=lat*Math.PI/180,lam=lon*Math.PI/180;
+var phiP=80.65*Math.PI/180,lamP=-72.68*Math.PI/180,dLam=lamP-lam;
+var y=Math.sin(dLam)*Math.cos(phiP);
+var x=Math.cos(phi)*Math.sin(phiP)-Math.sin(phi)*Math.cos(phiP)*Math.cos(dLam);
+var decl=Math.atan2(y,x)*180/Math.PI;
+var sinM=Math.sin(phi)*Math.sin(phiP)+Math.cos(phi)*Math.cos(phiP)*Math.cos(lam-lamP);
+var field=30*Math.sqrt(1+3*sinM*sinM);
+return{decl:decl,field:field}}
+function renderMag(){var est=magLocalEstimate(curCityObj.lat,curCityObj.lon);
+var declTxt=(est.decl>=0?'偏东 ':'偏西 ')+Math.abs(est.decl).toFixed(1)+'°';
+if(!magData){$('magMetrics').innerHTML=metric('—','Kp 指数（NOAA）')+metric(declTxt,'当地磁偏角估算（'+esc(curCityObj.name)+'）')
++metric('约 '+Math.round(est.field)+' µT','当地地磁场强度估算');drawMag();return}
+var kp=magData.kp;
+$('magMetrics').innerHTML=metric(kp.toFixed(2),'Kp 指数 · '+kpWord(kp)+'（NOAA 实测）')
++metric(gScale(kp),'地磁暴等级')
++metric(magData.windSpeed!=null?Math.round(magData.windSpeed)+' km/s':'—','太阳风速度（L1 实测）')
++metric(magData.bz!=null?magData.bz.toFixed(1)+' nT':'—','行星际磁场 Bz（南向更易扰动）')
++metric(magData.density!=null?magData.density.toFixed(1)+' /cm³':'—','太阳风质子密度')
++metric(declTxt,'磁偏角估算 · '+esc(curCityObj.name))
++metric('约 '+Math.round(est.field)+' µT','地磁场强度估算');
+$('magNote').innerHTML='绿线为 NOAA 实测 Kp（每 3 小时一个值，最新 '+esc(magData.kpTime)+' UTC，Kp '+kp.toFixed(2)+'，'+kpWord(kp)+'）；'
++'橙色虚线为「体感波动指数」模拟曲线（测试数据，仅示意，不代表真实生理效应）。磁偏角与场强为偶极模型粗估（与 WMM 模型可差数度），指南针校准请用专业模型。';
+drawMag();renderMagTip()}
+function drawMag(){var cv=$('magCanvas');if(!cv)return;var c=cv.getContext('2d'),W=cv.width,Hh=cv.height;
+c.clearRect(0,0,W,Hh);c.strokeStyle='#16465e';c.fillStyle='#8fb6bc';c.font='18px sans-serif';
+[0,3,5,9].forEach(function(v){var y=Hh-30-v/9*(Hh-70);c.beginPath();c.moveTo(44,y);c.lineTo(W-10,y);c.stroke();c.fillText('Kp '+v,2,y+6)});
+var y5=Hh-30-5/9*(Hh-70);c.strokeStyle='#ff7a6b';c.setLineDash([6,6]);c.beginPath();c.moveTo(44,y5);c.lineTo(W-10,y5);c.stroke();c.setLineDash([]);
+c.fillStyle='#ff7a6b';c.fillText('地磁暴线 Kp=5',W-170,y5-8);
+var pts=magData&&magData.series?magData.series.slice(-16):[];
+function X(i,n){return 54+i/Math.max(1,n-1)*(W-80)}function Y(v){return Hh-30-clamp(v,0,9)/9*(Hh-70)}
+/* 模拟曲线（测试数据） */
+c.strokeStyle='#ffc46b';c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();
+for(var i=0;i<=48;i++){var base=pts.length?pts[Math.min(pts.length-1,Math.floor(i/48*(pts.length-1)))].kp:2;
+var sim=clamp(base*.55+1.1+Math.sin(i/6.5)*.8,0,9);var px=X(i,49),py=Y(sim);
+i===0?c.moveTo(px,py):c.lineTo(px,py)}
+c.stroke();c.setLineDash([]);c.fillStyle='#ffc46b';c.fillText('模拟体感指数（测试数据）',54,26);
+if(pts.length){c.strokeStyle='#2ee6a8';c.lineWidth=3;c.beginPath();
+pts.forEach(function(p,i){var px=X(i,pts.length),py=Y(p.kp);i===0?c.moveTo(px,py):c.lineTo(px,py)});
+c.stroke();c.fillStyle='#2ee6a8';
+pts.forEach(function(p,i){c.beginPath();c.arc(X(i,pts.length),Y(p.kp),4,0,7);c.fill()});
+c.fillText('NOAA 实测 Kp（近 48 小时）',54,52);
+c.fillStyle='#8fb6bc';c.fillText(pts[0].t.slice(5,16).replace('T',' ')+' UTC',54,Hh-6);
+var last=pts[pts.length-1];c.fillText(last.t.slice(5,16).replace('T',' ')+' UTC',W-190,Hh-6)}
+else{c.fillStyle='#ffc46b';c.fillText('NOAA Kp 数据未取到，仅显示模拟曲线',54,52)}}
+function renderMagTip(){var el=$('magTip');if(!el)return;
+var r;try{r=renhe()}catch(e){r={sleep:65,energy:60,mood:65,ex:50,gut:'mid'}}
+var p=cityParts(curCityObj.tz),zi=ziOf(+p.hour);
+var head='<b>当日提示（天时 × 地利 × 人和 × 磁场）</b><br>';
+if(!magData){el.innerHTML=head+'磁场数据加载中。先按天时地利人和走今日清单：当令'+zi[0]+' '+zi[2]+'，'+zi[3]+'。';return}
+var kp=magData.kp,tips=[];
+if(kp>=5)tips.push('当前 Kp '+kp.toFixed(1)+' 达地磁暴等级（'+gScale(kp)+'）：高纬地区可见极光，指南针与部分无线电受影响；对身体无确证危害，不必焦虑，作息照常即可');
+else if(kp>=4)tips.push('当前 Kp '+kp.toFixed(1)+' 地磁较活跃，属常见波动，无需特殊安排');
+else tips.push('当前 Kp '+kp.toFixed(1)+' 地磁平静，磁场不是今日变量，精力放在睡眠、饮食与运动上');
+if(r.sleep<45)tips.push('人和：昨夜睡眠差，今晚提前熄灯、午休封顶，比关注磁场更管用');
+if(r.mood<40)tips.push('人和：心情偏低，多见晨光、轻运动、与人交流；情绪持续低落请寻求专业帮助');
+if(wxData&&wxData.hi>=30)tips.push('天时：今日偏热，运动避正午、补水补盐');
+if(wxData&&wxData.lo<=5)tips.push('天时：今日偏冷，护颈腰腹、运动避清晨寒气');
+tips.push('当令'+zi[0]+' '+zi[2]+'：'+zi[3]);
+el.innerHTML=head+tips.map(esc).join('；')+'。'}
+function fetchJson(url){return fetch(url,{cache:'no-store'}).then(function(r){
+if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+function loadMag(manual){if(magLoading)return;magLoading=true;
+if(manual)$('magStatus').textContent='正在获取 NOAA 磁场数据…';
+var kpP=fetchJson('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json');
+var windP=fetchJson('https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json').catch(function(){return null});
+var magP=fetchJson('https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json').catch(function(){return null});
+Promise.all([kpP,windP,magP]).then(function(res){magLoading=false;
+var rows=res[0].filter(function(x){return x.Kp!=null});
+if(!rows.length)throw new Error('empty');
+var last=rows[rows.length-1];
+var wind=null;if(res[1]){for(var i=0;i<res[1].length;i++){if(res[1][i].active&&res[1][i].proton_speed!=null){wind=res[1][i];break}}
+if(!wind)wind=res[1].filter(function(x){return x.proton_speed!=null})[0]}
+var mf=null;if(res[2]){for(var j=0;j<res[2].length;j++){if(res[2][j].active&&res[2][j].bz_gsm!=null){mf=res[2][j];break}}
+if(!mf)mf=res[2].filter(function(x){return x.bz_gsm!=null})[0]}
+magData={kp:+last.Kp,kpTime:last.time_tag,
+series:rows.map(function(x){return{t:x.time_tag,kp:+x.Kp}}),
+windSpeed:wind?wind.proton_speed:null,density:wind?wind.proton_density:null,
+bz:mf?mf.bz_gsm:null};
+renderMag();
+$('magStatus').textContent='磁场数据已更新 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})
++'。数据源 NOAA SWPC；Kp 为 3 小时均值（最新 '+last.time_tag.replace('T',' ')+' UTC），太阳风为 L1 点实时监测，抵达地球约需 30–60 分钟。';
+}).catch(function(e){magLoading=false;
+$('magStatus').innerHTML='<span class="err">NOAA 磁场数据获取失败（'+esc(e.message)+'），请检查网络后点「立即刷新」重试；下方仅显示模拟曲线与当地磁偏角估算。</span>';
+renderMag()})}
+/* 卫星图 */
+var satMap=null,satLayer=null,streetLayer=null,satMarker=null,lastGPS=null,satOnGPS=false;
+function initSatMap(){if(satMap||!window.L)return;
+try{satMap=L.map('satMap',{scrollWheelZoom:false}).setView([curCityObj.lat,curCityObj.lon],11);
+satLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+{maxZoom:18,attribution:'Esri, Maxar, Earthstar Geographics'});
+streetLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+satLayer.addTo(satMap);
+satMarker=L.marker([curCityObj.lat,curCityObj.lon]).addTo(satMap).bindPopup(esc(curCityObj.name));
+drawTrackLines();drawFlightMarkers();
+setTimeout(function(){satMap.invalidateSize()},80);
+$('satStatus').textContent='卫星底图：Esri World Imagery（存档影像，非实时）。中心：'+curCityObj.name+'。';
+}catch(e){$('satStatus').textContent='地图组件加载失败，请检查网络后刷新。'}}
+function setBaseLayer(sat){initSatMap();if(!satMap)return;
+if(sat){if(satMap.hasLayer(streetLayer))satMap.removeLayer(streetLayer);satLayer.addTo(satMap)}
+else{if(satMap.hasLayer(satLayer))satMap.removeLayer(satLayer);streetLayer.addTo(satMap)}
+$('satBtn').classList.toggle('on',sat);$('streetBtn').classList.toggle('on',!sat)}
+function centerSat(lat,lon,zoom,label){initSatMap();if(!satMap)return;
+satMap.setView([lat,lon],zoom||13);
+if(satMarker)satMarker.setLatLng([lat,lon]).bindPopup(esc(label||''));
+$('satStatus').textContent='卫星底图：Esri World Imagery（存档影像，非实时）。中心：'+(label||'')+'。'}
+function onGpsForRealTime(lat,lon,acc){lastGPS={lat:lat,lon:lon,acc:acc};
+if(!satOnGPS){satOnGPS=true;centerSat(lat,lon,15,'GPS 定位点（精度 ±'+Math.round(acc||0)+' 米）')}}
+function onCityForRealTime(){satOnGPS=false;centerSat(curCityObj.lat,curCityObj.lon,11,curCityObj.name);
+renderMag();if(flightQueried)queryFlights()}
+/* 航班 */
+var flightQueried=false,flightLoading=false,flightMarkers=[],flightTrailLines={},flightTrails={},lastFlights=[];
+function queryFlights(){if(flightLoading)return;flightLoading=true;flightQueried=true;
+var radius=+$('flightRadius').value,lat=lastGPS?lastGPS.lat:curCityObj.lat,lon=lastGPS?lastGPS.lon:curCityObj.lon;
+var dLat=radius/111,dLon=radius/(111*Math.max(.2,Math.cos(lat*Math.PI/180)));
+$('flightBtn').disabled=true;$('flightBtn').textContent='查询中…';
+var url='https://opensky-network.org/api/states/all?lamin='+(lat-dLat).toFixed(4)+'&lomin='+(lon-dLon).toFixed(4)
++'&lamax='+(lat+dLat).toFixed(4)+'&lomax='+(lon+dLon).toFixed(4);
+fetch(url,{cache:'no-store'}).then(function(r){
+if(r.status===429)throw new Error('RATE');
+if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+.then(function(d){flightLoading=false;$('flightBtn').disabled=false;$('flightBtn').textContent='查询附近航班';
+var states=(d.states||[]).filter(function(s){return s[5]!=null&&s[6]!=null});
+states.forEach(function(s){s._dist=haversineKm(lat,lon,s[6],s[5])});
+states.sort(function(a,b){return a._dist-b._dist});
+lastFlights=states.slice(0,40);
+var now=Date.now();
+lastFlights.forEach(function(s){var id=s[0];
+if(!flightTrails[id])flightTrails[id]={pts:[],seen:now};
+var tr=flightTrails[id];tr.seen=now;
+var lastPt=tr.pts[tr.pts.length-1];
+if(!lastPt||haversineKm(lastPt[0],lastPt[1],s[6],s[5])>0.3){tr.pts.push([s[6],s[5]]);
+if(tr.pts.length>80)tr.pts.shift()}});
+Object.keys(flightTrails).forEach(function(id){if(now-flightTrails[id].seen>15*60*1000)delete flightTrails[id]});
+drawFlightMarkers();
+if(!lastFlights.length){$('flightList').innerHTML='<p class="note">半径 '+radius+' 公里内暂无 ADS-B 航班数据（可能无航班、或当地接收覆盖不足）。可扩大半径再查。</p>'}
+else{$('flightList').innerHTML=lastFlights.slice(0,20).map(function(s){
+var alt=s[7]!=null?Math.round(s[7])+' 米':(s[8]?'地面':'高度未知');
+var spd=s[9]!=null?Math.round(s[9]*3.6)+' km/h':'速度未知';
+var hdg=s[10]!=null?Math.round(s[10])+'° '+compass(s[10]):'航向未知';
+return '<div class="flightrow"><b>✈ '+esc((s[1]||'').trim()||s[0])+'</b><span>'+esc(s[2]||'')+'</span>'
++'<span>距离 '+s._dist.toFixed(0)+' km</span><span>高度 '+alt+'</span><span>速度 '+spd+'</span><span>航向 '+hdg+'</span></div>'}).join('')}
+$('flightStatus').textContent='已更新 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})
++'，半径 '+radius+' 公里内 '+states.length+' 架（显示最近 '+Math.min(20,lastFlights.length)+' 架，地图标记 '+lastFlights.length+' 架，黄色线为本页记录的航迹）。'
++'数据源 OpenSky Network（ADS-B 众包），延迟约 5–15 秒，覆盖与完整性不保证。';
+}).catch(function(e){flightLoading=false;$('flightBtn').disabled=false;$('flightBtn').textContent='查询附近航班';
+$('flightStatus').innerHTML=e.message==='RATE'
+?'<span class="err">OpenSky 匿名接口已限流（免费额度用完），请等几分钟再查，或把自动刷新间隔调大。已显示的航班为上次数据。</span>'
+:'<span class="err">航班查询失败（'+esc(e.message)+'），请检查网络后重试。OpenSky 匿名接口有额度限制，频繁刷新会被限流。</span>'})}
+function drawFlightMarkers(){if(!satMap||!window.L)return;
+flightMarkers.forEach(function(m){satMap.removeLayer(m)});flightMarkers=[];
+Object.keys(flightTrailLines).forEach(function(id){satMap.removeLayer(flightTrailLines[id])});flightTrailLines={};
+lastFlights.forEach(function(s){var rot=s[10]!=null?Math.round(s[10]-45):0;
+var icon=L.divIcon({className:'plane-icon',html:'<div style="transform:rotate('+rot+'deg)">✈</div>',iconSize:[24,24],iconAnchor:[12,12]});
+var m=L.marker([s[6],s[5]],{icon:icon}).addTo(satMap)
+.bindPopup('<b>'+esc((s[1]||'').trim()||s[0])+'</b><br>'+esc(s[2]||'')+'<br>高度 '+(s[7]!=null?Math.round(s[7])+' 米':'—')
++'<br>速度 '+(s[9]!=null?Math.round(s[9]*3.6)+' km/h':'—')+'<br>航向 '+(s[10]!=null?Math.round(s[10])+'°':'—'));
+flightMarkers.push(m);
+var tr=flightTrails[s[0]];
+if(tr&&tr.pts.length>1)flightTrailLines[s[0]]=L.polyline(tr.pts,{color:'#ffc46b',weight:2,opacity:.75}).addTo(satMap)})}
+/* GPS 轨迹 */
+var trackPts=[],trackDist=0,trackStart=null,trackLines=[];
+function recordTrackPoint(lat,lon,pos){var now=pos?pos.timestamp:Date.now();
+var last=trackPts[trackPts.length-1];
+if(last){var d=haversineKm(last[0],last[1],lat,lon);
+if(d<0.01)return;trackDist+=d}
+else trackStart=now;
+var spd=pos&&pos.coords.speed!=null&&isFinite(pos.coords.speed)?pos.coords.speed*3.6:null;
+if(spd==null&&last&&now>last[2])spd=haversineKm(last[0],last[1],lat,lon)/((now-last[2])/3600000);
+trackPts.push([lat,lon,now,spd]);drawTrackLines();renderTrackStats(spd)}
+function drawTrackLines(){trackLines.forEach(function(l){try{l.remove()}catch(e){}});trackLines=[];
+if(trackPts.length<2||!window.L)return;
+var latlngs=trackPts.map(function(p){return[p[0],p[1]]});
+if(typeof mapObj!=='undefined'&&mapObj)trackLines.push(L.polyline(latlngs,{color:'#18c8d8',weight:4,opacity:.9}).addTo(mapObj));
+if(satMap)trackLines.push(L.polyline(latlngs,{color:'#18c8d8',weight:4,opacity:.9}).addTo(satMap))}
+function renderTrackStats(curSpd){var dur=trackStart&&trackPts.length?(trackPts[trackPts.length-1][2]-trackStart)/60000:0;
+var avg=dur>0?trackDist/(dur/60):0;
+$('trackMetrics').innerHTML=metric(trackPts.length,'轨迹点')+metric(trackDist.toFixed(2)+' km','累计距离')
++metric(dur.toFixed(0)+' 分钟','记录时长')+metric(avg.toFixed(1)+' km/h','平均速度')
++metric(curSpd!=null?curSpd.toFixed(1)+' km/h':'—','当前速度');
+$('trackStatus').textContent=trackPts.length?'轨迹记录中：青色线已画在街道地图与卫星图上。停止持续追踪即暂停记录，轨迹保留到刷新页面或手动清除。'
+:'暂无轨迹。打开持续追踪并移动后开始记录（移动超过约 10 米记一个点）。'}
+/* 天气逐时动画 */
+var wxPlayTimer=null;
+function bindWxPlay(){var btn=$('wxPlayBtn');if(!btn)return;
+btn.onclick=function(){var cards=document.querySelectorAll('[data-hourcard]');
+if(wxPlayTimer){clearInterval(wxPlayTimer);wxPlayTimer=null;btn.textContent='▶ 播放逐时变化';
+cards.forEach(function(c){c.classList.remove('playing')});if($('wxPlayLabel'))$('wxPlayLabel').textContent='';return}
+var i=0;btn.textContent='⏸ 停止';
+function step(){cards.forEach(function(c){c.classList.remove('playing')});
+if(i>=cards.length){clearInterval(wxPlayTimer);wxPlayTimer=null;btn.textContent='▶ 播放逐时变化';
+if($('wxPlayLabel'))$('wxPlayLabel').textContent='播放完毕';return}
+var card=cards[i];card.classList.add('playing');
+if($('wxPlayLabel'))$('wxPlayLabel').textContent='预报演示：'+card.textContent.replace(/\s+/g,' ');
+i++}
+step();wxPlayTimer=setInterval(step,900)}}
+/* 自动刷新 */
+var refreshTimer=null;
+function restartRefresh(){if(refreshTimer)clearInterval(refreshTimer);refreshTimer=null;
+var sec=+$('refreshSel').value;
+if(!sec){$('refreshStatus').textContent='自动刷新已关：磁场、航班与天气只在手动点击或切换城市时更新。';return}
+$('refreshStatus').textContent='自动刷新开：每 '+sec+' 秒更新 Kp 曲线与附近航班'+(sec>=60?'，天气同步更新':'（天气最快 60 秒更新一次）')
++'。数据源延迟：Kp 数分钟至数十分钟，航班约 5–15 秒，天气为预报模型值。';
+var tickN=0;
+refreshTimer=setInterval(function(){tickN++;loadMag(false);
+if(flightQueried)queryFlights();
+if(sec>=60||tickN%2===0)loadWx();
+$('refreshStatus').textContent='自动刷新开：每 '+sec+' 秒更新，上次触发 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})
++'。数据源延迟：Kp 数分钟至数十分钟，航班约 5–15 秒，天气为预报模型值。'},sec*1000)}
+$('refreshSel').onchange=restartRefresh;
+$('magRefreshBtn').onclick=function(){loadMag(true)};
+$('satBtn').onclick=function(){setBaseLayer(true)};
+$('streetBtn').onclick=function(){setBaseLayer(false)};
+$('centerBtn').onclick=function(){if(lastGPS)centerSat(lastGPS.lat,lastGPS.lon,15,'GPS 定位点');
+else centerSat(curCityObj.lat,curCityObj.lon,11,curCityObj.name)};
+$('flightBtn').onclick=queryFlights;
+$('flightRadius').onchange=function(){if(flightQueried)queryFlights()};
+$('clearTrackBtn').onclick=function(){trackPts=[];trackDist=0;trackStart=null;drawTrackLines();renderTrackStats(null)};
+renderMag();renderTrackStats(null);loadMag(false);restartRefresh();
+setTimeout(queryFlights,1500);
+if(window.IntersectionObserver){var satObs=new IntersectionObserver(function(es){
+es.forEach(function(e){if(e.isIntersecting){initSatMap();satObs.disconnect()}})},{rootMargin:'300px'});
+satObs.observe($('satMap'))}else initSatMap();
 /* 04 cell */
 function renderCell(){var age=+$('cAge').value,ex=+$('cEx').value,sl=+$('cSl').value,fast=+$('cFast').value,inf=+$('cInf').value;
 function atp(a){return Math.max(28,100-(a-20)*0.8+ex*2.2+(sl-50)*0.12+(12-fast)*1.1-inf*0.14)}
