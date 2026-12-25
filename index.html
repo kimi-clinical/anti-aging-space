@@ -128,6 +128,9 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 #musicPanel .tracks button.pop{border-color:#7a5a1e;background:#1d1a10;color:#ffe3ae}
 #musicPanel .tracks button.pop.on{background:linear-gradient(90deg,#ffb454,#ff7e9d);color:#33101c;border-color:transparent}
 #musicPanel .tracks button.wide{grid-column:1/-1}
+#musicPanel .trackGroup.xmas{color:#ffd166}
+#musicPanel .tracks button.xmas{border-color:#2e7d4f;background:linear-gradient(145deg,#0b2e1f,#2a0f16);color:#ffe9b8}
+#musicPanel .tracks button.xmas.on{background:linear-gradient(90deg,#c62f3b,#e8a13a);color:#fff8e6;border-color:transparent}
 .netease{margin-top:14px;padding-top:12px;border-top:1px solid #1c5a72}
 .netease h4{margin:0 0 4px;font-size:14px;color:#ff8fa3}
 .netease .note{font-size:12px}
@@ -826,9 +829,14 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 
 <button id="musicFab" type="button" aria-label="打开音乐播放器" aria-expanded="false">🎵</button>
 <div id="musicPanel" hidden role="region" aria-label="音乐播放器">
-<h3>🎵 音乐 · 治愈与流行</h3>
-<p class="note" style="margin:0">浏览器实时合成的原创旋律（无外链音频，不会自动播放）。点曲目一键切换，播放中切换立即生效。想听原唱歌曲，用下面五大平台入口：网易云、Spotify 可页内嵌入官方播放器直接听；QQ音乐、汽水音乐尝试页内嵌入官方页面；酷狗官网禁止嵌入，只能跳转。</p>
+<h3>🎵 音乐 · 圣诞 · 治愈与流行</h3>
+<p class="note" style="margin:0">浏览器实时合成旋律（无外链音频，不会自动播放）：圣诞组为公版圣诞旋律，其余为原创。点曲目一键切换，播放中切换立即生效。想听原唱歌曲，用下面五大平台入口：网易云、Spotify 可页内嵌入官方播放器直接听；QQ音乐、汽水音乐尝试页内嵌入官方页面；酷狗官网禁止嵌入，只能跳转。</p>
 <div class="tracks">
+<div class="trackGroup xmas">🎄 圣诞节 · 公版旋律合成</div>
+<button type="button" data-track="jingle" class="xmas wide">🔔《铃儿响叮当》Jingle Bells<small>钢琴 + 雪橇铃 · 欢快圣诞</small></button>
+<button type="button" data-track="wish" class="xmas">《圣诞快乐歌》<small>We Wish You a Merry Christmas</small></button>
+<button type="button" data-track="silent" class="xmas">《平安夜》<small>Silent Night · 安静温暖</small></button>
+<button type="button" data-track="joy" class="xmas wide">《普世欢腾》Joy to the World<small>明亮庄重 · 节日合唱感</small></button>
 <div class="trackGroup pop">流行音乐 · 原创合成</div>
 <button type="button" data-track="tomorrow" class="pop wide">《明天会更好听》<small>原创抒情流行 · 温暖治愈钢琴旋律</small></button>
 <button type="button" data-track="popballad" class="pop">流行抒情<small>钢琴 + 弦乐垫 · 慢板</small></button>
@@ -2290,7 +2298,7 @@ bind('year','yOut',function(v){return v+' 年'},renderWY);
 (function(){
 var fab=$('musicFab'),panel=$('musicPanel'),playBtn=$('musicPlayBtn'),status=$('musicStatus');
 var track='piano',playing=false,ctx=null,master=null,nodes=[],timers=[];
-var NAMES={tomorrow:'《明天会更好听》',popballad:'流行抒情',popbright:'轻快流行',popelec:'电子流行',popjazz:'爵士流行',popfolk:'民谣流行',piano:'治愈钢琴',strings:'温暖弦乐',windchime:'风铃',forest:'森林鸟鸣',ocean:'海浪',sleep:'睡前安神',guqin:'古琴',water:'流水',rain:'雨声',meditate:'冥想'};
+var NAMES={jingle:'《铃儿响叮当》Jingle Bells',wish:'《圣诞快乐歌》We Wish You a Merry Christmas',silent:'《平安夜》Silent Night',joy:'《普世欢腾》Joy to the World',tomorrow:'《明天会更好听》',popballad:'流行抒情',popbright:'轻快流行',popelec:'电子流行',popjazz:'爵士流行',popfolk:'民谣流行',piano:'治愈钢琴',strings:'温暖弦乐',windchime:'风铃',forest:'森林鸟鸣',ocean:'海浪',sleep:'睡前安神',guqin:'古琴',water:'流水',rain:'雨声',meditate:'冥想'};
 fab.onclick=function(){var open=panel.hidden;panel.hidden=!open;
 fab.setAttribute('aria-expanded',String(open));
 fab.setAttribute('aria-label',open?'关闭音乐播放器':'打开音乐播放器')};
@@ -2299,7 +2307,7 @@ b.onclick=function(){track=b.dataset.track;
 Array.prototype.forEach.call(panel.querySelectorAll('[data-track]'),function(x){
 x.classList.toggle('on',x===b)});
 if(playing){stopEngine();startEngine()}
-status.textContent=(playing?'正在播放：':'已选曲目：')+NAMES[track]+(playing?'（原创合成旋律）':'，点「播放」开始。')}});
+status.textContent=(playing?'正在播放：':'已选曲目：')+NAMES[track]+(playing?(['jingle','wish','silent','joy'].indexOf(track)>=0?'（公版圣诞旋律，浏览器合成）':'（原创合成旋律）'):'，点「播放」开始。')}});
 $('musicVol').addEventListener('input',function(){
 $('musicVolOut').textContent=this.value;
 if(master)master.gain.value=(+this.value/100)*0.9});
@@ -2447,13 +2455,58 @@ if(m){if(cfg.lead==='piano')pianoNote(mf(m),cfg.leadVol,2.8);
 else leadNote(m,cfg.lead,cfg.leadVol,stepDur*2.1,cfg.vibrato)}}
 if(cfg.swing&&s%2===1)setTimeout(function(){if(playing)playStep()},stepDur*330);
 else playStep()})}
+/* 圣诞节：公版圣诞旋律（Jingle Bells 1857 / We Wish You a Merry Christmas 传统歌谣 /
+   Silent Night 1818 / Joy to the World 18世纪旋律），WebAudio 钢琴+铃铛合成，循环播放。
+   notes=[MIDI音高,拍数]，chords=每小节和弦名 */
+var XMAS={
+jingle:{bpm:132,beatsPerBar:4,bells:true,
+chords:['C','C','C','C','F','C','G','G','C','C','C','C','F','C','G','C'],
+notes:[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1],[62,1],[64,4],
+[65,1],[65,1],[65,1],[65,1],[65,1],[64,1],[64,1],[64,1],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1],[62,1],[64,4],
+[65,1],[65,1],[65,1],[65,1],[65,1],[64,1],[64,1],[64,1],[67,1],[67,1],[65,1],[62,1],[60,4]]},
+wish:{bpm:116,beatsPerBar:4,bells:true,
+chords:['C','Am','G','G','C','F','G','C'],
+notes:[[67,1],[72,1],[72,1],[74,1],[72,1],[71,1],[69,1],[69,1],
+[74,1],[74,1],[76,1],[74,1],[72,1],[71,1],[67,2],
+[76,1],[76,1],[77,1],[76,1],[74,1],[72,1],[69,2],
+[67,1],[69,1],[71,1],[72,1],[72,4]]},
+silent:{bpm:72,beatsPerBar:3,bells:false,
+chords:['C','C','C','C','G','G','C','C','F','F','C','C','F','F','C','C','G','G','C','C','F','C'],
+notes:[[67,1.5],[69,0.5],[67,1],[64,3],[67,1.5],[69,0.5],[67,1],[64,3],
+[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],
+[69,2],[69,1],[72,1.5],[71,0.5],[69,1],[67,1.5],[69,0.5],[67,1],[64,3],
+[69,2],[69,1],[72,1.5],[71,0.5],[69,1],[67,1.5],[69,0.5],[67,1],[64,3],
+[74,2],[74,1],[77,1.5],[74,0.5],[71,1],[72,2],[76,1],[72,1.5],[67,0.5],[64,1],[65,1.5],[62,0.5],[60,4]]},
+joy:{bpm:104,beatsPerBar:4,bells:true,
+chords:['C','F','G','C','C','F','G','C'],
+notes:[[72,1.5],[71,0.5],[69,1],[67,1],[65,1],[64,1],[62,1],[60,1],
+[67,1],[69,1],[71,1],[72,1],[72,4],
+[72,1],[72,1],[71,1],[69,1],[67,1],[65,1],[64,2],
+[67,1],[69,1],[71,1],[72,1],[72,4]]}
+};
+var XCH={C:{bass:48,tones:[60,64,67]},F:{bass:41,tones:[57,60,65]},
+G:{bass:43,tones:[59,62,67]},Am:{bass:45,tones:[57,60,64]}};
+function xmasPlay(cfg){var stepDur=60/cfg.bpm/2,starts={},pos=0;
+cfg.notes.forEach(function(n){starts[pos]=n;pos+=Math.round(n[1]*2)});
+var total=pos,step=0,perBar=cfg.beatsPerBar*2;
+every(stepDur*1000,function(){var cur=step%total;step++;
+var bar=Math.floor(cur/perBar)%cfg.chords.length,s=cur%perBar,ch=XCH[cfg.chords[bar]];
+if(s===0){bassNote(ch.bass,0.14,stepDur*perBar*0.95);
+if(!cfg.bells)ch.tones.forEach(function(tn){pad(mf(tn),0.018,stepDur*perBar*1.05)})}
+if(s%2===0)pianoNote(mf(ch.tones[(s/2)%ch.tones.length]),cfg.bells?0.038:0.03,2.4);
+if(cfg.bells)hat(s%2?0.016:0.026,s===perBar-1);
+var n=starts[cur];
+if(n){pianoNote(mf(n[0]),0.20,Math.max(1.4,n[1]*stepDur*2.4));
+pluck(mf(n[0]+12),cfg.bells?0.055:0.028,2.0)}})}
 function startEngine(){
 if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;
 if(!AC){status.textContent='当前浏览器不支持 WebAudio，无法播放合成音乐。';return false}
 ctx=new AC();master=ctx.createGain();
 master.gain.value=(+$('musicVol').value/100)*0.9;master.connect(ctx.destination)}
 if(ctx.state==='suspended')ctx.resume();
-if(POP[track]){popPlay(POP[track]);
+if(XMAS[track]){xmasPlay(XMAS[track]);
+}else if(POP[track]){popPlay(POP[track]);
 }else if(track==='piano'){
 var chords=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]],step=0;
 var pattern=[0,1,2,3,2,1];
@@ -3654,7 +3707,7 @@ var CATS=[
 ['三维空间','#space3d','人体/太阳系/经络','三维 3D 旋转 太阳系 经络穴位'],
 ['卫星图 · 航空轨迹','#magsat','实时数据','卫星 航班 轨迹 地图']]},
 {name:'🎵 音乐生活',items:[
-['音乐播放器','#music','治愈+流行','音乐 治愈 流行 播放'],
+['音乐播放器','#music','圣诞+治愈+流行','音乐 圣诞节 铃儿响叮当 平安夜 圣诞快乐歌 治愈 流行 播放'],
 ['五大音乐平台','#music','网易云 QQ 酷狗 汽水 Spotify','网易云 QQ音乐 酷狗 汽水 Spotify 歌曲 明天你好 听原唱'],
 ['当天饮食起居','#daily','生活清单','生活 饮食 起居 泡脚'],
 ['全球宜居','#livable','生活参考','宜居 生活 城市']]}];
