@@ -140,6 +140,17 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 #neOpen{display:inline-block;margin-top:6px;font-size:12px;color:#7ef0c9}
 .netease.qq h4{color:#4be38a}
 .netease.qq .neRow button{background:#1fae5c}
+.netease.kugou h4{color:#5db9ff}
+.netease.kugou .neRow button{background:#1687d9}
+.netease.qishui h4{color:#ff9d6b}
+.netease.qishui .neRow button{background:#e8542f}
+.netease.spotify h4{color:#1ed760}
+.netease.spotify .neRow button{background:#1db954;color:#04150a}
+.extPlayer{margin-top:10px}
+.extPlayer iframe{display:block;width:100%;height:460px;border:0;border-radius:10px;background:#fff}
+.extPlayer iframe.sp{height:152px;background:#121212}
+.extPlayer iframe.spTall{height:352px;background:#121212}
+.extOpen{display:inline-block;margin-top:6px;font-size:12px;color:#7ef0c9}
 /* 人体模型 */
 .bodywrap{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:16px;align-items:start}
 @media(max-width:820px){.bodywrap{grid-template-columns:1fr}}
@@ -816,7 +827,7 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 <button id="musicFab" type="button" aria-label="打开音乐播放器" aria-expanded="false">🎵</button>
 <div id="musicPanel" hidden role="region" aria-label="音乐播放器">
 <h3>🎵 音乐 · 治愈与流行</h3>
-<p class="note" style="margin:0">浏览器实时合成的原创旋律（无外链音频，不会自动播放）。点曲目一键切换，播放中切换立即生效。想听原唱歌曲，用下面网易云入口。</p>
+<p class="note" style="margin:0">浏览器实时合成的原创旋律（无外链音频，不会自动播放）。点曲目一键切换，播放中切换立即生效。想听原唱歌曲，用下面五大平台入口：网易云、Spotify 可页内嵌入官方播放器直接听；QQ音乐、汽水音乐尝试页内嵌入官方页面；酷狗官网禁止嵌入，只能跳转。</p>
 <div class="tracks">
 <div class="trackGroup pop">流行音乐 · 原创合成</div>
 <button type="button" data-track="tomorrow" class="pop wide">《明天会更好听》<small>原创抒情流行 · 温暖治愈钢琴旋律</small></button>
@@ -850,10 +861,34 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </div>
 <div class="netease qq">
 <h4>QQ音乐 · 听原唱</h4>
-<p class="note" style="margin:0">QQ音乐没有官方外链播放器，无法在本页内嵌播放；搜歌和粘贴的歌曲链接都会跳转到 QQ音乐官方网页 / App 播放，以官方播放为准。</p>
-<div class="neRow"><input id="qqSearch" type="search" placeholder="歌名 / 歌手，如 明天你好" aria-label="在QQ音乐搜索歌曲"><button id="qqSearchBtn" type="button">去QQ音乐搜</button></div>
-<div class="neRow"><input id="qqLink" type="text" placeholder="粘贴QQ音乐歌曲链接" aria-label="QQ音乐歌曲链接"><button id="qqGoBtn" type="button">跳转播放</button></div>
-<p class="note" id="qqStatus" style="margin:8px 0 0">支持 y.qq.com 的歌曲链接，也可只填歌曲 songmid。</p>
+<p class="note" style="margin:0">QQ音乐没有官方外链播放器组件；这里把 QQ音乐官方网页版直接嵌入本页，搜歌、点歌都在页内完成，不用跳走。若嵌入区空白或要登录，用下方链接去官方页面 / App 播放。</p>
+<div class="neRow"><input id="qqSearch" type="search" placeholder="歌名 / 歌手，如 明天你好" aria-label="在QQ音乐搜索歌曲"><button id="qqSearchBtn" type="button">页内搜歌</button></div>
+<div class="neRow"><input id="qqLink" type="text" placeholder="粘贴QQ音乐歌曲链接" aria-label="QQ音乐歌曲链接"><button id="qqGoBtn" type="button">页内打开</button></div>
+<p class="note" id="qqStatus" style="margin:8px 0 0">支持 y.qq.com 的歌曲链接，也可只填歌曲 songmid；嵌入的是官方网页，非破解接口。</p>
+<div class="extPlayer" id="qqPlayer"></div>
+</div>
+<div class="netease kugou">
+<h4>酷狗音乐 · 听原唱</h4>
+<p class="note" style="margin:0">酷狗没有官方外链播放器，且官网设置了禁止被其他网页嵌入（X-Frame-Options: SAMEORIGIN，已核实），页内嵌不了；搜歌和粘贴链接只能跳转酷狗官方网页 / App 播放，不用非官方破解接口。</p>
+<div class="neRow"><input id="kgSearch" type="search" placeholder="歌名 / 歌手，如 明天你好" aria-label="在酷狗音乐搜索歌曲"><button id="kgSearchBtn" type="button">去酷狗搜</button></div>
+<div class="neRow"><input id="kgLink" type="text" placeholder="粘贴酷狗歌曲链接" aria-label="酷狗音乐歌曲链接"><button id="kgGoBtn" type="button">跳转播放</button></div>
+<p class="note" id="kgStatus" style="margin:8px 0 0">支持 kugou.com 的歌曲 / 分享链接（如 www.kugou.com/mixsong/…、t.kugou.com 短链）。</p>
+</div>
+<div class="netease qishui">
+<h4>汽水音乐 · 听原唱</h4>
+<p class="note" style="margin:0">汽水音乐没有官方网页版播放器和外链播放组件，官网（qishui.douyin.com）主要是 App 入口；粘贴 App 分享链接会尝试把官方 H5 预览页嵌入本页，搜歌则去官网 / App 内搜索。不用非官方破解接口。</p>
+<div class="neRow"><input id="qsSearch" type="search" placeholder="歌名 / 歌手，如 明天你好" aria-label="在汽水音乐搜索歌曲"><button id="qsSearchBtn" type="button">去汽水官网</button></div>
+<div class="neRow"><input id="qsLink" type="text" placeholder="粘贴汽水音乐分享链接" aria-label="汽水音乐分享链接"><button id="qsGoBtn" type="button">页内打开</button></div>
+<p class="note" id="qsStatus" style="margin:8px 0 0">支持 qishui.douyin.com / v.douyin.com 等官方分享链接；嵌入区若只显示下载引导，点下方链接去官方页面或 App 听。</p>
+<div class="extPlayer" id="qsPlayer"></div>
+</div>
+<div class="netease spotify">
+<h4>Spotify · 听原唱</h4>
+<p class="note" style="margin:0">Spotify 有官方嵌入播放器：粘贴歌曲 / 专辑 / 歌单链接，直接在本页播放（未登录 Spotify 时为 30 秒试听，登录后完整播放，以官方规则为准）。</p>
+<div class="neRow"><input id="spSearch" type="search" placeholder="歌名 / 歌手，如 明天你好" aria-label="在Spotify搜索歌曲"><button id="spSearchBtn" type="button">去Spotify搜</button></div>
+<div class="neRow"><input id="spLink" type="text" placeholder="粘贴 Spotify 链接或 spotify:track:ID" aria-label="Spotify 链接"><button id="spLoadBtn" type="button">嵌入播放</button></div>
+<p class="note" id="spStatus" style="margin:8px 0 0">支持 open.spotify.com 的 track / album / playlist / artist / episode / show 链接。</p>
+<div class="extPlayer" id="spPlayer"></div>
 </div>
 </div>
 <nav id="bottomNav" aria-label="手机底部导航">
@@ -2506,24 +2541,84 @@ $('neSearchBtn').onclick=neSearch;
 $('neLoadBtn').onclick=neLoad;
 $('neSearch').addEventListener('keydown',function(e){if(e.key==='Enter')neSearch()});
 $('neLink').addEventListener('keydown',function(e){if(e.key==='Enter')neLoad()});
-/* QQ音乐：无官方外链播放器，搜索与粘贴链接均跳转 QQ音乐官方网页/App 播放 */
+/* QQ音乐：无官方外链播放器组件，页内嵌入 QQ音乐官方网页版（y.qq.com 未禁止嵌入）；空白时用下方链接跳转官方 */
+function embedOfficial(boxId,url,title,cls){
+pauseSynthForExternal();
+var box=$(boxId);box.innerHTML='';
+var f=document.createElement('iframe');f.src=url;f.title=title;
+if(cls)f.className=cls;
+f.setAttribute('allow','autoplay; encrypted-media; fullscreen; picture-in-picture');
+f.setAttribute('loading','lazy');
+box.appendChild(f);
+var a=document.createElement('a');a.className='extOpen';a.target='_blank';a.rel='noopener';
+a.href=url;a.textContent='在官方页面打开 ↗';
+box.appendChild(a)}
 function qqSearch(){var q=$('qqSearch').value.trim();
-if(!q){$('qqStatus').textContent='先输入歌名或歌手，再去QQ音乐搜。';return}
-window.open('https://y.qq.com/n/ryqq/search?w='+encodeURIComponent(q),'_blank','noopener');
-$('qqStatus').textContent='已在新窗口打开QQ音乐搜索「'+q+'」，在官方页面点播放即可。'}
+if(!q){$('qqStatus').textContent='先输入歌名或歌手，再页内搜歌。';return}
+embedOfficial('qqPlayer','https://y.qq.com/n/ryqq/search?w='+encodeURIComponent(q),'QQ音乐官方网页版');
+$('qqStatus').textContent='已在本页嵌入 QQ音乐官方搜索「'+q+'」，在上方嵌入区点歌播放；若空白，点「在官方页面打开」。'}
 function qqGo(){var v=$('qqLink').value.trim(),url='';
 var link=v.match(/https?:\/\/[^\s]+/);
 if(link){try{var u=new URL(link[0]);
 if(/(^|\.)qq\.com$/i.test(u.hostname))url=u.href}catch(e){}}
 else if(/^[A-Za-z0-9_-]{8,}$/.test(v))url='https://y.qq.com/n/ryqq/songDetail/'+encodeURIComponent(v);
 if(!url){$('qqStatus').textContent='没认出QQ音乐链接：请粘贴 y.qq.com 的歌曲链接，或只填歌曲 songmid。';return}
-pauseSynthForExternal();
-window.open(url,'_blank','noopener');
-$('qqStatus').textContent='已跳转QQ音乐官方页面播放（QQ音乐无官方外链播放器，不能在本页内嵌）。'}
+embedOfficial('qqPlayer',url,'QQ音乐官方网页版');
+$('qqStatus').textContent='已在本页嵌入 QQ音乐官方页面，点里面的 ▶ 播放；若空白或需登录，点「在官方页面打开」。'}
 $('qqSearchBtn').onclick=qqSearch;
 $('qqGoBtn').onclick=qqGo;
 $('qqSearch').addEventListener('keydown',function(e){if(e.key==='Enter')qqSearch()});
 $('qqLink').addEventListener('keydown',function(e){if(e.key==='Enter')qqGo()});
+/* 酷狗音乐：无官方外链播放器，官网 X-Frame-Options: SAMEORIGIN 禁止嵌入，只能跳转官方 */
+function kgSearch(){var q=$('kgSearch').value.trim();
+if(!q){$('kgStatus').textContent='先输入歌名或歌手，再去酷狗搜。';return}
+window.open('https://www.kugou.com/yy/html/search.html#searchType=song&searchKeyWord='+encodeURIComponent(q),'_blank','noopener');
+$('kgStatus').textContent='已在新窗口打开酷狗搜索「'+q+'」（酷狗禁止页内嵌入），在官方页面点播放即可。'}
+function kgGo(){var v=$('kgLink').value.trim(),url='';
+var link=v.match(/https?:\/\/[^\s]+/);
+if(link){try{var u=new URL(link[0]);
+if(/(^|\.)kugou\.com$/i.test(u.hostname))url=u.href}catch(e){}}
+if(!url){$('kgStatus').textContent='没认出酷狗链接：请粘贴 kugou.com 的歌曲或分享链接。';return}
+pauseSynthForExternal();
+window.open(url,'_blank','noopener');
+$('kgStatus').textContent='已跳转酷狗官方页面播放（酷狗禁止页内嵌入，不能在本页内嵌）。'}
+$('kgSearchBtn').onclick=kgSearch;
+$('kgGoBtn').onclick=kgGo;
+$('kgSearch').addEventListener('keydown',function(e){if(e.key==='Enter')kgSearch()});
+$('kgLink').addEventListener('keydown',function(e){if(e.key==='Enter')kgGo()});
+/* 汽水音乐：无官方网页播放器/外链组件；官网为 App 入口，分享链接尝试页内嵌入官方 H5 预览 */
+function qsSearch(){var q=$('qsSearch').value.trim();
+window.open('https://qishui.douyin.com/','_blank','noopener');
+$('qsStatus').textContent=q?('汽水没有网页版搜索，已打开汽水官网；请在汽水 App 内搜索「'+q+'」，或把 App 分享链接粘贴到下面页内打开。'):'已打开汽水官网（App 入口）；汽水没有网页版搜索，请在 App 内搜歌后把分享链接粘贴到下面。'}
+function qsGo(){var v=$('qsLink').value.trim(),url='';
+var link=v.match(/https?:\/\/[^\s]+/);
+if(link){try{var u=new URL(link[0]);
+if(/(^|\.)(douyin\.com|iesdouyin\.com)$/i.test(u.hostname))url=u.href}catch(e){}}
+if(!url){$('qsStatus').textContent='没认出汽水链接：请粘贴 qishui.douyin.com 或 v.douyin.com 的官方分享链接。';return}
+embedOfficial('qsPlayer',url,'汽水音乐官方分享页');
+$('qsStatus').textContent='已尝试在本页嵌入汽水官方分享页；若只显示下载引导或空白，点「在官方页面打开」去官方页面 / App 听。'}
+$('qsSearchBtn').onclick=qsSearch;
+$('qsGoBtn').onclick=qsGo;
+$('qsSearch').addEventListener('keydown',function(e){if(e.key==='Enter')qsSearch()});
+$('qsLink').addEventListener('keydown',function(e){if(e.key==='Enter')qsGo()});
+/* Spotify：官方嵌入播放器 iframe 页内播放 */
+function spSearch(){var q=$('spSearch').value.trim();
+if(!q){$('spStatus').textContent='先输入歌名或歌手，再去Spotify搜。';return}
+window.open('https://open.spotify.com/search/'+encodeURIComponent(q),'_blank','noopener');
+$('spStatus').textContent='已在新窗口打开 Spotify 搜索「'+q+'」，找到后复制链接粘贴到下面，即可页内嵌入播放。'}
+function spLoad(){var v=$('spLink').value.trim(),m=
+v.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]+)/i)||
+v.match(/^spotify:(track|album|playlist|artist|episode|show):([A-Za-z0-9]+)$/i)||
+(/^[A-Za-z0-9]{22}$/.test(v)?[v,'track',v]:null);
+if(!m){$('spStatus').textContent='没认出 Spotify 链接：请粘贴 open.spotify.com 的歌曲/专辑/歌单链接，或 spotify:track:ID。';return}
+var type=m[1].toLowerCase(),id=m[2];
+embedOfficial('spPlayer','https://open.spotify.com/embed/'+type+'/'+id+'?utm_source=generator','Spotify 官方播放器',
+(type==='track'||type==='episode')?'sp':'sp spTall');
+$('spStatus').textContent='已嵌入 Spotify 官方播放器，点里面的 ▶ 在本页播放（未登录为 30 秒试听）。'}
+$('spSearchBtn').onclick=spSearch;
+$('spLoadBtn').onclick=spLoad;
+$('spSearch').addEventListener('keydown',function(e){if(e.key==='Enter')spSearch()});
+$('spLink').addEventListener('keydown',function(e){if(e.key==='Enter')spLoad()});
 })();
 
 /* 抗衰老空间 · 访客埋点 v2（匿名计数，后台在私有空间读取同一 namespace） */
@@ -3560,7 +3655,7 @@ var CATS=[
 ['卫星图 · 航空轨迹','#magsat','实时数据','卫星 航班 轨迹 地图']]},
 {name:'🎵 音乐生活',items:[
 ['音乐播放器','#music','治愈+流行','音乐 治愈 流行 播放'],
-['网易云 / QQ 音乐','#music','听原唱','网易云 QQ音乐 歌曲 明天你好'],
+['五大音乐平台','#music','网易云 QQ 酷狗 汽水 Spotify','网易云 QQ音乐 酷狗 汽水 Spotify 歌曲 明天你好 听原唱'],
 ['当天饮食起居','#daily','生活清单','生活 饮食 起居 泡脚'],
 ['全球宜居','#livable','生活参考','宜居 生活 城市']]}];
 var pins=['睡眠医学','知源经络 · 361 穴','天气 · 子午流注','三维空间','音乐播放器'];
