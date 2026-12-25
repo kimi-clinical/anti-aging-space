@@ -199,13 +199,92 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 #tcmLink{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(150deg,#1d1830,#07332f);border:1px solid #5b4a8a;border-radius:14px;padding:13px 15px;line-height:1.7}
 #tcmLink b{color:#c9a7ff}
 #tcmLink button{min-height:40px;padding:7px 15px;border-radius:999px;border:1px solid #c9a7ff;background:transparent;color:#e3d7ff;font-weight:700;cursor:pointer}
+
+/* 分类导航 + 目录 */
+nav{align-items:flex-start}
+.navgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px 4px 4px;border:1px solid #12384a;border-radius:14px;background:#05162788}
+.navgroup>span{font-size:12px;font-weight:800;color:#ffc46b;letter-spacing:.08em;padding:0 4px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.catbox{background:#08233c;border:1px solid #16465e;border-radius:14px;padding:13px}
+.catbox h3{margin:0 0 9px;font-size:16px;color:#7ef0c9}
+.catbox a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:#d9fff2;background:#04182b;border:1px solid #16465e;border-radius:10px;padding:10px 11px;margin-top:7px;font-size:14.5px;min-height:44px;align-items:center}
+.catbox a small{color:#8fb6bc;text-align:right}
+.catbox a:hover,.catbox a:focus-visible{border-color:#2ee6a8}
+/* 经络 */
+.appcard{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:linear-gradient(150deg,#1d1830,#07332f);border:1px solid #8a6fd6;border-radius:16px;padding:16px}
+@media(max-width:640px){.appcard{grid-template-columns:1fr}}
+.appcard h3{margin:0 0 6px;font-size:19px;color:#e3d7ff}
+.applinks{display:flex;flex-wrap:wrap;gap:9px}
+.applinks a{display:inline-flex;align-items:center;min-height:48px;padding:10px 17px;border-radius:12px;text-decoration:none;font-weight:800;background:linear-gradient(90deg,#8a6fd6,#2ee6a8);color:#10102a}
+.applinks a.alt{background:#04182b;color:#c9a7ff;border:1px solid #8a6fd6}
+.mergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:12px}
+.mergrid .card.now{border-color:#ffc46b;box-shadow:0 0 0 1px #ffc46b88}
+.merwrap{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:16px;align-items:start;margin-top:14px}
+@media(max-width:760px){.merwrap{grid-template-columns:1fr}}
+.merstage{background:radial-gradient(360px 460px at 50% 38%,#241a4a 0%,#04182b 74%);border:1px solid #5b4a8a;border-radius:16px;padding:8px;text-align:center}
+.merstage svg{width:100%;max-width:310px;height:auto}
+.pointgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-top:12px}
+@media(max-width:560px){.pointgrid{grid-template-columns:1fr 1fr}.pointgrid .card b{font-size:14px}}
+.pointgrid .tag{display:inline-block;font-size:11px;color:#e3d7ff;border:1px solid #5b4a8a;border-radius:999px;padding:1px 8px;margin-bottom:6px}
+#merNow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(150deg,#2c2410,#1d1830);border:1px solid #ffc46b88;border-radius:14px;padding:13px 15px;line-height:1.65;margin-top:14px}
+#merNow b{color:#ffc46b}
+#merNow button{min-height:42px;padding:8px 15px;border-radius:999px;border:0;background:#ffc46b;color:#2c1e06;font-weight:800;cursor:pointer}
+/* 三维空间 */
+#glBox{position:relative;height:480px;border-radius:16px;overflow:hidden;border:1px solid #1c5a72;background:radial-gradient(600px 420px at 50% 42%,#0a2c50,#020a18 78%);touch-action:none;cursor:grab}
+#glBox:active{cursor:grabbing}
+#glBox canvas{display:block;width:100%;height:100%}
+#glHint{position:absolute;left:10px;bottom:10px;right:10px;pointer-events:none;font-size:12.5px;color:#bfe9e2;background:#04182bcc;border:1px solid #16465e;border-radius:10px;padding:7px 10px;line-height:1.55}
+@media(max-width:640px){#glBox{height:400px}}
+#errToast{position:fixed;left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;max-width:min(340px,calc(100vw - 100px));background:#2c2410f2;border:1px solid #ffc46b;color:#ffe1a8;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.6;box-shadow:0 8px 24px #000a}
+section{scroll-margin-top:118px}
+@media(max-width:640px){section{scroll-margin-top:150px}}
+/* 五大分类 / 搜索置顶 / 底部导航 / 睡眠 */
+.catitem{display:flex;gap:6px;margin-top:7px}
+.catitem a{flex:1;margin-top:0!important}
+.pinbtn{flex:none;width:44px;min-height:44px;border-radius:10px;border:1px solid #16465e;background:#04182b;color:#8fb6bc;cursor:pointer;font-size:17px}
+.pinbtn.on{color:#ffc46b;border-color:#ffc46b}
+#pinRow a{text-decoration:none;display:inline-flex;align-items:center}
+.sleepmetrics .metric b{color:#ff9d4d}
+canvas.hypno{height:auto;aspect-ratio:1000/430}
+#stageCanvas{aspect-ratio:1000/360}
+#bottomNav{display:none}
+@media(max-width:760px){
+nav[aria-label="分类导航"]{display:none}
+.hero{padding:16px 16px 8px}.hero p{font-size:14.5px;line-height:1.6;margin:8px 0}
+section{scroll-margin-top:16px}
+#bottomNav{display:flex;position:fixed;top:auto;left:0;right:0;bottom:0;z-index:55;
+background:#04101ff2;backdrop-filter:blur(10px);border-top:1px solid #1c5a72;
+padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#bottomNav a{display:block;flex:1;border:0;text-align:center;text-decoration:none;color:#9fc6c9;
+font-size:12px;line-height:1.35;padding:5px 1px;border-radius:10px;min-height:48px}
+#bottomNav a b{display:block;font-size:19px;line-height:1.25}
+#bottomNav a.on{color:#2ee6a8;background:#07332f}
+body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#musicFab{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#musicPanel{bottom:calc(154px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#errToast{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 </style></head><body>
 <header class="hero"><h1>抗衰老<span>空间</span></h1>
-<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气 · 宇宙运行变化 · 可交互人体模型 · 中药医书互联。一个页面，全部可调参数模拟。</p>
+<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气 · 宇宙运行变化 · 可交互人体模型 · 知源经络（十二经络 / 361 穴） · 三维空间（人体 / 太阳系 / 经络） · 中药医书互联。五大分类整理，一个页面全部可调。</p>
 <div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
-<nav>
-<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·卫星航班</a><a href="#universe">宇宙运行</a><a href="#body">人体模型</a><a href="#tcm">中药医书</a><a href="#gpsnet">GPS·网络</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
+<nav aria-label="分类导航">
+<div class="navgroup"><span>总览</span><a href="#catalog">目录</a><a href="#fullver">指标·生活·补剂</a></div>
+<div class="navgroup"><span>天时地理</span><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·地图·航班</a><a href="#wuyun">五运六气</a><a href="#livable">全球宜居</a><a href="#gpsnet">GPS·网络</a></div>
+<div class="navgroup"><span>人体健康</span><a href="#hallmarks">衰老标志</a><a href="#circadian">24小时</a><a href="#cell">细胞</a><a href="#gene">基因</a><a href="#sleep">睡眠</a><a href="#body">人体模型</a></div>
+<div class="navgroup"><span>中医经络</span><a href="#meridian">知源经络·361穴名录</a><a href="#tcm">中药医书</a></div>
+<div class="navgroup"><span>宇宙三维</span><a href="#universe">宇宙运行</a><a href="#space3d">三维空间</a></div>
+<div class="navgroup"><span>音乐生活</span><a href="#catalog" data-open-music>🎵 音乐</a><a href="#daily">生活清单</a></div>
 </nav><main>
+
+<section id="catalog"><h2><i>总览</i> 首页总览 · 五大分类目录</h2><p class="sub">与抗衰老空间完整版互联：总览 / 24小时 / 细胞 / 基因 / 睡眠 / 衰老 / 指标 / 生活 / 补剂 / 中医 / 模拟，模块可互跳。搜索模块名直达，点 ☆ 把常用模块置顶（本次浏览内有效）。重模块懒加载，接口失败不白屏。</p>
+<input class="tcmsearch" id="modSearch" type="search" placeholder="🔍 搜索模块：睡眠 / 经络 / 天气 / 音乐 / 三维 / 补剂…" autocomplete="off" aria-label="搜索模块">
+<p class="note" id="modSearchNote" style="margin:8px 0 0"></p>
+<h3 style="margin:16px 0 8px;color:#ffc46b">📌 常用置顶</h3>
+<div class="chips" id="pinRow" style="margin-top:0"></div>
+<div class="catgrid" id="catGrid" style="margin-top:16px"></div>
+<p class="note" id="stableNote" style="margin:12px 0 0">运行状态：页面已加载，模块隔离运行中。</p>
+</section>
 
 <section id="hallmarks"><h2><i>01</i> 十二衰老标志</h2><p class="sub">López-Otín 等《Cell》2023 框架。拖动年龄，看各标志模拟负荷；点任意一张卡看干预杠杆。<span class="badge sim">测试数据（模拟）</span></p>
 <div class="ctrl"><label>年龄 <output id="ageOut">45 岁</output><input type="range" id="age" min="20" max="90" value="45"></label>
@@ -540,6 +619,55 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 </div>
 </section>
 
+
+<section id="meridian"><h2><i>经络</i> 知源经络 · 十二经络与 361 穴位</h2><p class="sub">接入知源经络穴位 APP（原中济经络穴位）：本页提供十二经络循行示意、361 个经穴名录速查与子午流注当令经络，并与人体模型、中药医书互联；3D 精细取穴请打开 APP。经络穴位为传统理论与教学参考，非诊断、非医疗建议，针灸艾灸请由专业人员操作。<span class="badge sim">传统理论参考</span></p>
+<div class="appcard">
+<div><h3>📱 知源经络穴位 APP</h3>
+<p class="note" style="margin:0">3D 人体经络穴位与解剖模型、十二正经与奇经八脉、取穴视频等（开发者：重庆知源健康管理有限公司）。未检索到官方网页版，网页端用下方经络模块，精细 3D 请装 APP；免费下载、含内购会员，以应用商店页面为准。</p></div>
+<div class="applinks">
+<a href="https://apps.apple.com/cn/app/%E7%9F%A5%E6%BA%90%E7%BB%8F%E7%BB%9C%E7%A9%B4%E4%BD%8D-3d%E4%BA%BA%E4%BD%93%E8%A7%A3%E5%89%96%E4%B8%8E%E4%B8%AD%E5%8C%BB%E9%92%88%E7%81%B8%E6%8E%A8%E6%8B%BF%E8%88%8C%E8%AF%8A%E7%9C%9F%E4%BA%BA%E8%A7%86%E9%A2%91%E5%9B%BE%E8%B0%B1%E5%A4%A7%E5%85%A8/id1554030035?platform=mac" target="_blank" rel="noopener">🍎 App Store 下载（iPhone / iPad / Mac）</a>
+<a class="alt" href="https://r.app.xiaomi.com/details?id=com.mc.acupoint_3d" target="_blank" rel="noopener">🤖 安卓下载（小米应用商店）</a>
+</div>
+<p class="note" style="margin:0;grid-column:1/-1">其他安卓机型：在手机自带应用商店（华为 / 应用宝 / OPPO / vivo 等）搜索「知源经络穴位」安装认准开发者「重庆知源健康管理有限公司」，勿下第三方改包。</p>
+</div>
+<div id="merNow"><span id="merNowText">按所选城市当地时间计算当令经络…</span><button type="button" id="merNowBtn">查看当令经络</button></div>
+<h3 style="margin:20px 0 4px">十二经络 · 循行与主治</h3>
+<p class="note" style="margin:0">金框为子午流注当令经络（随上方城市当地时间变化）。点任意经络看循行图、主治方向与重点穴位。</p>
+<div class="mergrid" id="merGrid"></div>
+<div class="merwrap">
+<div class="merstage"><svg id="merSvg" viewBox="0 0 300 560" role="img" aria-label="经络循行示意图"></svg>
+<p class="note" id="merStageNote" style="margin:2px 0 8px">循行路线为教学示意，非精确体表定位</p></div>
+<div><div class="detail" id="merDetail" style="margin-top:0">正在加载经络数据…</div>
+<div class="linkchips" id="merLinks"></div></div>
+</div>
+<h3 style="margin:24px 0 4px">361 经穴名录 · 重点穴定位主治速查</h3>
+<p class="note" style="margin:0">十二经 309 穴 + 任脉 24 穴 + 督脉 28 穴 = 361 穴。重点穴位附定位与主治参考；其余穴位列归经与该经主治方向，精确体表定位请在知源经络 APP 的 3D 模型上核对。名录滚动到此处才渲染，搜索即时过滤。</p>
+<input class="tcmsearch" id="pointSearch" type="search" placeholder="搜索穴位：穴名 / 经络 / 主治，如 足三里、胃经、失眠" autocomplete="off" aria-label="搜索穴位">
+<div class="chips" id="pointChips" aria-label="按经络筛选穴位"></div>
+<p class="note" id="pointCount" style="margin:10px 0 0">穴位名录待加载…</p>
+<div class="pointgrid" id="pointGrid"></div>
+<div class="detail" id="pointDetail" hidden></div>
+<div class="rtbtns"><button type="button" id="pointMoreBtn" hidden>显示更多穴位</button><span class="note">为保持流畅，每次渲染 48 个，点「显示更多」继续。</span></div>
+</section>
+
+<section id="space3d"><h2><i>三维</i> 三维空间 · 人体 / 太阳系 / 经络穴位</h2><p class="sub">WebGL 三维模型：拖动旋转、双指或滚轮缩放。模型为教学示意（比例非解剖精确、行星大小距离非真实比例）。滚动到此处才加载 3D 引擎；低端机、省电模式或 WebGL 不可用时自动降级 2D 示意，不影响其他模块。<span class="badge sim">教学示意（模拟）</span></p>
+<div class="seg" role="group" aria-label="三维模式">
+<button type="button" data-glmode="body" class="on">🧍 三维人体</button>
+<button type="button" data-glmode="solar">🪐 三维太阳系</button>
+<button type="button" data-glmode="meridian">🧭 三维经络穴位</button>
+</div>
+<div class="rtbtns">
+<button type="button" id="glRotateBtn" class="on" aria-pressed="true">自动旋转：开</button>
+<button type="button" id="glResetBtn">重置视角</button>
+<button type="button" id="glQualityBtn">画质：自动</button>
+<span class="note" id="glStatus">3D 引擎待加载（滚动到此处自动加载）…</span>
+</div>
+<div id="glBox" aria-label="三维模型画布，可拖动旋转、双指缩放">
+<div id="glHint">👆 单指拖动旋转 · 双指捏合缩放 · 电脑滚轮缩放。经络模式下紫色线为十二经络示意、金点为重点穴位。</div>
+</div>
+<p class="note" style="margin:10px 0 0">三维人体含半透明体表与主要脏腑示意；三维太阳系含八大行星轨道动画（离开本模块自动暂停省电）；三维经络在人体表面叠加经络线与穴位点，与上方经络模块互通——在经络模块选经络后切到这里可对照查看。</p>
+</section>
+
 <section id="tcm"><h2><i>医书</i> 中药医书 · 互联入口</h2><p class="sub">核心医书 218 部目录摘要（18 学科筛选 + 搜索）· 经典方剂 28 首（只列药味名，不给剂量）· 64 味中药速查（性味归经功效）。与上方人体模型、子午流注、五运六气互联：点器官看相关医书条文，点书名/方名/药名互相跳转。教学参考，非医嘱，用药请咨询中医师。<span class="badge sim">传统理论参考</span></p>
 <div id="tcmLink"><span id="tcmLinkText">正在联动子午流注与五运六气…</span>
 <button type="button" id="tcmGoZiwu">在人体模型看当令脏腑</button>
@@ -591,14 +719,46 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <label>APOE 型 <select id="gApoe"><option value="2">ε2 携带</option><option value="3" selected>ε3/ε3</option><option value="4">ε4 携带</option></select></label></div>
 <div class="metrics" id="geneMetrics"></div><div class="detail" id="geneDetail"></div></section>
 
-<section id="sleep"><h2><i>06</i> 睡眠医学 · 神经认知</h2><p class="sub">整夜睡眠结构与次日认知模拟：咖啡因、晚间光照与作息规律都会改写深睡占比。<span class="badge sim">测试数据（模拟）</span></p>
+<section id="sleep"><h2><i>睡眠</i> 睡眠医学 · 神经认知</h2><p class="sub">与完整版一致的睡眠分期模拟：示意建模，输出是模拟人物的一晚，不是你的监测结果。拖动参数，入睡潜伏、WASO、觉醒次数、效率、质量与 N1/N2/N3/REM 占比实时重算；下方附 ISI 失眠严重程度自评与 CBT-I 原则。<span class="badge sim">测试数据（模拟）</span></p>
 <div class="ctrl">
-<label>睡眠时长（小时）<output id="sDurOut"></output><input type="range" id="sDur" min="4" max="10" step="0.25" value="7.5"></label>
-<label>入睡时刻 <output id="sBedOut"></output><input type="range" id="sBed" min="21" max="27" step="0.5" value="23.5"></label>
-<label>咖啡因距入睡（小时）<output id="sCafOut"></output><input type="range" id="sCaf" min="0" max="14" value="8"></label>
-<label>睡前屏幕光照强度 <output id="sLightOut"></output><input type="range" id="sLight" min="0" max="100" value="45"></label>
-<label>作息规律度 <output id="sRegOut"></output><input type="range" id="sReg" min="0" max="100" value="65"></label></div>
-<canvas id="sleepCanvas" width="900" height="300"></canvas><div class="metrics" id="sleepMetrics"></div></section>
+<label>在床时长（上床→起床，小时）<output id="sDurOut"></output><input type="range" id="sDur" min="5" max="10" step="0.25" value="8"></label>
+<label>上床时刻 <output id="sBedOut"></output><input type="range" id="sBed" min="21" max="27" step="0.5" value="23"></label>
+<label>咖啡因距上床（小时）<output id="sCafOut"></output><input type="range" id="sCaf" min="0" max="14" value="8"></label>
+<label>睡前屏幕光照强度 <output id="sLightOut"></output><input type="range" id="sLight" min="0" max="100" value="35"></label>
+<label>作息规律度 <output id="sRegOut"></output><input type="range" id="sReg" min="0" max="100" value="70"></label>
+<label>午睡时长（分钟）<output id="sNapOut"></output><input type="range" id="sNap" min="0" max="120" step="5" value="20"></label>
+</div>
+<div class="metrics sleepmetrics" id="sleepMetrics"></div>
+<h3 id="hypnoTitle" style="margin:20px 0 6px">睡眠分期图（模拟一晚）</h3>
+<canvas id="sleepCanvas" class="hypno" width="1000" height="430"></canvas>
+<p class="note" style="margin:10px 0 0">正常一晚约 4–6 个约 90 分钟周期：前半夜深睡（N3）多，后半夜 REM 多。熬夜推迟入睡压缩深睡窗口，早起砍掉的主要是 REM；咖啡因与长午睡让觉醒插入、效率下降。</p>
+<canvas id="stageCanvas" class="hypno" width="1000" height="360"></canvas>
+<div class="metrics" id="stageMetrics"></div>
+<div class="detail" id="sleepDetail"></div>
+<h3 style="margin:22px 0 6px">ISI 失眠严重程度自评（近两周）</h3>
+<p class="note" style="margin:0">每题 0–4 分：0 无 / 1 轻度 / 2 中度 / 3 重度 / 4 极重度。总分 0–7 无临床失眠，8–14 亚临床，15–21 中度，22–28 重度。自评仅作参考，不能替代临床诊断。</p>
+<div class="ctrl" id="isiBox"></div>
+<div class="detail" id="isiResult"></div>
+<h3 style="margin:22px 0 6px">CBT-I 失眠认知行为疗法 · 核心原则</h3>
+<div class="grid">
+<div class="card" style="cursor:default"><b>刺激控制</b><small>困了才上床；躺下约 20 分钟睡不着就起身到暗处放松，困了再回床；床只用于睡眠。</small></div>
+<div class="card" style="cursor:default"><b>睡眠限制</b><small>先把在床时间压缩到接近实际睡着时长，效率稳定 ≥85% 后再逐步提前上床（须在专业指导下进行）。</small></div>
+<div class="card" style="cursor:default"><b>固定起床时间</b><small>每天同一时间起床并见晨光，锚定生物钟；周末也别大幅补觉。</small></div>
+<div class="card" style="cursor:default"><b>认知重构</b><small>纠正「今晚必须睡满 X 小时」等灾难化想法，降低睡前焦虑与努力入睡。</small></div>
+<div class="card" style="cursor:default"><b>放松与卫生</b><small>睡前 1 小时调暗灯光、放下屏幕；午后避咖啡因；午睡 ≤30 分钟且不晚于 15 点。</small></div>
+<div class="card" style="cursor:default"><b>何时就医</b><small>打鼾憋气、白天嗜睡、失眠 ≥3 个月或伴情绪问题，请到睡眠门诊评估，排查睡眠呼吸暂停等。</small></div>
+</div>
+<div class="linkchips" style="margin-top:14px">
+<a class="chip" href="#circadian" style="text-decoration:none;display:inline-flex;align-items:center">🕐 24小时节律</a>
+<a class="chip" href="#cell" style="text-decoration:none;display:inline-flex;align-items:center">🧬 细胞线粒体</a>
+<a class="chip" href="#gene" style="text-decoration:none;display:inline-flex;align-items:center">🧬 基因模拟</a>
+<a class="chip" href="#hallmarks" style="text-decoration:none;display:inline-flex;align-items:center">⏳ 衰老标志</a>
+<a class="chip" href="#fullver" style="text-decoration:none;display:inline-flex;align-items:center">📊 指标 · 生活 · 补剂</a>
+<a class="chip" href="#daily" style="text-decoration:none;display:inline-flex;align-items:center">🌿 当天饮食起居</a>
+<a class="chip" href="#meridian" style="text-decoration:none;display:inline-flex;align-items:center">🧭 中医经络（亥时三焦经）</a>
+<a class="chip" href="#tcm" style="text-decoration:none;display:inline-flex;align-items:center">📚 中药医书</a>
+</div>
+</section>
 
 <section id="livable"><h2><i>07</i> 全球宜居</h2><p class="sub">按你的权重重新排名：气候、医疗、生活成本、自然环境四维评分（参考性模拟评分）。<span class="badge sim">测试数据（模拟）</span></p>
 <div class="ctrl">
@@ -611,6 +771,47 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <section id="wuyun"><h2><i>08</i> 五运六气</h2><p class="sub">按干支推算岁运、司天在泉（传统运气学说参考，非医疗建议）。<span class="badge sim">传统理论参考</span></p>
 <div class="ctrl"><label>年份 <output id="yOut"></output><input type="range" id="year" min="2020" max="2035" value="2026"></label></div>
 <div class="metrics" id="wuyunMetrics"></div><div class="detail" id="wuyunDetail"></div></section>
+
+<section id="fullver"><h2><i>完整版</i> 指标 · 生活 · 补剂 · 模拟</h2><p class="sub">与抗衰老空间完整版互联的四个入口：指标看身体仪表盘，生活看五大支柱，补剂看证据分级（不推荐具体产品与剂量），模拟跳各可调模型。均为教学参考，非医疗建议。<span class="badge sim">测试数据（模拟）</span></p>
+<h3 style="margin:18px 0 8px">📊 指标仪表盘（模拟人物示例）</h3>
+<div class="metrics">
+<div class="metric"><b>62</b><span>静息心率 bpm（示例）</span></div>
+<div class="metric"><b>48 ms</b><span>HRV RMSSD（示例）</span></div>
+<div class="metric"><b>118/76</b><span>血压 mmHg（示例）</span></div>
+<div class="metric"><b>5.4 mmol/L</b><span>空腹血糖（示例）</span></div>
+<div class="metric"><b>38.5</b><span>VO₂max ml/kg/min（示例）</span></div>
+<div class="metric"><b id="dashSleepEff">—</b><span>睡眠效率（与睡眠模块同步）</span></div>
+</div>
+<p class="note">示例数值为模拟人物数据，不是你的检测结果；真实指标请以体检与可穿戴设备实测为准，异常请就医解读。</p>
+<h3 style="margin:20px 0 8px">🌿 生活五支柱</h3>
+<div class="grid">
+<div class="card" style="cursor:default"><b>运动</b><small>每周 150–300 分钟中等强度有氧 + 2 次力量；久坐每小时起身。</small></div>
+<div class="card" style="cursor:default"><b>饮食</b><small>纤维多样化养菌群、优质蛋白足量、少精制糖与超加工食品；菌群是地基，脾胃是灶火。</small></div>
+<div class="card" style="cursor:default"><b>睡眠</b><small>固定起床、晨光校准、亥时熄灯；详见上方睡眠医学模块与 CBT-I。</small></div>
+<div class="card" style="cursor:default"><b>光照与节律</b><small>白天见光、夜晚避光，顺 24 小时节律与子午流注安排作息。</small></div>
+<div class="card" style="cursor:default"><b>社交与情绪</b><small>关系质量是长寿强预测因子；压力管理、冥想与治愈音乐可辅助放松。</small></div>
+<div class="card" style="cursor:default"><b>戒烟限酒</b><small>戒烟收益最大；酒精没有安全阈值，能少则少。</small></div>
+</div>
+<h3 style="margin:20px 0 8px">💊 补剂证据分级（参考）</h3>
+<div class="grid">
+<div class="card" style="cursor:default"><b>证据较强 · 缺乏时补</b><small>维生素 D（晒太阳不足/检测缺乏时）、维生素 B12（素食者）、铁/叶酸（确诊缺乏时）——先检测再补。</small></div>
+<div class="card" style="cursor:default"><b>证据中等</b><small>Omega-3（吃鱼少者）、肌酸（力量训练人群）、乳清蛋白（蛋白摄入不足时）、镁（摄入不足时）。</small></div>
+<div class="card" style="cursor:default"><b>证据初步 · 慎选</b><small>NMN/NR、亚精胺、尿石素 A 等长寿补剂人体证据仍初步，价格高，勿替代运动睡眠饮食。</small></div>
+<div class="card" style="cursor:default"><b>风险提示</b><small>大剂量抗氧化剂、来路不明「抗衰神药」可能伤肝肾或与药物相互作用；用药人群先咨询医生药师。</small></div>
+</div>
+<p class="note">本页不推荐具体产品、品牌与剂量；补剂不能替代均衡饮食与就医治疗。</p>
+<h3 style="margin:20px 0 8px">🧪 模拟实验室 · 互跳</h3>
+<div class="linkchips">
+<a class="chip" href="#hallmarks" style="text-decoration:none;display:inline-flex;align-items:center">⏳ 衰老标志模拟</a>
+<a class="chip" href="#circadian" style="text-decoration:none;display:inline-flex;align-items:center">🕐 24小时节律</a>
+<a class="chip" href="#cell" style="text-decoration:none;display:inline-flex;align-items:center">🧬 细胞线粒体</a>
+<a class="chip" href="#gene" style="text-decoration:none;display:inline-flex;align-items:center">🧬 基因模拟</a>
+<a class="chip" href="#sleep" style="text-decoration:none;display:inline-flex;align-items:center">😴 睡眠分期模拟</a>
+<a class="chip" href="#body" style="text-decoration:none;display:inline-flex;align-items:center">🧍 人体模型</a>
+<a class="chip" href="#space3d" style="text-decoration:none;display:inline-flex;align-items:center">🧊 三维空间</a>
+<a class="chip" href="#universe" style="text-decoration:none;display:inline-flex;align-items:center">🪐 宇宙运行</a>
+</div>
+</section>
 
 <button id="musicFab" type="button" aria-label="打开音乐播放器" aria-expanded="false">🎵</button>
 <div id="musicPanel" hidden role="region" aria-label="音乐播放器">
@@ -655,8 +856,16 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <p class="note" id="qqStatus" style="margin:8px 0 0">支持 y.qq.com 的歌曲链接，也可只填歌曲 songmid。</p>
 </div>
 </div>
+<nav id="bottomNav" aria-label="手机底部导航">
+<a href="#catalog" data-sec="catalog" class="on"><b>⌂</b>总览</a>
+<a href="#weather" data-sec="weather daily magsat"><b>🌏</b>天时</a>
+<a href="#sleep" data-sec="sleep hallmarks circadian cell gene"><b>😴</b>健康</a>
+<a href="#meridian" data-sec="meridian tcm"><b>🧭</b>经络</a>
+<a href="#space3d" data-sec="space3d universe"><b>🧊</b>三维</a>
+<a href="#catalog" data-open-music data-sec="music"><b>🎵</b>音乐</a>
+</nav>
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。知源经络穴位 APP 为第三方应用（重庆知源健康管理有限公司），本页仅提供公开应用商店入口，未检索到官方网页版；十二经络、361 穴名录与三维模型为教学示意。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -1925,24 +2134,103 @@ $('geneDetail').innerHTML='<b>APOE</b>：'+apoeTxt+'。<br>解读：多基因评
 bind('gAge','gAgeOut',function(v){return v+' 岁'},renderGene);bind('gPrs','gPrsOut',function(v){return 'P'+v},renderGene);
 bind('gEpi','gEpiOut',function(v){return (v>0?'+':'')+v+' 岁'},renderGene);bind('gLife','gLifeOut',function(v){return v},renderGene);
 $('gFoxo').onchange=renderGene;$('gApoe').onchange=renderGene;renderGene();
-/* 06 sleep */
-function renderSleep(){var dur=+$('sDur').value,bed=+$('sBed').value,caf=+$('sCaf').value,light=+$('sLight').value,reg=+$('sReg').value;
-var n3=Math.max(6,Math.min(26,19-(bed-23)*1.6-(8-caf>0?(8-caf)*0.7:0)-light*0.035+reg*0.03));
-var rem=Math.max(10,Math.min(28,21+(dur-7.5)*1.8-light*0.02));
-var eff=Math.max(68,Math.min(97,88-(8-caf>0?(8-caf)*1.1:0)-light*0.06+reg*0.07-Math.abs(dur-7.75)*2));
-var cog=Math.max(35,Math.min(99,Math.round(55+(dur-6)*9+n3*0.7-(100-eff)*0.35)));
-$('sleepMetrics').innerHTML=metric(eff.toFixed(0)+'%','睡眠效率（模拟）')+metric(n3.toFixed(0)+'%','深睡 N3 占比')+metric(rem.toFixed(0)+'%','REM 占比')+metric(cog,'次日认知评分 /100');
-var cv=$('sleepCanvas'),c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
-var stages=['清醒','REM','浅睡','深睡'],cols=['#ffc46b','#7aa8ff','#18c8d8','#2ee6a8'];
-c.font='18px sans-serif';stages.forEach(function(s,i){c.fillStyle=cols[i];c.fillText(s,10,34+i*62)});
-c.lineWidth=4;var prev=null;
-for(var t=0;t<=dur;t+=0.08){var cyc=(t%1.5)/1.5,deepBias=Math.exp(-t/2.6)*(n3/19);
-var st=cyc<0.12?1:(cyc<0.35+0.3*deepBias?3:(cyc<0.85?2:1));if(t<0.15)st=0;
-var x=80+t/dur*(W-100),y=28+st*62;
-if(prev!=null){c.strokeStyle=cols[st];c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(prev[0],y);c.lineTo(x,y);c.stroke()}prev=[x,y]}}
+/* 06 sleep 睡眠医学：分期图/指标/占比（模拟） */
+function fmtClock(h){h=((h%24)+24)%24;var hh=Math.floor(h),mm=Math.round((h-hh)*60);
+if(mm===60){hh=(hh+1)%24;mm=0}return hh+':'+(mm<10?'0':'')+mm}
+function renderSleep(){var tib=+$('sDur').value,bed=+$('sBed').value,caf=+$('sCaf').value,
+light=+$('sLight').value,reg=+$('sReg').value,nap=+$('sNap')?+$('sNap').value:20;
+var cafHit=Math.max(0,8-caf);
+var latency=Math.round(Math.max(4,Math.min(75,9+light*0.16+(100-reg)*0.11+cafHit*2.1+Math.max(0,nap-30)*0.22)));
+var waso=Math.round(Math.max(2,Math.min(95,10+cafHit*3.2+light*0.14+(100-reg)*0.16+Math.max(0,nap-30)*0.3)));
+var awaken=Math.max(0,Math.min(14,Math.round(waso/9+cafHit*0.35)));
+var tstMin=Math.max(120,tib*60-latency-waso);
+var eff=tstMin/(tib*60)*100;
+var n3=Math.max(5,Math.min(27,18.5-(bed-23)*1.5-cafHit*0.75-light*0.03+reg*0.025-Math.max(0,nap-30)*0.04));
+var rem=Math.max(9,Math.min(29,20.5+(tstMin/60-7.5)*1.7-light*0.018-cafHit*0.4));
+var n1=Math.max(3,Math.min(16,6+waso*0.06+cafHit*0.5));
+var n2=Math.max(30,100-n3-rem-n1);
+var sum=n1+n2+n3+rem;n1*=100/sum;n2*=100/sum;n3*=100/sum;rem*=100/sum;
+var quality=Math.max(20,Math.min(99,Math.round(eff*0.62+n3*0.9+rem*0.45-latency*0.16-awaken*1.1)));
+var cog=Math.max(35,Math.min(99,Math.round(quality*0.82+(tstMin/60-6)*4)));
+$('sleepMetrics').innerHTML=
+metric(latency+' 分','入睡潜伏期（模拟）')+metric(waso+' 分','夜间觉醒 WASO')+
+metric(awaken+' 次','觉醒次数')+metric((tstMin/60).toFixed(1)+' 小时','总睡眠时长 TST')+
+metric(eff.toFixed(1)+'%','睡眠效率')+metric(quality+' / 100','模拟睡眠质量');
+$('stageMetrics').innerHTML=
+metric(n1.toFixed(0)+'%','N1 浅睡占比')+metric(n2.toFixed(0)+'%','N2 占比')+
+metric(n3.toFixed(0)+'%','N3 深睡占比')+metric(rem.toFixed(0)+'%','REM 占比')+
+metric(cog,'次日认知评分 /100（模拟）')+metric(fmtClock(bed+tib),'起床时刻');
+var title=$('hypnoTitle');
+if(title)title.textContent='睡眠分期图（模拟一晚，'+fmtClock(bed)+' 上床 → '+fmtClock(bed+tib)+' 起床）';
+/* 分期图：5 分钟一格，确定性伪随机保证拖动平滑 */
+var seed=Math.round(tib*10+bed*7+caf*13+light+reg+nap);
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+var epochs=Math.round(tib*12),stages=[];
+for(var i=0;i<epochs;i++){var t=i/12; /* 小时 */
+if(t*60<latency){stages.push(0);continue}
+var cyc=((t-latency/60)%1.5)/1.5;
+var deepBias=Math.exp(-(t-latency/60)/2.7)*(n3/18);
+var wakeP=waso/(tib*60)*0.55;
+var r=rnd(),st;
+if(r<wakeP&&cyc>0.72)st=0;
+else if(cyc<0.10)st=2;
+else if(cyc<0.10+0.34*deepBias+0.08)st=4;
+else if(cyc<0.78)st=3;
+else if(cyc<0.90)st=2;
+else st=1;
+stages.push(st)}
+stages[epochs-1]=0;
+var cv=$('sleepCanvas'),c=cv.getContext('2d'),W=cv.width,Hh=cv.height;
+c.clearRect(0,0,W,Hh);
+var labels=['清醒','REM','N1','N2','N3深睡'],cols=['#ff9d4d','#c9a7ff','#ffd166','#ff9d4d','#2ee6a8'];
+var x0=92,x1=W-24,y0=34,y1=Hh-56;
+c.font='19px sans-serif';c.setLineDash([5,7]);
+for(var g=0;g<5;g++){var gy=y0+g*(y1-y0)/4;
+c.strokeStyle='#1c4a63';c.lineWidth=1;c.beginPath();c.moveTo(x0,gy);c.lineTo(x1,gy);c.stroke();
+c.fillStyle='#9fc6c9';c.textAlign='right';c.fillText(labels[g],x0-10,gy+6)}
+for(var gx=0;gx<=6;gx++){var px=x0+gx/6*(x1-x0);
+c.strokeStyle='#14384f';c.beginPath();c.moveTo(px,y0);c.lineTo(px,y1);c.stroke();
+c.fillStyle='#9fc6c9';c.textAlign='center';
+c.fillText(fmtClock(bed+tib*gx/6),px,Hh-22)}
+c.setLineDash([]);c.strokeStyle='#ff9d4d';c.lineWidth=4;c.beginPath();
+stages.forEach(function(st,i){
+var x=x0+i/(epochs-1)*(x1-x0),y=y0+st*(y1-y0)/4;
+if(i===0)c.moveTo(x,y);else{var px2=x0+(i-1)/(epochs-1)*(x1-x0);
+c.lineTo(px2,y);c.lineTo(x,y)}});
+c.stroke();
+/* 占比柱状图 */
+var cv2=$('stageCanvas');if(cv2){var c2=cv2.getContext('2d'),W2=cv2.width,H2=cv2.height;
+c2.clearRect(0,0,W2,H2);
+var vals=[n1,n2,n3,rem],names=['N1','N2','N3','REM'],
+bcols=['#ff9d4d','#ff9d4d','#2ee6c8','#c9a7ff'];
+var bx0=92,bx1=W2-40,by0=30,by1=H2-52;
+c2.font='19px sans-serif';c2.setLineDash([5,7]);
+[0,15,30,45,60].forEach(function(v){var y=by1-v/60*(by1-by0);
+c2.strokeStyle='#1c4a63';c2.lineWidth=1;c2.beginPath();c2.moveTo(bx0,y);c2.lineTo(bx1,y);c2.stroke();
+c2.fillStyle='#9fc6c9';c2.textAlign='right';c2.fillText(v+'%',bx0-10,y+6)});
+c2.setLineDash([]);
+vals.forEach(function(v,i){var slot=(bx1-bx0)/4,bw=slot*0.52;
+var x=bx0+slot*i+(slot-bw)/2,h=v/60*(by1-by0);
+c2.fillStyle=bcols[i];c2.fillRect(x,by1-h,bw,h);
+c2.fillStyle='#e6f4f1';c2.textAlign='center';
+c2.fillText(v.toFixed(0)+'%',x+bw/2,by1-h-10);
+c2.fillStyle='#9fc6c9';c2.fillText(names[i],x+bw/2,H2-20)})}
+var tips=[];
+if(latency>30)tips.push('入睡潜伏偏长：调暗睡前光照、固定起床、困了才上床（刺激控制）。');
+if(waso>30)tips.push('WASO 偏高：午后避咖啡因、午睡别超 30 分钟，夜醒别看表。');
+if(n3<13)tips.push('深睡偏少：别太晚睡，白天运动+见光，睡前避酒。');
+if(rem<15)tips.push('REM 偏少：总时长别砍太狠，早起主要砍 REM。');
+if(eff>=85&&quality>=80)tips.push('这一晚模拟质量不错：保持固定起床与晨光，顺亥时熄灯。');
+var dash=$('dashSleepEff');if(dash)dash.textContent=eff.toFixed(1)+'%';
+var d=$('sleepDetail');
+if(d)d.innerHTML='<b>模拟解读</b> · 效率 '+eff.toFixed(1)+'%（≥85% 为佳），质量 '+quality+'/100，次日认知 '+cog+'/100。<br>'+
+tips.join('')+'<br><span style="color:#93b8bd">示意建模，不是你的监测结果；持续失眠或打鼾憋气请到睡眠门诊评估。</span>'}
 bind('sDur','sDurOut',function(v){return v+' 小时'},renderSleep);
-bind('sBed','sBedOut',function(v){var h=Math.floor(v)%24,m=(v%1)*60;return h+':'+(m?'30':'00')},renderSleep);
-bind('sCaf','sCafOut',function(v){return v+' 小时前'},renderSleep);bind('sLight','sLightOut',function(v){return v},renderSleep);bind('sReg','sRegOut',function(v){return v},renderSleep);
+bind('sBed','sBedOut',function(v){return fmtClock(v)},renderSleep);
+bind('sCaf','sCafOut',function(v){return v+' 小时前'},renderSleep);
+bind('sLight','sLightOut',function(v){return v},renderSleep);
+bind('sReg','sRegOut',function(v){return v},renderSleep);
+if($('sNap'))bind('sNap','sNapOut',function(v){return v+' 分钟'},renderSleep);
 /* 07 livable */
 var CITIES=[["洛杉矶 · 美国",88,92,38,72],["昆明 · 中国",92,74,78,85],["三亚 · 中国",85,68,66,90],["成都 · 中国",76,80,82,74],["里斯本 · 葡萄牙",90,84,62,80],["冲绳 · 日本",84,88,58,92],["撒丁岛 · 意大利",89,80,64,94],["温哥华 · 加拿大",72,90,42,95],["墨尔本 · 澳大利亚",82,91,45,84],["清迈 · 泰国",80,70,88,82]];
 function renderLiv(){var w=[+$('wClim').value,+$('wMed').value,+$('wCost').value,+$('wNat').value],sum=w.reduce(function(a,b){return a+b},0)||1;
@@ -2643,4 +2931,714 @@ drawBookChips();drawFormulaChips();drawHerbChips();
 renderBooks();renderFormulas();renderHerbs();
 renderOrganBooks('heart');updateLink();setInterval(updateLink,30000);
 })();
-</script></body></html>
+</script>
+<script>
+/* 稳定运行：全局兜底（模块隔离、接口超时、音乐入口） */
+(function(){
+var toastTimer=null;
+function toast(msg){try{var t=document.getElementById('errToast');
+if(!t){t=document.createElement('div');t.id='errToast';t.setAttribute('role','status');document.body.appendChild(t)}
+t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);
+toastTimer=setTimeout(function(){t.hidden=true},6000)}catch(e){}}
+window.addEventListener('error',function(e){
+if(e&&e.target&&e.target.tagName&&/SCRIPT|LINK|IMG/.test(e.target.tagName))
+toast('某个外部资源加载失败，已跳过，其余模块照常运行。');},true);
+window.addEventListener('unhandledrejection',function(){
+toast('某个数据接口暂时无响应，已自动兜底，其余模块照常运行。')});
+/* 接口超时兜底：给无 signal 的 fetch 加 15 秒超时，避免请求挂死拖慢页面 */
+try{if(window.fetch&&window.AbortController){var rawFetch=window.fetch.bind(window);
+window.fetch=function(input,init){init=init||{};
+if(!init.signal){var ctl=new AbortController();init.signal=ctl.signal;
+setTimeout(function(){try{ctl.abort()}catch(e){}},15000)}
+return rawFetch(input,init)}}}catch(e){}
+document.querySelectorAll('[data-open-music]').forEach(function(a){
+a.addEventListener('click',function(ev){ev.preventDefault();
+var fab=document.getElementById('musicFab');
+if(fab){fab.click();fab.focus()}})});
+var sn=document.getElementById('stableNote');
+if(sn)sn.textContent='运行状态：页面已加载 · 五大分类（天时地理/人体健康/中医经络/宇宙三维/音乐生活）共 17 个模块 · 3D 与穴位名录懒加载 · 接口失败自动兜底不白屏。';
+})();
+</script>
+<script>
+/* 知源经络：十二经络 / 361穴 / 子午流注 / 联动（传统理论教学参考） */
+(function(){
+try{
+var MER=[
+{id:'lu',name:'手太阴肺经',short:'肺经',code:'LU',organ:'lungs',time:'寅时 3–5',side:'arm-in',color:'#7aa8ff',
+route:'起于中焦，下络大肠，环循胃口，上膈属肺；从肺系横出腋下，沿上肢内侧前缘下行，过肘腕至拇指端（少商），支脉至食指端接大肠经。',
+use:'肺系与呼吸道、胸部、咽喉及经脉循行部位不适的调理参考。',keys:'中府 · 尺泽 · 列缺 · 太渊 · 鱼际 · 少商',
+points:'中府 云门 天府 侠白 尺泽 孔最 列缺 经渠 太渊 鱼际 少商'},
+{id:'li',name:'手阳明大肠经',short:'大肠经',code:'LI',organ:'intestine',time:'卯时 5–7',side:'arm-out',color:'#ffb26b',
+route:'起于食指端（商阳），沿上肢外侧前缘上行至肩，上颈贯颊，入下齿中，还出挟口，至对侧鼻旁（迎香）；支脉下入缺盆络肺，下膈属大肠。',
+use:'头面五官、咽喉、肠胃及经脉循行部位不适的调理参考。',keys:'合谷 · 曲池 · 手三里 · 肩髃 · 迎香',
+points:'商阳 二间 三间 合谷 阳溪 偏历 温溜 下廉 上廉 手三里 曲池 肘髎 手五里 臂臑 肩髃 巨骨 天鼎 扶突 口禾髎 迎香'},
+{id:'st',name:'足阳明胃经',short:'胃经',code:'ST',organ:'stomach',time:'辰时 7–9',side:'leg-front',color:'#ffd166',
+route:'起于鼻旁（迎香），上行至鼻根，环口唇，下行颈部、胸腹正中旁开，至腹股沟，沿下肢前外侧下行，过膝（犊鼻、足三里）至足第二趾端（厉兑）。',
+use:'脾胃肠道、头面、咽喉及下肢前侧不适的调理参考，足三里为健脾养胃要穴。',keys:'四白 · 地仓 · 颊车 · 天枢 · 足三里 · 丰隆 · 内庭',
+points:'承泣 四白 巨髎 地仓 大迎 颊车 下关 头维 人迎 水突 气舍 缺盆 气户 库房 屋翳 膺窗 乳中 乳根 不容 承满 梁门 关门 太乙 滑肉门 天枢 外陵 大巨 水道 归来 气冲 髀关 伏兔 阴市 梁丘 犊鼻 足三里 上巨虚 条口 下巨虚 丰隆 解溪 冲阳 陷谷 内庭 厉兑'},
+{id:'sp',name:'足太阴脾经',short:'脾经',code:'SP',organ:'spleen',time:'巳时 9–11',side:'leg-in',color:'#2ee6a8',
+route:'起于足大趾端（隐白），沿足内侧赤白肉际上行，过内踝（三阴交），沿小腿内侧、膝股内侧前缘入腹，属脾络胃，上膈挟咽，连舌本散舌下。',
+use:'脾胃运化、水湿、妇科及舌咽不适的调理参考；菌群是地基，脾胃是灶火。',keys:'隐白 · 太白 · 公孙 · 三阴交 · 阴陵泉 · 血海 · 大包',
+points:'隐白 大都 太白 公孙 商丘 三阴交 漏谷 地机 阴陵泉 血海 箕门 冲门 府舍 腹结 大横 腹哀 食窦 天溪 胸乡 周荣 大包'},
+{id:'ht',name:'手少阴心经',short:'心经',code:'HT',organ:'heart',time:'午时 11–13',side:'arm-in2',color:'#ff5a4e',
+route:'起于心中，出属心系，下膈络小肠；支脉上挟咽系目系；直行者从心系上肺，横出腋下（极泉），沿上肢内侧后缘下行至小指端（少冲）。',
+use:'心胸、神志、睡眠及经脉循行部位不适的调理参考，午时小憩养心。',keys:'极泉 · 少海 · 通里 · 神门 · 少冲',
+points:'极泉 青灵 少海 灵道 通里 阴郄 神门 少府 少冲'},
+{id:'si',name:'手太阳小肠经',short:'小肠经',code:'SI',organ:'intestine',time:'未时 13–15',side:'arm-back',color:'#f2a65a',
+route:'起于小指端（少泽），沿上肢外侧后缘上行至肩，绕肩胛，交肩上入缺盆，络心下膈抵胃属小肠；支脉上颊至目外眦，入耳中（听宫）。',
+use:'头项、耳目、咽喉、肩背及小肠分清泌浊的调理参考。',keys:'后溪 · 养老 · 小海 · 天宗 · 听宫',
+points:'少泽 前谷 后溪 腕骨 阳谷 养老 支正 小海 肩贞 臑俞 天宗 秉风 曲垣 肩外俞 肩中俞 天窗 天容 颧髎 听宫'},
+{id:'bl',name:'足太阳膀胱经',short:'膀胱经',code:'BL',organ:'bladder',time:'申时 15–17',side:'back',color:'#4d9fff',
+route:'起于目内眦（睛明），上额交巅，入络脑；下项沿脊柱两旁（背俞穴）下行至腰，络肾属膀胱；下肢后侧正中下行至足小趾端（至阴），为人体最长经络。',
+use:'头项腰背、下肢后侧、脏腑背俞调理及一身之表的参考，申时饮水活动。',keys:'睛明 · 风门 · 肺俞 · 心俞 · 肾俞 · 委中 · 昆仑 · 申脉',
+points:'睛明 攒竹 眉冲 曲差 五处 承光 通天 络却 玉枕 天柱 大杼 风门 肺俞 厥阴俞 心俞 督俞 膈俞 肝俞 胆俞 脾俞 胃俞 三焦俞 肾俞 气海俞 大肠俞 关元俞 小肠俞 膀胱俞 中膂俞 白环俞 上髎 次髎 中髎 下髎 会阳 承扶 殷门 浮郄 委阳 委中 附分 魄户 膏肓 神堂 譩譆 膈关 魂门 阳纲 意舍 胃仓 肓门 志室 胞肓 秩边 合阳 承筋 承山 飞扬 跗阳 昆仑 仆参 申脉 金门 京骨 束骨 足通谷 至阴'},
+{id:'ki',name:'足少阴肾经',short:'肾经',code:'KI',organ:'kidney',time:'酉时 17–19',side:'leg-in2',color:'#8e6fd8',
+route:'起于足小趾下，斜走足心（涌泉），出于舟骨粗隆下，沿内踝后（太溪）上行小腿内侧后缘，贯脊属肾络膀胱；直行者上贯肝膈入肺中，循喉咙挟舌本。',
+use:'肾藏精、腰膝、耳目、咽喉及生殖泌尿的调理参考，酉时轻运动忌大汗。',keys:'涌泉 · 然谷 · 太溪 · 照海 · 复溜 · 阴谷 · 俞府',
+points:'涌泉 然谷 太溪 大钟 水泉 照海 复溜 交信 筑宾 阴谷 横骨 大赫 气穴 四满 中注 肓俞 商曲 石关 阴都 通谷 幽门 步廊 神封 灵墟 神藏 彧中 俞府'},
+{id:'pc',name:'手厥阴心包经',short:'心包经',code:'PC',organ:'heart',time:'戌时 19–21',side:'arm-mid',color:'#ff7e9d',
+route:'起于胸中，出属心包络，下膈历络三焦；支脉循胸出胁至腋下，沿上肢内侧中间下行，过肘腕（内关、大陵）至中指端（中冲）。',
+use:'心胸、胃脘、神志及上肢内侧不适的调理参考，戌时放松心情。',keys:'天池 · 曲泽 · 郄门 · 内关 · 大陵 · 劳宫',
+points:'天池 天泉 曲泽 郄门 间使 内关 大陵 劳宫 中冲'},
+{id:'sj',name:'手少阳三焦经',short:'三焦经',code:'SJ',organ:null,time:'亥时 21–23',side:'arm-out2',color:'#18c8d8',
+route:'起于无名指端（关冲），沿上肢外侧中间上行至肩，入缺盆布膻中散络心包，下膈属三焦；支脉上项系耳后，出耳上角至目外眦（丝竹空）。',
+use:'头面耳目、咽喉、胸胁及三焦气化水道的调理参考，亥时熄灯入眠。',keys:'关冲 · 中渚 · 阳池 · 外关 · 支沟 · 翳风 · 丝竹空',
+points:'关冲 液门 中渚 阳池 外关 支沟 会宗 三阳络 四渎 天井 清冷渊 消泺 臑会 肩髎 天髎 天牖 翳风 瘈脉 颅息 角孙 耳门 耳和髎 丝竹空'},
+{id:'gb',name:'足少阳胆经',short:'胆经',code:'GB',organ:'gallbladder',time:'子时 23–1',side:'side',color:'#58b368',
+route:'起于目外眦（瞳子髎），上行头侧，绕耳前后，下颈至肩，入缺盆下胸中贯膈络肝属胆；沿躯干侧面、下肢外侧正中下行至足第四趾端（足窍阴）。',
+use:'头侧、耳目、胸胁、肝胆及下肢外侧不适的调理参考，子时前入睡养胆气。',keys:'瞳子髎 · 风池 · 肩井 · 日月 · 环跳 · 阳陵泉 · 悬钟 · 足临泣',
+points:'瞳子髎 听会 上关 颔厌 悬颅 悬厘 曲鬓 率谷 天冲 浮白 头窍阴 完骨 本神 阳白 头临泣 目窗 正营 承灵 脑空 风池 肩井 渊腋 辄筋 日月 京门 带脉 五枢 维道 居髎 环跳 风市 中渎 膝阳关 阳陵泉 阳交 外丘 光明 阳辅 悬钟 丘墟 足临泣 地五会 侠溪 足窍阴'},
+{id:'lr',name:'足厥阴肝经',short:'肝经',code:'LR',organ:'liver',time:'丑时 1–3',side:'leg-in3',color:'#7ed957',
+route:'起于足大趾端（大敦），沿足背上行至内踝前，沿小腿、大腿内侧上行绕阴器抵小腹，挟胃属肝络胆，上贯膈布胁肋，连目系上出额与督脉会于巅。',
+use:'肝胆、胁肋、目系、妇科及情志疏泄的调理参考，丑时深睡最养肝。',keys:'大敦 · 行间 · 太冲 · 中封 · 曲泉 · 章门 · 期门',
+points:'大敦 行间 太冲 中封 蠡沟 中都 膝关 曲泉 阴包 足五里 阴廉 急脉 章门 期门'},
+{id:'rn',name:'任脉',short:'任脉',code:'RN',organ:null,time:'奇经八脉 · 阴脉之海',side:'front-mid',color:'#ffc46b',
+route:'起于胞中，下出会阴，上行腹胸正中线，经关元、气海、神阙、中脘、膻中、天突，至下唇内龈交，与督脉相接。',
+use:'腹胸正中、泌尿生殖、脾胃气机及阴经气血的调理参考。',keys:'中极 · 关元 · 气海 · 神阙 · 中脘 · 膻中 · 天突 · 承浆',
+points:'会阴 曲骨 中极 关元 石门 气海 阴交 神阙 水分 下脘 建里 中脘 上脘 巨阙 鸠尾 中庭 膻中 玉堂 紫宫 华盖 璇玑 天突 廉泉 承浆'},
+{id:'du',name:'督脉',short:'督脉',code:'DU',organ:'brain',time:'奇经八脉 · 阳脉之海',side:'back-mid',color:'#ffe1a8',
+route:'起于胞中，下出会阴，沿脊柱正中上行经命门、大椎、风府，入脑上巅（百会），下额至鼻尖、人中（水沟），至上唇内龈交。',
+use:'脊柱、头脑、腰背及阳经气血的调理参考，护腰背保暖。',keys:'长强 · 命门 · 至阳 · 大椎 · 风府 · 百会 · 水沟',
+points:'长强 腰俞 腰阳关 命门 悬枢 脊中 中枢 筋缩 至阳 灵台 神道 身柱 陶道 大椎 哑门 风府 脑户 强间 后顶 百会 前顶 囟会 上星 神庭 素髎 水沟 兑端 龈交'}];
+/* 重点穴位：定位|主治参考 */
+var KEY={
+'中府':'胸前壁外上方，云门下约一横指，锁骨下窝外侧|咳嗽气喘、胸痛肩背痛参考',
+'尺泽':'肘横纹中，肱二头肌腱桡侧凹陷|咳嗽气喘、肘臂挛痛参考',
+'列缺':'桡骨茎突上方，腕横纹上约两横指|头项强痛、咳嗽咽痛参考，头项寻列缺',
+'太渊':'腕掌侧横纹桡侧，桡动脉搏动处|咳嗽气喘、腕臂痛参考',
+'鱼际':'手掌大鱼际中点，赤白肉际|咳嗽咽痛、掌心热参考',
+'少商':'拇指桡侧指甲角旁约一分|咽喉肿痛、发热参考，井穴',
+'合谷':'手背虎口，拇食指并拢肌肉最高点|头面五官不适参考，面口合谷收；孕妇慎强刺激',
+'曲池':'肘横纹外侧端，屈肘凹陷|上肢不遂、热病、皮肤瘙痒参考',
+'手三里':'前臂背面，曲池下约三横指|肩臂痛、腹痛腹泻参考',
+'肩髃':'肩峰前下方凹陷，臂外展平举时取|肩臂痛、上肢不举参考',
+'迎香':'鼻翼外缘中点旁，鼻唇沟中|鼻塞流涕、口眼㖞斜参考',
+'四白':'目正视瞳孔直下，眶下孔凹陷|目赤痒痛、面痛参考',
+'地仓':'口角旁约半横指|口眼㖞斜、流涎参考',
+'颊车':'下颌角前上方，咬肌隆起处|牙痛颊肿、口眼㖞斜参考',
+'天枢':'脐旁约三横指|腹胀腹泻便秘等肠胃调理参考',
+'足三里':'膝下约四横指，胫骨前嵴外一横指|健脾养胃、扶正培元要穴，日常轻揉参考',
+'丰隆':'外踝上约十横指，胫骨前嵴外约两横指|痰多咳嗽、头晕参考，化痰要穴',
+'内庭':'足背第二、三趾间缝纹端|牙痛咽痛、胃火口臭参考',
+'隐白':'足大趾内侧指甲角旁|腹胀便血、月经过多参考，井穴',
+'太白':'足内侧第一跖趾关节后下方凹陷|胃痛腹胀、乏力参考',
+'公孙':'足内侧第一跖骨基底前下方|胃痛呕吐、腹痛参考',
+'三阴交':'内踝上约四横指，胫骨内侧缘后际|脾胃、妇科、失眠调理参考；孕妇慎强刺激',
+'阴陵泉':'小腿内侧，胫骨内侧髁下缘凹陷|腹胀水肿、小便不利参考',
+'血海':'髌骨内上缘上约三横指|月经不调、皮肤瘙痒参考',
+'大包':'腋中线上，腋下约七横指|胸胁痛、全身疼痛参考',
+'极泉':'腋窝中央，腋动脉搏动处|心痛胸闷、肩臂痛参考，勿重压动脉',
+'少海':'肘横纹内侧端凹陷|心痛肘臂痛、瘰疬参考',
+'通里':'腕横纹上约一横指，尺侧腕屈肌腱桡侧|心悸失眠、舌强不语参考',
+'神门':'腕横纹尺侧端，尺侧腕屈肌腱桡侧凹陷|失眠心悸、健忘参考，安神要穴',
+'少冲':'小指桡侧指甲角旁|心悸胸痛、发热参考，井穴',
+'后溪':'握拳，第五掌指关节后尺侧横纹头赤白肉际|头项强痛、腰背痛参考',
+'养老':'腕背尺侧，尺骨小头桡侧凹陷|目视不明、肩背痛参考',
+'小海':'肘内侧，尺骨鹰嘴与肱骨内上髁之间凹陷|肘臂痛、癫痫参考',
+'天宗':'肩胛骨冈下窝中央|肩背痛、乳痈参考',
+'听宫':'耳屏前，下颌骨髁突后方凹陷，张口取|耳鸣耳聋、牙痛参考',
+'睛明':'目内眦角稍上方凹陷|目赤肿痛、迎风流泪参考，近眼勿自行针刺',
+'风门':'背部第二胸椎棘突下旁开约两横指|感冒咳嗽、项强背痛参考，换季护背',
+'肺俞':'背部第三胸椎棘突下旁开约两横指|咳嗽气喘、潮热盗汗参考',
+'心俞':'背部第五胸椎棘突下旁开约两横指|心痛心悸、失眠健忘参考',
+'肾俞':'腰部第二腰椎棘突下旁开约两横指|腰痛耳鸣、遗精阳痿参考，双手搓热捂腰',
+'委中':'膝后腘窝横纹中点|腰背痛、下肢痿痹参考，腰背委中求',
+'昆仑':'外踝尖与跟腱之间凹陷|头痛项强、腰骶痛参考',
+'申脉':'外踝直下方凹陷|失眠、头痛眩晕参考',
+'涌泉':'足底前三分之一凹陷，屈趾时呈窝|头痛眩晕、失眠参考，睡前泡脚轻揉',
+'然谷':'足内侧舟骨粗隆下方赤白肉际|月经不调、咽痛参考',
+'太溪':'内踝尖与跟腱之间凹陷|耳鸣腰痛、失眠多梦参考，补肾要穴',
+'照海':'内踝尖正下方凹陷|咽干失眠、月经不调参考',
+'复溜':'太溪上约三横指，跟腱前缘|水肿汗证、腰脊强痛参考',
+'阴谷':'腘窝内侧，半腱肌腱外侧|膝痛、阳痿崩漏参考',
+'俞府':'锁骨下缘，前正中线旁开约三横指|咳嗽气喘、胸痛参考',
+'天池':'乳头外一横指，第四肋间隙|胸闷胁痛、乳痈参考',
+'曲泽':'肘横纹中，肱二头肌腱尺侧|心痛心悸、胃痛呕吐参考',
+'郄门':'腕横纹上约六横指，两筋之间|心痛心悸、胸痛参考',
+'内关':'腕横纹上约三横指，两筋之间|心悸胸闷、恶心呕吐参考',
+'大陵':'腕横纹中，两筋之间|心痛心悸、胃痛参考',
+'劳宫':'掌心横纹中，握拳中指尖处|心痛口疮、掌心热参考',
+'关冲':'无名指尺侧指甲角旁|头痛耳鸣、咽喉肿痛参考，井穴',
+'中渚':'手背第四、五掌骨间，掌指关节后凹陷|头痛耳鸣、手指屈伸不利参考',
+'阳池':'腕背横纹中，指伸肌腱尺侧凹陷|腕痛、口干参考',
+'外关':'腕背横纹上约三横指，两骨之间|头痛耳鸣、上肢痹痛参考',
+'支沟':'腕背横纹上约四横指，两骨之间|便秘胁痛、耳鸣参考',
+'翳风':'耳垂后方，乳突与下颌角之间凹陷|耳鸣耳聋、口眼㖞斜参考',
+'丝竹空':'眉梢外侧凹陷|头痛目赤、眼睑瞤动参考',
+'瞳子髎':'目外眦旁，眶外侧缘凹陷|目赤肿痛、迎风流泪参考',
+'风池':'枕骨下，胸锁乳突肌与斜方肌上端之间凹陷|头痛眩晕、颈项强痛参考，勿向内上方深刺',
+'肩井':'大椎与肩峰连线中点|肩背痛、乳痈、难产参考；孕妇慎用',
+'日月':'乳头直下，第七肋间隙|胁肋胀痛、呕吐吞酸参考',
+'环跳':'股骨大转子高点与骶管裂孔连线外三分之一|腰腿痛、下肢痿痹参考',
+'阳陵泉':'腓骨小头前下方凹陷|胁痛口苦、下肢痿痹参考，筋会阳陵泉',
+'悬钟':'外踝上约四横指，腓骨前缘|颈项强痛、偏头痛参考，髓会悬钟',
+'足临泣':'足背第四、五跖骨间，趾伸肌腱外侧凹陷|头痛目眩、乳痈参考',
+'大敦':'足大趾外侧指甲角旁|疝气崩漏、遗尿参考，井穴',
+'行间':'足背第一、二趾间缝纹端|头痛目眩、月经不调参考',
+'太冲':'足背第一、二跖骨间凹陷|头痛眩晕、胁痛失眠参考，疏肝要穴',
+'中封':'内踝前，胫骨前肌腱内侧凹陷|疝气、遗精、小便不利参考',
+'曲泉':'膝内侧横纹头上方凹陷|月经不调、膝痛参考',
+'章门':'侧腹第十一肋游离端下方|腹胀胁痛、泄泻参考，脏会章门',
+'期门':'乳头直下，第六肋间隙|胁肋胀痛、呕吐吞酸参考',
+'中极':'脐下约五横指，前正中线|遗尿、月经不调参考',
+'关元':'脐下约三横指，前正中线|虚劳羸瘦、遗尿阳痿参考，下丹田，腰腹保暖',
+'气海':'脐下约两横指，前正中线|腹痛泄泻、虚脱参考',
+'神阙':'脐中央|腹痛泄泻、虚脱参考，只灸不针',
+'中脘':'脐上约四横指，前正中线|胃痛呕吐、腹胀参考，胃之募穴',
+'膻中':'两乳连线中点，前正中线|胸闷气喘、心悸参考，气会膻中',
+'天突':'胸骨上窝中央|咳嗽气喘、咽喉肿痛参考',
+'承浆':'颏唇沟正中凹陷|口眼㖞斜、齿痛流涎参考',
+'长强':'尾骨端与肛门连线中点|痔疾便秘、腰脊痛参考',
+'命门':'后腰正中，第二腰椎棘突下凹陷|腰痛遗精、阳痿参考，腰腹保暖',
+'至阳':'背部第七胸椎棘突下凹陷|黄疸胸胁胀痛参考',
+'大椎':'低头颈后最高骨（第七颈椎）下凹陷|热病感冒、颈项强痛参考，颈肩保暖',
+'风府':'枕外隆凸直下，两斜方肌之间凹陷|头痛项强、眩晕参考，勿深刺',
+'百会':'头顶正中，两耳尖连线中点|头痛眩晕、失眠健忘参考，诸阳之会',
+'水沟':'人中沟上三分之一与中三分之一交点|昏迷急救、口眼㖞斜参考，急症速拨急救电话'};
+var ZI2MER=['gb','lr','lu','li','st','sp','ht','si','bl','ki','pc','sj'];
+var ZI_NAME=['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时'];
+var selMer='st',selPointMer='全部',pointShown=48,pointsLoaded=false;
+var ALL_POINTS=[];
+MER.forEach(function(m){m.points.split(' ').forEach(function(n,i){
+ALL_POINTS.push({name:n,mer:m,code:m.code+(i+1),key:KEY[n]||null})})});
+function merById(id){return MER.filter(function(m){return m.id===id})[0]}
+function nowMer(){try{var h=+cityParts(curCityObj.tz).hour;
+var i=Math.floor(((h+1)%24)/2);return{hour:h,zi:ZI_NAME[i],mer:merById(ZI2MER[i])}}
+catch(e){var h2=new Date().getHours(),i2=Math.floor(((h2+1)%24)/2);
+return{hour:h2,zi:ZI_NAME[i2],mer:merById(ZI2MER[i2])}}}
+var PATHS={
+'arm-in':'M118,150 C96,190 88,260 92,330 C94,370 104,398 116,420',
+'arm-out':'M182,150 C204,190 212,260 208,330 C206,372 196,400 186,420',
+'arm-in2':'M126,158 C104,205 100,280 108,350 C112,386 120,408 130,424',
+'arm-back':'M190,158 C214,205 218,280 210,350 C206,386 198,408 188,424',
+'arm-mid':'M122,154 C100,198 94,272 100,342 C104,380 112,404 122,422',
+'arm-out2':'M186,154 C208,198 214,272 208,342 C204,380 196,404 186,422',
+'leg-front':'M132,300 C128,370 130,450 136,520',
+'leg-in':'M142,300 C140,372 142,452 146,520',
+'leg-in2':'M138,300 C134,374 136,454 140,520',
+'leg-in3':'M146,300 C144,372 146,452 150,520',
+'back':'M128,120 C124,200 126,290 132,360 C136,430 138,480 140,520 M172,120 C176,200 174,290 168,360 C164,430 162,480 160,520',
+'side':'M196,90 C206,150 202,230 196,300 C192,380 190,460 192,520',
+'front-mid':'M150,330 C150,280 150,220 150,160 C150,130 150,112 150,98',
+'back-mid':'M150,330 C150,260 150,190 150,130 C150,90 150,60 150,40'};
+function drawMerSvg(m){
+var pts=m.keys.split(' · ');
+var dots=pts.map(function(n,i){var t=pts.length>1?i/(pts.length-1):0.5;
+return '<circle cx="'+(150+Math.sin(t*5.2)*34).toFixed(0)+'" cy="'+(110+t*380).toFixed(0)+'" r="5" fill="#ffc46b" stroke="#2c1e06" stroke-width="1.5"><title>'+esc(n)+'</title></circle>'}).join('');
+$('merSvg').innerHTML=
+'<g fill="#0a2c44" stroke="#2e7d96" stroke-width="2">'+
+'<ellipse cx="150" cy="52" rx="34" ry="42"/>'+
+'<path d="M96,112 C120,98 180,98 204,112 C200,170 194,240 190,300 C186,330 190,348 186,366 L114,366 C110,348 114,330 110,300 C106,240 100,170 96,112 Z"/>'+
+'<path d="M96,116 C78,140 72,230 78,320 L100,326 C98,250 100,180 108,140 Z"/>'+
+'<path d="M204,116 C222,140 228,230 222,320 L200,326 C202,250 200,180 192,140 Z"/>'+
+'<path d="M116,360 C114,430 120,490 126,536 L146,536 C148,470 149,410 150,366 Z"/>'+
+'<path d="M184,360 C186,430 180,490 174,536 L154,536 C152,470 151,410 150,366 Z"/></g>'+
+'<path d="'+(PATHS[m.side]||PATHS['front-mid'])+'" fill="none" stroke="'+m.color+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7" opacity=".95">'+
+'<animate attributeName="stroke-dashoffset" from="30" to="0" dur="1.2s" repeatCount="indefinite"/></path>'+dots+
+'<text x="150" y="552" text-anchor="middle" fill="#c9a7ff" font-size="15" font-weight="700">'+esc(m.name)+' · '+esc(m.time)+'</text>';
+$('merStageNote').textContent=m.name+'循行示意（虚线为经脉走向，金点为重点穴位大致区位，非精确体表定位）'}
+function selectMer(id,scroll){
+var m=merById(id);if(!m)return;selMer=id;
+var nm=nowMer();
+document.querySelectorAll('#merGrid .card').forEach(function(c){
+c.classList.toggle('on',c.dataset.mer===id);
+c.classList.toggle('now',c.dataset.mer===nm.mer.id)});
+drawMerSvg(m);
+var cnt=m.points.split(' ').length;
+$('merDetail').innerHTML='<b style="font-size:18px;color:'+m.color+'">'+esc(m.name)+'</b> '+
+(id===nm.mer.id?'<span class="nowtag">子午流注当令</span> ':'')+
+'<span class="badge sim">'+esc(m.time)+' · '+cnt+' 穴</span><br>'+
+'<b>循行：</b>'+esc(m.route)+'<br><b>主治方向：</b>'+esc(m.use)+
+'<br><b>重点穴位：</b>'+esc(m.keys)+
+'<br><span style="color:#93b8bd">日常以轻揉、保暖、顺时辰作息作养护参考；针灸艾灸与诊疗请咨询专业人员。</span>';
+var links='';
+if(m.organ)links+='<button type="button" data-mer-organ="'+m.organ+'">🫀 在人体模型看对应脏腑</button>';
+links+='<button type="button" data-mer-books="1">📚 针灸经络医书</button>'+
+'<button type="button" data-mer-herbs="'+esc(m.short)+'">🌿 归'+esc(m.short)+'的中药</button>'+
+'<button type="button" data-mer-points="'+m.id+'">🧭 本经 '+cnt+' 穴速查</button>'+
+'<button type="button" data-mer-3d="1">🧊 三维经络空间</button>';
+$('merLinks').innerHTML=links;
+$('merLinks').querySelectorAll('[data-mer-organ]').forEach(function(b){
+b.onclick=function(){var ob=document.querySelector('#organList button[data-organ="'+b.dataset.merOrgan+'"]');
+if(ob)ob.click();document.getElementById('body').scrollIntoView({behavior:'smooth'})}});
+$('merLinks').querySelectorAll('[data-mer-books]').forEach(function(b){
+b.onclick=function(){var tab=document.querySelector('[data-tcmtab="books"]');if(tab)tab.click();
+var inp=$('bookSearch');if(inp){inp.value='经络';inp.dispatchEvent(new Event('input',{bubbles:true}))}
+document.getElementById('tcm').scrollIntoView({behavior:'smooth'})}});
+$('merLinks').querySelectorAll('[data-mer-herbs]').forEach(function(b){
+b.onclick=function(){var tab=document.querySelector('[data-tcmtab="herbs"]');if(tab)tab.click();
+var inp=$('herbSearch');if(inp){inp.value=b.dataset.merHerbs;inp.dispatchEvent(new Event('input',{bubbles:true}))}
+document.getElementById('tcm').scrollIntoView({behavior:'smooth'})}});
+$('merLinks').querySelectorAll('[data-mer-points]').forEach(function(b){
+b.onclick=function(){selPointMer=b.dataset.merPoints;pointShown=48;loadPoints();
+drawPointChips();renderPoints();
+document.getElementById('pointSearch').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('merLinks').querySelectorAll('[data-mer-3d]').forEach(function(b){
+b.onclick=function(){var mb=document.querySelector('[data-glmode="meridian"]');if(mb)mb.click();
+document.getElementById('space3d').scrollIntoView({behavior:'smooth'})}});
+try{document.dispatchEvent(new CustomEvent('meridian-select',{detail:id}))}catch(e){}
+if(scroll)document.getElementById('meridian').scrollIntoView({behavior:'smooth'})}
+function renderMerGrid(){
+var nm=nowMer();
+$('merGrid').innerHTML=MER.map(function(m){
+return '<button type="button" class="card'+(m.id===selMer?' on':'')+(m.id===nm.mer.id?' now':'')+'" data-mer="'+m.id+'">'+
+'<b style="color:'+m.color+'">'+esc(m.name)+'</b><small>'+esc(m.time)+' · '+m.points.split(' ').length+' 穴'+(m.id===nm.mer.id?' · 当令':'')+'</small>'+
+'<small>'+esc(m.keys)+'</small></button>'}).join('');
+document.querySelectorAll('#merGrid .card').forEach(function(c){
+c.onclick=function(){selectMer(c.dataset.mer,false)}});
+var city='当地';try{city=curCityObj.name}catch(e){}
+$('merNowText').innerHTML='<b>'+esc(city)+'当地 '+nm.hour+' 点 · '+nm.zi+' · '+esc(nm.mer.name)+'当令</b><br>'+
+'顺时辰养护参考：'+esc(nm.mer.use)+'重点穴位：'+esc(nm.mer.keys)+'。';
+$('merNowBtn').onclick=function(){selectMer(nm.mer.id,false);
+document.getElementById('merGrid').scrollIntoView({behavior:'smooth',block:'center'})}}
+function drawPointChips(){
+var items=[{id:'全部',label:'全部 361 穴'}].concat(MER.map(function(m){
+return{id:m.id,label:m.short+' '+m.points.split(' ').length}}));
+$('pointChips').innerHTML=items.map(function(x){
+return '<button type="button" class="chip'+(x.id===selPointMer?' on':'')+'" data-pmer="'+x.id+'">'+esc(x.label)+'</button>'}).join('');
+document.querySelectorAll('[data-pmer]').forEach(function(b){
+b.onclick=function(){selPointMer=b.dataset.pmer;pointShown=48;loadPoints();
+drawPointChips();renderPoints()}})}
+function filteredPoints(){
+var q=$('pointSearch').value.trim();
+return ALL_POINTS.filter(function(p){
+if(selPointMer!=='全部'&&p.mer.id!==selPointMer)return false;
+if(!q)return true;
+var hay=p.name+p.code+p.mer.name+p.mer.short+p.mer.use+(p.key?p.key:'');
+return hay.indexOf(q)>=0})}
+function renderPoints(){
+if(!pointsLoaded)return;
+var list=filteredPoints();
+var q=$('pointSearch').value.trim();
+$('pointCount').textContent='361 经穴名录已加载，当前显示 '+Math.min(pointShown,list.length)+' / '+list.length+' 穴'+
+(selPointMer!=='全部'?'（'+merById(selPointMer).name+'）':'')+(q?'（搜索「'+q+'」）':'')+'。点穴位看定位与主治参考。';
+$('pointGrid').innerHTML=list.slice(0,pointShown).map(function(p){
+return '<button type="button" class="card" data-point="'+esc(p.name)+'" data-pcode="'+p.code+'">'+
+'<span class="tag">'+esc(p.mer.short)+' · '+p.code+'</span><b>'+esc(p.name)+'</b>'+
+'<small>'+(p.key?esc(p.key.split('|')[0]):esc(p.mer.use))+'</small></button>'}).join('')||
+'<p class="note">没找到这个穴位，换个穴名、经络名或主治关键词试试。</p>';
+document.querySelectorAll('#pointGrid [data-point]').forEach(function(c){
+c.onclick=function(){showPoint(c.dataset.pcode)}});
+$('pointMoreBtn').hidden=list.length<=pointShown}
+function showPoint(code){
+var p=ALL_POINTS.filter(function(x){return x.code===code})[0];if(!p)return;
+var d=$('pointDetail');d.hidden=false;
+d.innerHTML='<b style="font-size:17px">'+esc(p.name)+'</b> <span class="badge sim">'+esc(p.mer.name)+' · '+p.code+'</span><br>'+
+(p.key?('<b>定位：</b>'+esc(p.key.split('|')[0])+'<br><b>主治参考：</b>'+esc(p.key.split('|')[1])+'。')
+:('<b>归经主治方向：</b>'+esc(p.mer.use)+'<br>本穴精确体表定位请在知源经络 APP 的 3D 模型或专业图谱上核对，本页不作取穴依据。'))+
+'<br><span style="color:#93b8bd">穴位调理为传统理论参考，按压以舒适为度；针灸艾灸请由专业人员操作，持续不适请就医。</span>'+
+'<div class="linkchips"><button type="button" id="pointGoMer">🧭 看'+esc(p.mer.name)+'循行</button></div>';
+var b=$('pointGoMer');if(b)b.onclick=function(){selectMer(p.mer.id,false);
+document.getElementById('merGrid').scrollIntoView({behavior:'smooth',block:'center'})};
+d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function loadPoints(){if(pointsLoaded)return;pointsLoaded=true;renderPoints()}
+var searchTimer=null;
+$('pointSearch').addEventListener('input',function(){
+clearTimeout(searchTimer);searchTimer=setTimeout(function(){
+pointShown=48;loadPoints();renderPoints()},120)});
+$('pointMoreBtn').onclick=function(){pointShown+=48;renderPoints()};
+renderMerGrid();drawPointChips();selectMer(nowMer().mer.id,false);
+setInterval(function(){renderMerGrid()},60000);
+/* 懒加载：穴位名录滚动到附近才渲染 */
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){
+es.forEach(function(en){if(en.isIntersecting){loadPoints();io.disconnect()}})},{rootMargin:'400px'});
+io.observe($('pointGrid'));
+}else loadPoints();
+window.__meridianCount=ALL_POINTS.length;
+}catch(e){
+var d=document.getElementById('merDetail');
+if(d)d.textContent='经络模块加载异常，已隔离不影响其他模块；可刷新页面重试，或打开知源经络 APP 查看。';
+}}
+)();
+</script>
+<script>
+/* 三维空间：Three.js 懒加载 + 触摸旋转缩放 + 低端降级2D */
+(function(){
+try{
+var box=document.getElementById('glBox'),status=document.getElementById('glStatus');
+if(!box)return;
+var mode='body',autoRotate=true,quality='auto',started=false,loading=false;
+var renderer=null,scene=null,camera=null,group=null,planets=[],raf=0,visible=false;
+var rotX=0.12,rotY=0.4,dist=9,targetDist=9,lastPinch=0,dragging=false,lastX=0,lastY=0;
+var selMerId='st';
+document.addEventListener('meridian-select',function(e){selMerId=e.detail;
+if(mode==='meridian'&&scene)buildScene()});
+function setStatus(t){if(status)status.textContent=t}
+function lowEnd(){
+try{if(navigator.deviceMemory&&navigator.deviceMemory<=2)return true;
+if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)return true;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return true}catch(e){}
+return false}
+function webglOK(){try{var c=document.createElement('canvas');
+return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}}
+function draw2D(reason){
+started=true;cancelAnimationFrame(raf);
+var old=box.querySelector('canvas');if(old)old.remove();
+var cv=document.createElement('canvas');cv.setAttribute('aria-label','二维示意画布');
+box.insertBefore(cv,box.firstChild);
+function paint(){
+var w=box.clientWidth||600,h=box.clientHeight||400;
+cv.width=w*2;cv.height=h*2;cv.style.width=w+'px';cv.style.height=h+'px';
+var x=cv.getContext('2d');x.scale(2,2);x.clearRect(0,0,w,h);
+var cx=w/2,cy=h/2;
+if(mode==='solar'){
+x.fillStyle='#ffd166';x.beginPath();x.arc(cx,cy,26,0,7);x.fill();
+var cols=['#b8a89a','#e8c07a','#4d9fff','#ff7a5c','#e0aa6e','#f2d8a0','#7ee0e8','#5a7dff'];
+for(var i=0;i<8;i++){var r=44+i*24;
+x.strokeStyle='#1c5a72';x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
+var a=rotY*(1.6-i*0.14)+i*1.1;
+x.fillStyle=cols[i];x.beginPath();
+x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,5+i*0.7,0,7);x.fill()}
+}else{
+x.strokeStyle='#2e7d96';x.lineWidth=3;x.fillStyle='#0a2c4488';
+x.beginPath();x.ellipse(cx,cy-150,34,44,0,0,7);x.fill();x.stroke();
+x.beginPath();x.ellipse(cx,cy-10,72,118,0,0,7);x.fill();x.stroke();
+x.beginPath();x.moveTo(cx-34,cy+96);x.lineTo(cx-40,cy+196);
+x.moveTo(cx+34,cy+96);x.lineTo(cx+40,cy+196);x.stroke();
+if(mode==='meridian'){
+x.strokeStyle='#c9a7ff';x.lineWidth=3;x.setLineDash([8,7]);
+for(var j=-2;j<=2;j++){x.beginPath();
+x.moveTo(cx+j*26,cy-190);
+x.bezierCurveTo(cx+j*38,cy-60,cx+j*30,cy+70,cx+j*24,cy+196);x.stroke()}
+x.setLineDash([]);x.fillStyle='#ffc46b';
+for(var k=0;k<14;k++){x.beginPath();
+x.arc(cx+Math.sin(k*1.7)*52,cy-170+k*26,4.5,0,7);x.fill()}
+}else{
+var organs=[['#c9a7ff',0,-158,24],['#7aa8ff',-30,-72,26],['#7aa8ff',30,-72,26],
+['#ff5a4e',0,-46,20],['#b5533c',14,-8,28],['#ffb26b',-12,16,20],
+['#8e3b63',-34,42,16],['#8e3b63',34,42,16],['#f2a65a',0,76,30]];
+organs.forEach(function(o){x.fillStyle=o[0];x.beginPath();
+x.ellipse(cx+o[1],cy+o[2],o[3],o[3]*0.78,0,0,7);x.fill()})}}
+x.fillStyle='#bfe9e2';x.font='14px sans-serif';x.textAlign='center';
+x.fillText(mode==='solar'?'太阳系 · 2D 示意':mode==='meridian'?'经络穴位 · 2D 示意':'人体 · 2D 示意',cx,h-42)}
+paint();
+box.onpointerdown=function(e){dragging=true;lastX=e.clientX;lastY=e.clientY};
+box.onpointermove=function(e){if(!dragging)return;
+rotY+=(e.clientX-lastX)*0.01;lastX=e.clientX;lastY=e.clientY;paint()};
+box.onpointerup=box.onpointercancel=function(){dragging=false};
+setStatus('已降级 2D 示意（'+reason+'），拖动可旋转示意角度，其余模块不受影响。')}
+function mat(color,op){return new THREE.MeshStandardMaterial({color:color,
+roughness:0.55,metalness:0.08,transparent:op<1,opacity:op})}
+function addBody(withMeridian){
+var g=new THREE.Group();
+var skin=mat(0x1a6f8a,0.34);
+function part(geo,x,y,z,m){var mesh=new THREE.Mesh(geo,m||skin);
+mesh.position.set(x,y,z);g.add(mesh);return mesh}
+part(new THREE.SphereGeometry(0.52,28,22),0,2.55,0).scale.set(0.86,1.08,0.92);
+part(new THREE.CapsuleGeometry(0.78,1.55,6,20),0,0.85,0).scale.set(1,1,0.62);
+[-1,1].forEach(function(s){
+var arm=part(new THREE.CapsuleGeometry(0.21,1.55,5,14),s*1.02,0.75,0);
+arm.rotation.z=s*0.13;
+var leg=part(new THREE.CapsuleGeometry(0.30,1.85,5,16),s*0.38,-1.55,0);
+leg.rotation.z=s*0.045});
+var organs=[[0xc9a7ff,0,2.62,0.08,0.36],[0x7aa8ff,-0.34,1.42,0.16,0.34],
+[0x7aa8ff,0.34,1.42,0.16,0.34],[0xff5a4e,0.05,1.18,0.30,0.27],
+[0xb5533c,0.18,0.72,0.30,0.36],[0xffb26b,-0.18,0.48,0.32,0.26],
+[0x2ee6a8,-0.48,0.55,0.10,0.20],[0x8e3b63,-0.42,0.18,-0.10,0.22],
+[0x8e3b63,0.42,0.18,-0.10,0.22],[0xf2a65a,0,-0.28,0.28,0.40],
+[0xffd166,0,-0.82,0.24,0.20]];
+organs.forEach(function(o){
+var m=part(new THREE.SphereGeometry(o[4],22,18),o[1],o[2],o[3],mat(o[0],0.92));
+m.scale.set(1.15,0.85,0.72)});
+if(withMeridian){
+var cols=[0x7aa8ff,0xffb26b,0xffd166,0x2ee6a8,0xff5a4e,0xf2a65a,
+0x4d9fff,0x8e6fd8,0xff7e9d,0x18c8d8,0x58b368,0x7ed957];
+for(var i=0;i<12;i++){
+var a=i/12*Math.PI*2,pts=[];
+for(var t=0;t<=20;t++){var v=t/20,y=2.95-v*5.6;
+var r=y>2.1?0.47:(y>-0.9?0.82:0.55);
+pts.push(new THREE.Vector3(Math.sin(a+v*0.7)*r,y,Math.cos(a+v*0.7)*r*0.72))}
+var line=new THREE.Line(
+new THREE.BufferGeometry().setFromPoints(pts),
+new THREE.LineBasicMaterial({color:cols[i],transparent:true,opacity:0.95}));
+g.add(line);
+for(var k=1;k<20;k+=3){
+var p=pts[k];var dot=new THREE.Mesh(
+new THREE.SphereGeometry(0.045,10,8),mat(0xffc46b,1));
+dot.position.copy(p);g.add(dot)}}}
+return g}
+function addSolar(){
+var g=new THREE.Group();planets=[];
+var sun=new THREE.Mesh(new THREE.SphereGeometry(0.72,32,24),
+new THREE.MeshBasicMaterial({color:0xffd166}));
+g.add(sun);
+var glow=new THREE.Mesh(new THREE.SphereGeometry(0.92,32,24),
+new THREE.MeshBasicMaterial({color:0xff9d3c,transparent:true,opacity:0.22}));
+g.add(glow);
+var data=[['水星',0xb8a89a,1.25,0.11,1.60],['金星',0xe8c07a,1.75,0.18,1.17],
+['地球',0x4d9fff,2.30,0.19,1.00],['火星',0xff7a5c,2.85,0.15,0.81],
+['木星',0xe0aa6e,3.65,0.42,0.44],['土星',0xf2d8a0,4.45,0.36,0.32],
+['天王星',0x7ee0e8,5.15,0.26,0.23],['海王星',0x5a7dff,5.75,0.25,0.18]];
+data.forEach(function(d,i){
+var pts=[];for(var t=0;t<=72;t++){var a=t/72*Math.PI*2;
+pts.push(new THREE.Vector3(Math.cos(a)*d[2],0,Math.sin(a)*d[2]))}
+g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+new THREE.LineBasicMaterial({color:0x1c5a72,transparent:true,opacity:0.8})));
+var p=new THREE.Mesh(new THREE.SphereGeometry(d[3],22,18),mat(d[1],1));
+p.userData={r:d[2],speed:d[4],phase:i*1.13,name:d[0]};
+g.add(p);planets.push(p);
+if(d[0]==='土星'){var ring=new THREE.Mesh(
+new THREE.RingGeometry(0.48,0.72,40),
+new THREE.MeshBasicMaterial({color:0xf2d8a0,side:THREE.DoubleSide,transparent:true,opacity:0.75}));
+ring.rotation.x=Math.PI/2.4;p.add(ring)}});
+for(var s=0;s<260;s++){
+var star=new THREE.Mesh(new THREE.SphereGeometry(0.018,6,5),
+new THREE.MeshBasicMaterial({color:0xbfe9e2}));
+var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rr=8.5+Math.random()*3;
+star.position.set(rr*Math.sin(ph)*Math.cos(th),rr*Math.cos(ph)*0.55,rr*Math.sin(ph)*Math.sin(th));
+g.add(star)}
+g.rotation.x=0.42;return g}
+function buildScene(){
+if(!scene)return;
+if(group){scene.remove(group);
+group.traverse(function(o){if(o.geometry)o.geometry.dispose();
+if(o.material)o.material.dispose()})}
+planets=[];
+group=mode==='solar'?addSolar():addBody(mode==='meridian');
+scene.add(group);
+targetDist=mode==='solar'?11.5:9.2;dist=targetDist;
+setStatus(mode==='solar'?'三维太阳系运行中：拖动旋转、双指/滚轮缩放，离开模块自动暂停。':
+mode==='meridian'?'三维经络穴位：紫色系经络线与金色穴位点为教学示意，拖动旋转查看背面膀胱经与督脉。':
+'三维人体运行中：半透明体表内为主要脏腑示意，拖动旋转、双指/滚轮缩放。')}
+function resize(){
+if(!renderer)return;
+var w=box.clientWidth||600,h=box.clientHeight||440;
+renderer.setSize(w,h,false);
+camera.aspect=w/h;camera.updateProjectionMatrix()}
+function frame(ts){
+raf=requestAnimationFrame(frame);
+if(!visible||document.hidden||!renderer)return;
+if(autoRotate&&!dragging)rotY+=mode==='solar'?0.0016:0.004;
+dist+=(targetDist-dist)*0.12;
+if(group){group.rotation.y=rotY;
+if(mode!=='solar')group.rotation.x=rotX}
+planets.forEach(function(p){var u=p.userData;
+var a=u.phase+ts*0.00022*u.speed;
+p.position.set(Math.cos(a)*u.r,0,Math.sin(a)*u.r)});
+camera.position.set(0,mode==='solar'?3.4:0.6,dist);
+camera.lookAt(0,mode==='solar'?0:0.35,0);
+renderer.render(scene,camera)}
+function bindPointer(){
+var pointers={};
+box.style.touchAction='none';
+box.addEventListener('pointerdown',function(e){
+pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+dragging=true;lastX=e.clientX;lastY=e.clientY;
+try{box.setPointerCapture(e.pointerId)}catch(err){}});
+box.addEventListener('pointermove',function(e){
+if(!pointers[e.pointerId])return;
+pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+var ids=Object.keys(pointers);
+if(ids.length===2){
+var a=pointers[ids[0]],b=pointers[ids[1]];
+var d=Math.hypot(a.x-b.x,a.y-b.y);
+if(lastPinch)targetDist=Math.max(5.5,Math.min(17,targetDist*lastPinch/d));
+lastPinch=d;return}
+if(dragging){rotY+=(e.clientX-lastX)*0.008;
+rotX=Math.max(-1.1,Math.min(1.1,rotX+(e.clientY-lastY)*0.006));
+lastX=e.clientX;lastY=e.clientY}});
+function up(e){delete pointers[e.pointerId];
+if(!Object.keys(pointers).length){dragging=false;lastPinch=0}}
+box.addEventListener('pointerup',up);
+box.addEventListener('pointercancel',up);
+box.addEventListener('wheel',function(e){e.preventDefault();
+targetDist=Math.max(5.5,Math.min(17,targetDist+(e.deltaY>0?0.7:-0.7)))},
+{passive:false})}
+function initGL(){
+if(started||loading)return;
+if(quality==='2d'||(quality==='auto'&&lowEnd())){draw2D('低端机或省电偏好');return}
+if(!webglOK()){draw2D('WebGL 不可用');return}
+loading=true;setStatus('正在加载 3D 引擎（懒加载，约 600KB）…');
+var s=document.createElement('script');
+s.src='https://unpkg.com/three@0.149.0/build/three.min.js';
+s.async=true;
+s.onload=function(){loading=false;
+try{
+if(!window.THREE)throw new Error('no THREE');
+renderer=new THREE.WebGLRenderer({antialias:quality!=='low',alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,quality==='low'?1:2));
+box.insertBefore(renderer.domElement,box.firstChild);
+scene=new THREE.Scene();
+camera=new THREE.PerspectiveCamera(46,1.4,0.1,100);
+scene.add(new THREE.AmbientLight(0xffffff,0.72));
+var key=new THREE.DirectionalLight(0xffffff,1.15);
+key.position.set(4,6,7);scene.add(key);
+var rim=new THREE.PointLight(0x2ee6a8,1.1,30);
+rim.position.set(-6,2,-5);scene.add(rim);
+started=true;buildScene();resize();bindPointer();
+cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+window.addEventListener('resize',resize);
+}catch(e){draw2D('3D 初始化失败')}};
+s.onerror=function(){loading=false;draw2D('3D 引擎加载失败，网络恢复后刷新可重试')};
+document.head.appendChild(s)}
+document.querySelectorAll('[data-glmode]').forEach(function(b){
+b.onclick=function(){mode=b.dataset.glmode;
+document.querySelectorAll('[data-glmode]').forEach(function(x){
+x.classList.toggle('on',x===b)});
+rotX=mode==='solar'?0.42:0.12;
+if(renderer&&scene)buildScene();
+else if(started)draw2D('当前为 2D 模式');
+else initGL()}});
+var rotBtn=document.getElementById('glRotateBtn');
+if(rotBtn)rotBtn.onclick=function(){autoRotate=!autoRotate;
+this.textContent='自动旋转：'+(autoRotate?'开':'关');
+this.classList.toggle('on',autoRotate);
+this.setAttribute('aria-pressed',autoRotate)};
+var resetBtn=document.getElementById('glResetBtn');
+if(resetBtn)resetBtn.onclick=function(){
+rotX=mode==='solar'?0.42:0.12;rotY=0.4;
+targetDist=mode==='solar'?11.5:9.2};
+var qBtn=document.getElementById('glQualityBtn');
+if(qBtn)qBtn.onclick=function(){
+quality=quality==='auto'?'low':quality==='low'?'2d':'auto';
+this.textContent='画质：'+(quality==='auto'?'自动':quality==='low'?'流畅':'2D 降级');
+if(quality==='2d'){draw2D('手动切换');return}
+if(renderer){renderer.setPixelRatio(quality==='low'?1:Math.min(window.devicePixelRatio||1,2));resize()}
+else{started=false;initGL()}};
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){
+es.forEach(function(en){visible=en.isIntersecting;
+if(en.isIntersecting)initGL()})},{rootMargin:'350px'});
+io.observe(box);
+}else{visible=true;initGL()}
+document.addEventListener('visibilitychange',function(){
+if(!document.hidden&&renderer)resize()});
+}catch(e){
+var st=document.getElementById('glStatus');
+if(st)st.textContent='三维模块加载异常，已隔离不影响其他模块，可刷新重试。'}}
+)();
+</script>
+<script>
+/* 五大分类目录 + 模块搜索 + 常用置顶 + 底部导航高亮 */
+(function(){
+try{
+var CATS=[
+{name:'🌏 天时地理',items:[
+['天气 · 子午流注','#weather','真实预报','天气 子午流注 城市 气温'],
+['当天饮食起居','#daily','天时地利人和','饮食 起居 三餐 打卡 生活'],
+['磁场 · 地图 · 航班','#magsat','实时数据','磁场 地图 高德 腾讯 百度 航班 卫星 GPS'],
+['五运六气','#wuyun','传统理论','五运六气 干支 节气'],
+['全球宜居','#livable','参考评分','宜居 城市 排名'],
+['GPS · 网络状态','#gpsnet','需授权','定位 网络 地址']]},
+{name:'🧍 人体健康',items:[
+['十二衰老标志','#hallmarks','衰老模拟','衰老 标志 hallmarks 指标'],
+['24 小时节律','#circadian','节律模拟','24小时 节律 皮质醇 褪黑素'],
+['细胞 · 线粒体','#cell','细胞模拟','细胞 线粒体 ATP 端粒'],
+['基因模拟','#gene','基因模拟','基因 表观遗传 长寿'],
+['睡眠医学','#sleep','分期/CBT-I/ISI','睡眠 失眠 分期 CBT-I ISI 深睡 REM'],
+['人体模型','#body','器官系统','人体 器官 精气神 热力图'],
+['指标 · 生活 · 补剂','#fullver','完整版互联','指标 生活 补剂 模拟 维生素']]},
+{name:'🧭 中医经络',items:[
+['知源经络 · 361 穴','#meridian','APP入口','经络 穴位 知源 APP 下载 十二经络'],
+['中药医书互联','#tcm','218 部医书','中医 中药 医书 方剂 黄帝内经'],
+['人体经络层','#body','穴位图层','经络穴位 人体模型 子午流注'],
+['五运六气 · 子午流注','#wuyun','传统理论','运气 流注 时辰 养生']]},
+{name:'🪐 宇宙三维',items:[
+['宇宙运行变化','#universe','太阳活动实时','宇宙 太阳 月相 行星 银河'],
+['三维空间','#space3d','人体/太阳系/经络','三维 3D 旋转 太阳系 经络穴位'],
+['卫星图 · 航空轨迹','#magsat','实时数据','卫星 航班 轨迹 地图']]},
+{name:'🎵 音乐生活',items:[
+['音乐播放器','#music','治愈+流行','音乐 治愈 流行 播放'],
+['网易云 / QQ 音乐','#music','听原唱','网易云 QQ音乐 歌曲 明天你好'],
+['当天饮食起居','#daily','生活清单','生活 饮食 起居 泡脚'],
+['全球宜居','#livable','生活参考','宜居 生活 城市']]}];
+var pins=['睡眠医学','知源经络 · 361 穴','天气 · 子午流注','三维空间','音乐播放器'];
+var grid=document.getElementById('catGrid');if(!grid)return;
+function itemHTML(it){
+var pinned=pins.indexOf(it[0])>=0;
+return '<div class="catitem" data-search="'+esc(it[0]+' '+it[3])+'">'+
+'<a href="'+it[1]+'"'+(it[1]==='#music'?' data-open-music2="1"':'')+'>'+esc(it[0])+'<small>'+esc(it[2])+'</small></a>'+
+'<button type="button" class="pinbtn'+(pinned?' on':'')+'" data-pin="'+esc(it[0])+'" data-href="'+it[1]+'" aria-label="置顶'+esc(it[0])+'" aria-pressed="'+pinned+'">'+(pinned?'★':'☆')+'</button></div>'}
+function renderCats(q){
+q=(q||'').trim().toLowerCase();var total=0;
+grid.innerHTML=CATS.map(function(c){
+var items=c.items.filter(function(it){
+return !q||(it[0]+' '+it[3]).toLowerCase().indexOf(q)>=0});
+total+=items.length;
+if(q&&!items.length)return '';
+return '<div class="catbox"><h3>'+c.name+'</h3>'+items.map(itemHTML).join('')+'</div>'}).join('')||
+'<p class="note">没找到这个模块，换个关键词试试（如 睡眠 / 经络 / 音乐）。</p>';
+var note=document.getElementById('modSearchNote');
+if(note)note.textContent=q?('搜索「'+q+'」：找到 '+total+' 个模块入口。'):'';
+bindCat()}
+function renderPins(){
+var row=document.getElementById('pinRow');if(!row)return;
+var all=[];CATS.forEach(function(c){c.items.forEach(function(it){all.push(it)})});
+row.innerHTML=pins.map(function(name){
+var it=all.filter(function(x){return x[0]===name})[0];if(!it)return '';
+return '<a class="chip" href="'+it[1]+'"'+(it[1]==='#music'?' data-open-music2="1"':'')+'>★ '+esc(name)+'</a>'}).join('')||
+'<span class="note">暂无置顶，点模块旁的 ☆ 添加。</span>';
+bindCat()}
+function bindCat(){
+document.querySelectorAll('[data-pin]').forEach(function(b){
+b.onclick=function(){var name=b.dataset.pin;var i=pins.indexOf(name);
+if(i>=0)pins.splice(i,1);else pins.unshift(name);
+pins=pins.slice(0,8);renderPins();
+renderCats(document.getElementById('modSearch').value)}});
+document.querySelectorAll('[data-open-music2]').forEach(function(a){
+a.onclick=function(ev){ev.preventDefault();
+var fab=document.getElementById('musicFab');if(fab){fab.click();fab.focus()}}})}
+var search=document.getElementById('modSearch'),timer=null;
+if(search)search.addEventListener('input',function(){
+clearTimeout(timer);timer=setTimeout(function(){renderCats(search.value)},100)});
+renderCats('');renderPins();
+/* 底部导航高亮 */
+var links=document.querySelectorAll('#bottomNav a[data-sec]');
+if('IntersectionObserver' in window&&links.length){
+var io=new IntersectionObserver(function(es){
+es.forEach(function(en){if(en.isIntersecting){
+links.forEach(function(a){a.classList.toggle('on',
+a.dataset.sec.split(' ').indexOf(en.target.id)>=0)})}})},{rootMargin:'-35% 0px -55% 0px'});
+['catalog','weather','sleep','meridian','space3d'].forEach(function(id){
+var el=document.getElementById(id);if(el)io.observe(el)})}
+}catch(e){}}
+)();
+</script>
+<script>
+/* ISI 自评 */
+(function(){
+try{
+var Q=['入睡困难程度','睡眠维持困难（夜醒难再睡）','早醒程度',
+'对当前睡眠模式的满意度（越不满意分越高）','睡眠问题对日间功能的影响',
+'睡眠问题被他人注意到的程度','对睡眠问题的担忧/痛苦程度'];
+var box=document.getElementById('isiBox');if(!box)return;
+box.innerHTML=Q.map(function(q,i){
+return '<label>'+(i+1)+'. '+q+' <output id="isiOut'+i+'">0</output>'+
+'<input type="range" id="isi'+i+'" min="0" max="4" step="1" value="0" aria-label="'+q+'"></label>'}).join('');
+function render(){
+var total=0;Q.forEach(function(_,i){var v=+$('isi'+i).value;total+=v;
+$('isiOut'+i).textContent=v});
+var level=total<=7?'无临床意义失眠':total<=14?'亚临床失眠（轻度）':
+total<=21?'中度临床失眠':'重度临床失眠';
+var tip=total<=7?'保持固定起床与晨光，继续顺节律作息。':
+total<=14?'先做睡眠卫生与刺激控制，2–4 周复评；白天困倦明显请就医。':
+'建议到睡眠门诊评估，CBT-I 为慢性失眠一线治疗；排查呼吸暂停、情绪与药物因素。';
+$('isiResult').innerHTML='<b>ISI 总分 '+total+' / 28 · '+level+'</b><br>'+tip+
+'<br><span style="color:#93b8bd">自评参考，非诊断；安眠药请遵医嘱，勿自行加减。</span>'}
+Q.forEach(function(_,i){$('isi'+i).addEventListener('input',render)});
+render();
+}catch(e){}}
+)();
+</script>
+</body></html>
