@@ -1,0 +1,310 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><title>抗衰老空间 · 网页版</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#04101f;color:#e6f4f1;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:#3ee6c4}button,select,input{min-height:40px;font:inherit}
+.hero{padding:28px 18px 14px;background:radial-gradient(700px 320px at 85% -60px,#0e5f6b88,transparent),radial-gradient(600px 300px at 0 0,#123a7a66,transparent)}
+.hero h1{margin:0;font-size:34px;letter-spacing:.04em}.hero h1 span{color:#2ee6a8}.hero p{color:#9fc6c9;line-height:1.7;max-width:760px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid #1f6f6a;color:#7ef0c9;background:#062a2c}.badge.sim{border-color:#8a5a1d;color:#ffc46b;background:#2c1e06}
+nav{position:sticky;top:0;z-index:9;background:#04101fee;backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;border-bottom:1px solid #12384a}
+nav a{text-decoration:none;color:#bfe9e2;border:1px solid #175263;padding:8px 12px;border-radius:999px;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+main{max-width:1080px;margin:auto;padding:8px 14px 40px}section{margin:26px 0;padding:20px 16px;background:linear-gradient(160deg,#071d33,#051627);border:1px solid #123c52;border-radius:18px}
+h2{margin:0 0 6px;font-size:23px}h2 i{font-style:normal;color:#2ee6a8}.sub{color:#93b8bd;line-height:1.65;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:#08233c;border:1px solid #16465e;border-radius:14px;padding:13px;text-align:left;color:inherit;cursor:pointer;width:100%}
+.card b{display:block;font-size:15px;margin-bottom:5px}.card small{color:#8fb6bc;line-height:1.5;display:block}.card.on{border-color:#2ee6a8;box-shadow:0 0 0 1px #2ee6a866}
+.bar{height:8px;background:#0a2c44;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#18c8d8,#2ee6a8);border-radius:99px;transition:width .35s}
+.detail{margin-top:12px;background:#062a2c;border:1px solid #175263;border-radius:14px;padding:14px;line-height:1.75}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px;margin:12px 0}
+.ctrl label{font-size:14px;color:#bfe9e2;display:block}.ctrl output{color:#2ee6a8;font-weight:700;float:right}
+input[type=range]{width:100%;accent-color:#2ee6a8}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.metric{background:#08233c;border:1px solid #16465e;border-radius:14px;padding:13px}.metric b{font-size:24px;color:#2ee6a8;display:block}.metric span{font-size:13px;color:#93b8bd}
+canvas{width:100%;height:190px;background:#04182b;border:1px solid #123c52;border-radius:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 7px;border-bottom:1px solid #12384a;text-align:left;line-height:1.5}th{color:#7ef0c9}
+tr.now td{background:#07332f;color:#d9fff2;font-weight:600}
+select{background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:10px;padding:8px 12px}
+.citypick{background:linear-gradient(150deg,#07332f,#08233c);border:1px solid #2ee6a866;border-radius:16px;padding:16px;margin:4px 0 16px}
+.citypick .cur{font-size:15px;color:#9fc6c9}.citypick .cur b{font-size:26px;color:#fff;margin-right:8px}.citypick .cur .clock{color:#7ef0c9}
+.cityrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cityrow label{flex:1 1 200px;font-size:13px;color:#9fc6c9}
+.cityrow select,.cityrow input{width:100%;margin-top:6px;min-height:48px;font-size:17px;background:#04182b;color:#e6f4f1;border:1px solid #2ee6a888;border-radius:12px;padding:10px 12px}
+.searchbox{flex:1 1 240px;position:relative}
+.searchbox .srow{display:flex;gap:8px;margin-top:6px}
+.searchbox input{flex:1;margin-top:0;min-width:0}
+.searchbox button{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;font-weight:700;cursor:pointer}
+#cityResults{margin-top:8px;display:grid;gap:6px}
+#cityResults button{text-align:left;background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.5}
+#cityResults button small{color:#8fb6bc;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #1c5a72;background:#08233c;color:#bfe9e2;cursor:pointer;font-size:15px}
+.chip.on{background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;font-weight:700;border-color:transparent}
+.wxnow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.wxnow .t{font-size:54px;font-weight:800;color:#fff}
+.hourly{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:12px}.hourly div,.day{background:#08233c;border:1px solid #16465e;border-radius:12px;padding:9px;font-size:13px;line-height:1.6}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.note{font-size:13px;color:#8fb6bc;line-height:1.7}.err{color:#ffc46b}
+footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-width:1080px;margin:auto}
+@media(max-width:560px){.hero h1{font-size:28px}section{padding:16px 12px}.grid{grid-template-columns:1fr 1fr}th:nth-child(4),td:nth-child(4){display:none}}
+</style></head><body>
+<header class="hero"><h1>抗衰老<span>空间</span></h1>
+<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气。一个页面，全部可调参数模拟。</p>
+<div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
+<nav>
+<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
+</nav><main>
+
+<section id="hallmarks"><h2><i>01</i> 十二衰老标志</h2><p class="sub">López-Otín 等《Cell》2023 框架。拖动年龄，看各标志模拟负荷；点任意一张卡看干预杠杆。<span class="badge sim">测试数据（模拟）</span></p>
+<div class="ctrl"><label>年龄 <output id="ageOut">45 岁</output><input type="range" id="age" min="20" max="90" value="45"></label>
+<label>生活方式强度（运动/睡眠/饮食）<output id="lifeOut">60</output><input type="range" id="life" min="0" max="100" value="60"></label></div>
+<div class="grid" id="hallGrid"></div><div class="detail" id="hallDetail"></div></section>
+
+<section id="circadian"><h2><i>02</i> 24 小时节律</h2><p class="sub">皮质醇、褪黑素、核心体温的昼夜曲线（模拟）。拖动时刻，看身体此刻在做什么。<span class="badge sim">测试数据（模拟）</span></p>
+<div class="ctrl"><label>时刻 <output id="hourOut">9:00</output><input type="range" id="hour" min="0" max="23" value="9"></label></div>
+<canvas id="circCanvas" width="900" height="300"></canvas>
+<div class="metrics" id="circMetrics"></div><div class="detail" id="circDetail"></div></section>
+
+<section id="weather"><h2><i>03</i> 天气地理 · 子午流注</h2><p class="sub">先选城市：实时预报、当地时间与子午流注时辰会按该城市同步更新（传统理论参考）。<span class="badge">真实预报数据</span></p>
+<div class="citypick">
+<div class="cur">当前城市 <b id="curCity">洛杉矶</b><span class="clock" id="curClock"></span></div>
+<div class="cityrow">
+<label>下拉选择城市<select id="city" aria-label="选择城市"></select></label>
+<div class="searchbox"><label for="citySearch" style="font-size:13px;color:#9fc6c9">搜索任意城市</label>
+<div class="srow"><input id="citySearch" type="search" placeholder="输入城市名，如：昆明 / Paris" autocomplete="off"><button id="citySearchBtn" type="button">搜索</button></div>
+<div id="cityResults"></div></div>
+</div>
+<div class="chips" id="cityChips" aria-label="常用城市"></div>
+<p class="note" style="margin:12px 0 0">点常用城市或搜索后选择，天气与十二时辰立即按当地时区切换；上次选择会被记住。</p>
+</div>
+<div id="wx"><p class="note">正在获取实时预报…</p></div>
+<h3 id="ziwuTitle" style="margin:20px 0 8px">子午流注 · 十二时辰</h3><div id="ziwu"></div></section>
+
+<section id="cell"><h2><i>04</i> 细胞 · 线粒体模拟</h2><p class="sub">锚定文献斜率（ATP 约每十年 −8%、端粒约 −24 bp/年）的示意模型，干预系数为示意值。<span class="badge sim">测试数据（模拟）</span></p>
+<div class="ctrl">
+<label>年龄 <output id="cAgeOut"></output><input type="range" id="cAge" min="20" max="90" value="45"></label>
+<label>每周有氧+力量（小时）<output id="cExOut"></output><input type="range" id="cEx" min="0" max="10" step="0.5" value="3"></label>
+<label>睡眠质量 <output id="cSlOut"></output><input type="range" id="cSl" min="0" max="100" value="65"></label>
+<label>进食窗口（小时，越短越集中）<output id="cFastOut"></output><input type="range" id="cFast" min="6" max="16" value="11"></label>
+<label>慢性炎症负荷 <output id="cInfOut"></output><input type="range" id="cInf" min="0" max="100" value="40"></label></div>
+<canvas id="cellCanvas" width="900" height="300"></canvas><div class="metrics" id="cellMetrics"></div></section>
+
+<section id="gene"><h2><i>05</i> 基因模拟</h2><p class="sub">多基因风险、长寿基因与表观遗传时钟的示意模型；基因不是命运，生活方式可改写表达。<span class="badge sim">测试数据（模拟）</span></p>
+<div class="ctrl">
+<label>年龄 <output id="gAgeOut"></output><input type="range" id="gAge" min="20" max="90" value="45"></label>
+<label>长寿多基因评分百分位 <output id="gPrsOut"></output><input type="range" id="gPrs" min="1" max="99" value="55"></label>
+<label>表观遗传加速（岁）<output id="gEpiOut"></output><input type="range" id="gEpi" min="-8" max="10" step="0.5" value="1"></label>
+<label>生活方式改写强度 <output id="gLifeOut"></output><input type="range" id="gLife" min="0" max="100" value="60"></label></div>
+<div class="ctrl"><label>FOXO3 长寿等位 <select id="gFoxo"><option value="0">无</option><option value="1" selected>一份</option><option value="2">两份</option></select></label>
+<label>APOE 型 <select id="gApoe"><option value="2">ε2 携带</option><option value="3" selected>ε3/ε3</option><option value="4">ε4 携带</option></select></label></div>
+<div class="metrics" id="geneMetrics"></div><div class="detail" id="geneDetail"></div></section>
+
+<section id="sleep"><h2><i>06</i> 睡眠医学 · 神经认知</h2><p class="sub">整夜睡眠结构与次日认知模拟：咖啡因、晚间光照与作息规律都会改写深睡占比。<span class="badge sim">测试数据（模拟）</span></p>
+<div class="ctrl">
+<label>睡眠时长（小时）<output id="sDurOut"></output><input type="range" id="sDur" min="4" max="10" step="0.25" value="7.5"></label>
+<label>入睡时刻 <output id="sBedOut"></output><input type="range" id="sBed" min="21" max="27" step="0.5" value="23.5"></label>
+<label>咖啡因距入睡（小时）<output id="sCafOut"></output><input type="range" id="sCaf" min="0" max="14" value="8"></label>
+<label>睡前屏幕光照强度 <output id="sLightOut"></output><input type="range" id="sLight" min="0" max="100" value="45"></label>
+<label>作息规律度 <output id="sRegOut"></output><input type="range" id="sReg" min="0" max="100" value="65"></label></div>
+<canvas id="sleepCanvas" width="900" height="300"></canvas><div class="metrics" id="sleepMetrics"></div></section>
+
+<section id="livable"><h2><i>07</i> 全球宜居</h2><p class="sub">按你的权重重新排名：气候、医疗、生活成本、自然环境四维评分（参考性模拟评分）。<span class="badge sim">测试数据（模拟）</span></p>
+<div class="ctrl">
+<label>气候权重 <output id="wClimOut"></output><input type="range" id="wClim" min="0" max="10" value="6"></label>
+<label>医疗权重 <output id="wMedOut"></output><input type="range" id="wMed" min="0" max="10" value="7"></label>
+<label>成本权重（越便宜越好）<output id="wCostOut"></output><input type="range" id="wCost" min="0" max="10" value="5"></label>
+<label>自然权重 <output id="wNatOut"></output><input type="range" id="wNat" min="0" max="10" value="5"></label></div>
+<div id="livableList"></div></section>
+
+<section id="wuyun"><h2><i>08</i> 五运六气</h2><p class="sub">按干支推算岁运、司天在泉（传统运气学说参考，非医疗建议）。<span class="badge sim">传统理论参考</span></p>
+<div class="ctrl"><label>年份 <output id="yOut"></output><input type="range" id="year" min="2020" max="2035" value="2026"></label></div>
+<div class="metrics" id="wuyunMetrics"></div><div class="detail" id="wuyunDetail"></div></section>
+</main>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气数据来自 Open-Meteo，打开页面时实时获取。身体不适请咨询医生。</footer>
+<script>
+var $=function(id){return document.getElementById(id)};
+function bind(id,out,fmt,fn){var e=$(id);function u(){if(out)$(out).textContent=fmt(+e.value);fn&&fn()}e.addEventListener('input',u);u();return e}
+function metric(v,l){return '<div class="metric"><b>'+v+'</b><span>'+l+'</span></div>'}
+/* 01 hallmarks */
+var H=[
+["基因组不稳定","DNA 损伤累积、修复能力下降","防晒、戒烟、减少致癌物暴露；规律运动提升修复酶活性"],
+["端粒磨损","染色体末端随分裂缩短","睡眠与压力管理；有氧运动与端粒酶活性相关"],
+["表观遗传改变","甲基化图谱漂移，基因开关失序","作息规律、戒烟限酒；表观时钟可被生活方式部分逆转"],
+["蛋白质稳态丧失","错误折叠蛋白堆积","充足蛋白+力量训练；睡眠期是蛋白清理窗口"],
+["巨自噬失能","细胞回收系统变钝","适度空腹窗口、运动激活自噬通路"],
+["营养感应失调","mTOR/胰岛素信号长期过载","控制精制糖与总热量；蛋白摄入定时定量"],
+["线粒体功能障碍","ATP 产出下降、ROS 上升","有氧+力量训练促线粒体新生（PGC-1α）"],
+["细胞衰老","衰老细胞分泌炎症因子（SASP）","运动、控糖、抗炎饮食降低衰老细胞负荷"],
+["干细胞耗竭","组织再生储备减少","睡眠、运动动员；避免长期熬夜透支"],
+["细胞间通讯改变","激素与炎症信号失衡","社交、光照、规律作息校准内分泌节律"],
+["慢性炎症","低度炎症长期燃烧（inflammaging）","地中海式饮食、口腔健康、治疗感染灶"],
+["菌群失调","肠道菌群多样性下降","纤维多样化、发酵食品；菌群是地基，脾胃是灶火"]];
+var selH=6;
+function renderH(){var age=+$('age').value,life=+$('life').value;
+$('hallGrid').innerHTML=H.map(function(h,i){var load=Math.max(4,Math.min(97,Math.round((age-18)*1.15+(i%5)*4-life*0.28)));
+return '<button class="card'+(i===selH?' on':'')+'" data-h="'+i+'"><b>'+(i+1)+'. '+h[0]+'</b><small>'+h[1]+'</small><div class="bar"><i style="width:'+load+'%"></i></div><small>模拟负荷 '+load+'</small></button>'}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('[data-h]'),function(b){b.onclick=function(){selH=+b.dataset.h;renderH()}});
+$('hallDetail').innerHTML='<b>'+H[selH][0]+'</b> — '+H[selH][1]+'<br>干预杠杆：'+H[selH][2];}
+bind('age','ageOut',function(v){return v+' 岁'},renderH);bind('life','lifeOut',function(v){return v},renderH);
+/* 02 circadian */
+var PHASES=[[5,"清晨觉醒","皮质醇晨峰启动，体温回升。见晨光 10–30 分钟校准生物钟。"],[9,"上午专注","警觉性与工作记忆高峰，适合深度工作与力量训练。"],[13,"午后低谷","体温小幅回落，困意出现。20 分钟小睡或散步优于咖啡硬撑。"],[17,"傍晚体能峰","肌肉力量与反应速度达峰，运动表现最佳窗口。"],[21,"褪黑素启动","光线转暗后褪黑素分泌，调暗灯光、减少屏幕蓝光。"],[23,"深睡修复","入睡后前两个周期深睡最集中，生长激素脉冲分泌。"],[2,"凌晨清理","脑脊液循环与代谢废物清除活跃，体温降至低点。"]];
+function curve(cv,series,markX){var c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
+c.strokeStyle='#16465e';for(var i=1;i<4;i++){c.beginPath();c.moveTo(0,Hh*i/4);c.lineTo(W,Hh*i/4);c.stroke()}
+series.forEach(function(s){c.strokeStyle=s[1];c.lineWidth=3;c.beginPath();for(var x=0;x<=24;x+=0.25){var y=s[2](x),px=x/24*W,py=Hh-20-y*(Hh-50);x===0?c.moveTo(px,py):c.lineTo(px,py)}c.stroke();
+c.fillStyle=s[1];c.font='20px sans-serif';c.fillText(s[0],14,26+series.indexOf(s)*24)});
+if(markX!=null){c.strokeStyle='#ffc46b';c.lineWidth=2;c.beginPath();c.moveTo(markX/24*W,0);c.lineTo(markX/24*W,Hh);c.stroke()}}
+function gauss(x,mu,sig){var d=Math.min(Math.abs(x-mu),24-Math.abs(x-mu));return Math.exp(-d*d/(2*sig*sig))}
+function renderCirc(){var h=+$('hour').value;
+curve($('circCanvas'),[["皮质醇",'#ffc46b',function(x){return .15+.8*gauss(x,8,3.2)}],
+["褪黑素",'#7aa8ff',function(x){return .05+.9*gauss(x,2.5,3)}],
+["核心体温",'#2ee6a8',function(x){return .5+.32*Math.sin((x-10)/24*2*Math.PI)}]],h);
+var cort=Math.round((.15+.8*gauss(h,8,3.2))*100),mel=Math.round((.05+.9*gauss(h,2.5,3))*100);
+$('circMetrics').innerHTML=metric(cort,'皮质醇相对水平（模拟）')+metric(mel,'褪黑素相对水平（模拟）')+metric((36.2+.5*Math.sin((h-10)/24*2*Math.PI)).toFixed(1)+'°C','核心体温（模拟）');
+var ph=h<5?PHASES[6]:h<9?PHASES[0]:h<13?PHASES[1]:h<17?PHASES[2]:h<21?PHASES[3]:h<23?PHASES[4]:PHASES[5];
+$('circDetail').innerHTML='<b>'+ph[1]+'</b> · '+ph[2];}
+bind('hour','hourOut',function(v){return v+':00'},renderCirc);
+/* 03 weather + ziwu */
+var ZI=[["子时","23–1","胆经","胆汁新陈代谢，宜入睡养胆气"],["丑时","1–3","肝经","肝藏血解毒，深睡最养肝"],["寅时","3–5","肺经","肺朝百脉，气血重新分布"],["卯时","5–7","大肠经","排便窗口，起床饮温水"],["辰时","7–9","胃经","早餐黄金期，胃气最旺"],["巳时","9–11","脾经","脾主运化，工作学习效率高"],["午时","11–13","心经","小憩养心，忌剧烈运动"],["未时","13–15","小肠经","分清泌浊，午餐后散步助消化"],["申时","15–17","膀胱经","多饮水、活动筋骨排毒"],["酉时","17–19","肾经","肾藏精，宜轻运动忌大汗"],["戌时","19–21","心包经","放松心情，准备入睡"],["亥时","21–23","三焦经","百脉休养，宜熄灯入眠"]];
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var PRESET=[
+["洛杉矶",34.0522,-118.2437,"America/Los_Angeles"],["广州",23.1291,113.2644,"Asia/Shanghai"],["深圳",22.5455,114.0577,"Asia/Shanghai"],["北京",39.9042,116.4074,"Asia/Shanghai"],["上海",31.2304,121.4737,"Asia/Shanghai"],["成都",30.5728,104.0668,"Asia/Shanghai"],["杭州",30.2741,120.1551,"Asia/Shanghai"],["西安",34.3416,108.9398,"Asia/Shanghai"],["重庆",29.5630,106.5516,"Asia/Shanghai"],["武汉",30.5928,114.3055,"Asia/Shanghai"],["南京",32.0603,118.7969,"Asia/Shanghai"],["天津",39.3434,117.3616,"Asia/Shanghai"],["苏州",31.2989,120.5853,"Asia/Shanghai"],["香港",22.3193,114.1694,"Asia/Hong_Kong"],["台北",25.0330,121.5654,"Asia/Taipei"],["新加坡",1.3521,103.8198,"Asia/Singapore"],["东京",35.6762,139.6503,"Asia/Tokyo"],["悉尼",-33.8688,151.2093,"Australia/Sydney"],["伦敦",51.5074,-0.1278,"Europe/London"],["纽约",40.7128,-74.0060,"America/New_York"],["旧金山",37.7749,-122.4194,"America/Los_Angeles"],["温哥华",49.2827,-123.1207,"America/Vancouver"]
+].map(function(c){return{name:c[0],lat:c[1],lon:c[2],tz:c[3]}});
+var curCityObj=PRESET[0],wxToken=0;
+try{var saved=JSON.parse(localStorage.getItem('kangshuai-city')||'null');
+if(saved&&saved.name&&isFinite(saved.lat)&&isFinite(saved.lon))curCityObj=saved;}catch(e){}
+function cityParts(tz){try{var f=new Intl.DateTimeFormat('zh-CN',{timeZone:tz||undefined,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'});
+var o={};f.formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});return o}catch(e){var d=new Date();
+return{year:d.getFullYear(),month:String(d.getMonth()+1).padStart(2,'0'),day:String(d.getDate()).padStart(2,'0'),hour:String(d.getHours()).padStart(2,'0'),minute:String(d.getMinutes()).padStart(2,'0'),weekday:''}}}
+function ziOf(h){return ZI[Math.floor(((h+1)%24)/2)]}
+function renderZiwu(nowH){var p=cityParts(curCityObj.tz),h=nowH==null?+p.hour:nowH,zi=ziOf(h);
+$('curCity').textContent=curCityObj.name;
+$('curClock').textContent='当地 '+p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+(p.weekday?' '+p.weekday:'')+(curCityObj.tz?' · '+curCityObj.tz:'')+' · 当令 '+zi[0]+' '+zi[2];
+$('ziwuTitle').textContent='子午流注 · 十二时辰（'+curCityObj.name+'当地时间，当令 '+zi[0]+' '+zi[2]+'）';
+$('ziwu').innerHTML='<table><tr><th>时辰</th><th>时间</th><th>当令经络</th><th>养生参考</th></tr>'+ZI.map(function(z,i){
+var start=(23+i*2)%24,on=((h-start+24)%24)<2;
+return '<tr class="'+(on?'now':'')+'"><td>'+z[0]+(on?' · 当令':'')+'</td><td>'+z[1]+' 点</td><td>'+z[2]+'</td><td>'+z[3]+'</td></tr>'}).join('')+'</table>'}
+function syncCityUI(){var sel=$('city');
+sel.innerHTML=PRESET.map(function(c,i){return '<option value="'+i+'">'+esc(c.name)+'</option>'}).join('');
+var idx=PRESET.findIndex(function(c){return c.name===curCityObj.name&&Math.abs(c.lat-curCityObj.lat)<0.01&&Math.abs(c.lon-curCityObj.lon)<0.01});
+if(idx<0){var o=document.createElement('option');o.value='custom';o.textContent=curCityObj.name+(curCityObj.admin?' · '+curCityObj.admin:'');sel.appendChild(o);sel.value='custom'}
+else sel.value=String(idx);
+$('cityChips').innerHTML=PRESET.map(function(c,i){return '<button type="button" class="chip'+(i===idx?' on':'')+'" data-city="'+i+'">'+esc(c.name)+'</button>'}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('[data-city]'),function(b){b.onclick=function(){selectCity(PRESET[+b.dataset.city])}})}
+function selectCity(c){curCityObj=c;try{localStorage.setItem('kangshuai-city',JSON.stringify(c))}catch(e){}
+$('cityResults').innerHTML='';syncCityUI();renderZiwu();loadWx()}
+$('city').addEventListener('change',function(){if(this.value!=='custom')selectCity(PRESET[+this.value])});
+var searchTimer=null;
+function searchCity(){var q=$('citySearch').value.trim();if(!q){$('cityResults').innerHTML='';return}
+$('cityResults').innerHTML='<p class="note">正在搜索「'+esc(q)+'」…</p>';
+fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language=zh&format=json')
+.then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+var rs=d.results||[];if(!rs.length){$('cityResults').innerHTML='<p class="err">没找到这个城市，换个写法试试（中文或英文名）。</p>';return}
+$('cityResults').innerHTML=rs.map(function(r,i){return '<button type="button" data-result="'+i+'">'+esc(r.name)+'<small>'+esc([r.admin1,r.country].filter(Boolean).join(' · '))+(r.timezone?' · '+esc(r.timezone):'')+'</small></button>'}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('[data-result]'),function(b){b.onclick=function(){var r=rs[+b.dataset.result];
+selectCity({name:r.name,lat:r.latitude,lon:r.longitude,tz:r.timezone||'',admin:[r.admin1,r.country].filter(Boolean).join(' · ')})}})})
+.catch(function(){$('cityResults').innerHTML='<p class="err">搜索失败，请检查网络后重试；常用城市按钮仍可直接切换。</p>'})}
+$('citySearchBtn').onclick=searchCity;
+$('citySearch').addEventListener('input',function(){clearTimeout(searchTimer);var v=this.value.trim();
+if(v.length<1){$('cityResults').innerHTML='';return}searchTimer=setTimeout(searchCity,450)});
+$('citySearch').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();searchCity()}});
+setInterval(function(){renderZiwu()},60000);
+var WCODE={0:'晴',1:'晴间多云',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'中雨',65:'大雨',71:'小雪',73:'中雪',75:'大雪',80:'阵雨',81:'阵雨',82:'暴雨',95:'雷雨',96:'雷雨伴冰雹',99:'雷雨伴冰雹'};
+function loadWx(){var c0=curCityObj,lat=c0.lat,lon=c0.lon,name=c0.name,token=++wxToken;
+$('wx').innerHTML='<p class="note">正在获取'+esc(name)+'实时预报…</p>';
+var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=7';
+fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+if(token!==wxToken)return;
+if(d.timezone&&!c0.tz){c0.tz=d.timezone;try{localStorage.setItem('kangshuai-city',JSON.stringify(c0))}catch(e){}}
+var c=d.current,nowH=+c.time.slice(11,13);renderZiwu(nowH);
+var zi=ziOf(nowH);
+var hours='';var idx=d.hourly.time.indexOf(c.time.slice(0,13)+':00');if(idx<0)idx=nowH;
+for(var i=0;i<24;i++){var j=idx+i;if(j>=d.hourly.time.length)break;var hh=+d.hourly.time[j].slice(11,13),hz=ziOf(hh);
+hours+='<div>'+d.hourly.time[j].slice(11,16)+'<br><b>'+Math.round(d.hourly.temperature_2m[j])+'°</b> '+(WCODE[d.hourly.weather_code[j]]||'')+'<br>降水 '+(d.hourly.precipitation_probability[j]==null?'—':d.hourly.precipitation_probability[j])+'%<br><span style="color:#7ef0c9">'+hz[0]+' '+hz[2]+'</span></div>'}
+var days=d.daily.time.map(function(t,i){return '<div class="day">'+t.slice(5)+'<br><b>'+Math.round(d.daily.temperature_2m_min[i])+'~'+Math.round(d.daily.temperature_2m_max[i])+'°C</b><br>'+(WCODE[d.daily.weather_code[i]]||'')+'<br>日出 '+d.daily.sunrise[i].slice(11,16)+' 日落 '+d.daily.sunset[i].slice(11,16)+'<br>UV 峰值 '+d.daily.uv_index_max[i]+'</div>'}).join('');
+$('wx').innerHTML='<div class="wxnow"><div class="t">'+Math.round(c.temperature_2m)+'°C</div><div><b>'+esc(name)+'</b>'+(c0.admin?' <span class="note">'+esc(c0.admin)+'</span>':'')+' · '+(WCODE[c.weather_code]||'')+'<br>体感 '+Math.round(c.apparent_temperature)+'°C · 湿度 '+c.relative_humidity_2m+'% · 风速 '+c.wind_speed_10m+' km/h<br>当地时间 '+c.time.replace('T',' ')+(d.timezone?'（'+esc(d.timezone)+'）':'')+' · 当令 <b style="color:#2ee6a8">'+zi[0]+' '+zi[2]+'</b>：'+zi[3]+'</div></div>'
++'<h3 style="margin:16px 0 4px">未来 24 小时（逐时对照子午流注）</h3><div class="hourly">'+hours+'</div>'
++'<h3 style="margin:16px 0 4px">7 天预报</h3><div class="days">'+days+'</div>'
++'<p class="note">数据来源：Open-Meteo，打开页面时实时获取。</p>';
+}).catch(function(){if(token===wxToken)loadMet(lat,lon,name,token)})}
+function loadMet(lat,lon,name,token){fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+lat+'&lon='+lon)
+.then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+if(token!==wxToken)return;
+var ts=d.properties.timeseries,now=new Date(),cur=ts[0];
+for(var i=0;i<ts.length;i++){if(new Date(ts[i].time)<=now)cur=ts[i]}
+var det=cur.data.instant.details,sym=(cur.data.next_1_hours||cur.data.next_6_hours||{}).summary;
+function localHour(t){try{return +new Intl.DateTimeFormat('en-GB',{timeZone:curCityObj.tz||undefined,hour:'2-digit',hourCycle:'h23'}).format(new Date(t))}catch(e){return new Date(t).getHours()}}
+var nowH=localHour(cur.time);renderZiwu(nowH);var zi=ziOf(nowH);
+var hours=ts.filter(function(t){return new Date(t.time)>=now}).slice(0,24).map(function(t){
+var sy=(t.data.next_1_hours||{}).summary,hh=localHour(t.time),hz=ziOf(hh);
+return '<div>'+hh+':00<br><b>'+Math.round(t.data.instant.details.air_temperature)+'°</b><br>'+(sy?esc(sy.symbol_code.replace(/_/g,' ')):'')+'<br><span style="color:#7ef0c9">'+hz[0]+' '+hz[2]+'</span></div>'}).join('');
+var byDay={};ts.forEach(function(t){var k=t.time.slice(0,10),v=t.data.instant.details.air_temperature;
+if(!byDay[k])byDay[k]=[v,v];byDay[k][0]=Math.min(byDay[k][0],v);byDay[k][1]=Math.max(byDay[k][1],v)});
+var days=Object.keys(byDay).slice(0,7).map(function(k){return '<div class="day">'+k.slice(5)+'<br><b>'+Math.round(byDay[k][0])+'~'+Math.round(byDay[k][1])+'°C</b></div>'}).join('');
+$('wx').innerHTML='<div class="wxnow"><div class="t">'+Math.round(det.air_temperature)+'°C</div><div><b>'+esc(name)+'</b> · '+(sym?esc(sym.symbol_code.replace(/_/g,' ')):'')+'<br>湿度 '+Math.round(det.relative_humidity)+'% · 风速 '+det.wind_speed+' m/s<br>当令 <b style="color:#2ee6a8">'+zi[0]+' '+zi[2]+'</b>：'+zi[3]+'</div></div>'
++'<h3 style="margin:16px 0 4px">未来 24 小时（逐时对照子午流注）</h3><div class="hourly">'+hours+'</div>'
++'<h3 style="margin:16px 0 4px">7 天温度范围</h3><div class="days">'+days+'</div>'
++'<p class="note">数据来源：MET Norway（Open-Meteo 额度已满时自动切换），打开页面时实时获取。</p>';
+}).catch(function(e){if(token===wxToken)$('wx').innerHTML='<p class="err">实时预报获取失败，请检查网络后刷新，或换一个城市试试。子午流注已按'+esc(name)+'当地时间显示。</p>'})}
+syncCityUI();renderZiwu();loadWx();
+/* 04 cell */
+function renderCell(){var age=+$('cAge').value,ex=+$('cEx').value,sl=+$('cSl').value,fast=+$('cFast').value,inf=+$('cInf').value;
+function atp(a){return Math.max(28,100-(a-20)*0.8+ex*2.2+(sl-50)*0.12+(12-fast)*1.1-inf*0.14)}
+var ros=Math.max(8,Math.round(30+(age-20)*0.9-ex*3-(sl-50)*0.15+inf*0.35));
+var sen=Math.max(2,Math.round(4+(age-20)*0.55-ex*0.9+inf*0.12-(sl-50)*0.05));
+var tel=Math.round(8500-(age-20)*24+ex*45+(sl-50)*3);
+var bio=(age-(atp(age)- (100-(age-20)*0.8))*0.14).toFixed(1);
+$('cellMetrics').innerHTML=metric(Math.round(atp(age))+'%','线粒体 ATP 产出（20岁=100）')+metric(ros,'氧化应激 ROS 指数')+metric(sen+'%','衰老细胞占比（模拟）')+metric(tel+' bp','端粒长度估算')+metric(bio+' 岁','细胞生物学年龄（模拟）');
+var cv=$('cellCanvas'),c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
+c.strokeStyle='#16465e';for(var i=1;i<4;i++){c.beginPath();c.moveTo(0,Hh*i/4);c.lineTo(W,Hh*i/4);c.stroke()}
+function line(fn,col){c.strokeStyle=col;c.lineWidth=3;c.beginPath();for(var a=20;a<=90;a+=2){var x=(a-20)/70*W,y=Hh-24-fn(a)/115*(Hh-56);a===20?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+line(function(a){return 100-(a-20)*0.8},'#5b7d8c');line(atp,'#2ee6a8');
+c.fillStyle='#2ee6a8';c.font='20px sans-serif';c.fillText('当前干预 ATP 曲线',14,28);
+c.fillStyle='#8fb6bc';c.fillText('无干预基线（灰）· 横轴 20–90 岁',14,54);
+c.strokeStyle='#ffc46b';c.beginPath();c.moveTo((age-20)/70*W,0);c.lineTo((age-20)/70*W,Hh);c.stroke();}
+bind('cAge','cAgeOut',function(v){return v+' 岁'},renderCell);bind('cEx','cExOut',function(v){return v+' 小时'},renderCell);
+bind('cSl','cSlOut',function(v){return v},renderCell);bind('cFast','cFastOut',function(v){return v+' 小时'},renderCell);bind('cInf','cInfOut',function(v){return v},renderCell);
+/* 05 gene */
+function renderGene(){var age=+$('gAge').value,prs=+$('gPrs').value,epi=+$('gEpi').value,life=+$('gLife').value,foxo=+$('gFoxo').value,apoe=+$('gApoe').value;
+var prsYears=((prs-50)/50*2.6).toFixed(1),foxoYears=(foxo*1.4).toFixed(1);
+var apoeTxt=apoe===2?'ε2：认知保护倾向':apoe===4?'ε4：阿尔茨海默风险升高，更需睡眠/运动/控压':'ε3/ε3：人群常见型';
+var clock=(age+epi-life*0.045+ (apoe===4?0.8:apoe===2?-0.5:0)).toFixed(1);
+var tel=Math.round(8500-(age-20)*24+(prs-50)*4+life*2);
+$('geneMetrics').innerHTML=metric((prsYears>0?'+':'')+prsYears+' 年','多基因评分寿命偏移（模拟）')+metric('+'+foxoYears+' 年','FOXO3 贡献（模拟）')+metric(clock+' 岁','表观遗传时钟年龄')+metric(tel+' bp','端粒长度估算');
+$('geneDetail').innerHTML='<b>APOE</b>：'+apoeTxt+'。<br>解读：多基因评分百分位 '+prs+' 意味着遗传底盘'+(prs>=70?'偏强':prs<=30?'偏弱，更靠后天':"居中")+'；生活方式强度 '+life+' 已把时钟年龄拉回约 '+(life*0.045).toFixed(1)+' 岁（模拟）。基因决定发牌，习惯决定打法。';}
+bind('gAge','gAgeOut',function(v){return v+' 岁'},renderGene);bind('gPrs','gPrsOut',function(v){return 'P'+v},renderGene);
+bind('gEpi','gEpiOut',function(v){return (v>0?'+':'')+v+' 岁'},renderGene);bind('gLife','gLifeOut',function(v){return v},renderGene);
+$('gFoxo').onchange=renderGene;$('gApoe').onchange=renderGene;renderGene();
+/* 06 sleep */
+function renderSleep(){var dur=+$('sDur').value,bed=+$('sBed').value,caf=+$('sCaf').value,light=+$('sLight').value,reg=+$('sReg').value;
+var n3=Math.max(6,Math.min(26,19-(bed-23)*1.6-(8-caf>0?(8-caf)*0.7:0)-light*0.035+reg*0.03));
+var rem=Math.max(10,Math.min(28,21+(dur-7.5)*1.8-light*0.02));
+var eff=Math.max(68,Math.min(97,88-(8-caf>0?(8-caf)*1.1:0)-light*0.06+reg*0.07-Math.abs(dur-7.75)*2));
+var cog=Math.max(35,Math.min(99,Math.round(55+(dur-6)*9+n3*0.7-(100-eff)*0.35)));
+$('sleepMetrics').innerHTML=metric(eff.toFixed(0)+'%','睡眠效率（模拟）')+metric(n3.toFixed(0)+'%','深睡 N3 占比')+metric(rem.toFixed(0)+'%','REM 占比')+metric(cog,'次日认知评分 /100');
+var cv=$('sleepCanvas'),c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
+var stages=['清醒','REM','浅睡','深睡'],cols=['#ffc46b','#7aa8ff','#18c8d8','#2ee6a8'];
+c.font='18px sans-serif';stages.forEach(function(s,i){c.fillStyle=cols[i];c.fillText(s,10,34+i*62)});
+c.lineWidth=4;var prev=null;
+for(var t=0;t<=dur;t+=0.08){var cyc=(t%1.5)/1.5,deepBias=Math.exp(-t/2.6)*(n3/19);
+var st=cyc<0.12?1:(cyc<0.35+0.3*deepBias?3:(cyc<0.85?2:1));if(t<0.15)st=0;
+var x=80+t/dur*(W-100),y=28+st*62;
+if(prev!=null){c.strokeStyle=cols[st];c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(prev[0],y);c.lineTo(x,y);c.stroke()}prev=[x,y]}}
+bind('sDur','sDurOut',function(v){return v+' 小时'},renderSleep);
+bind('sBed','sBedOut',function(v){var h=Math.floor(v)%24,m=(v%1)*60;return h+':'+(m?'30':'00')},renderSleep);
+bind('sCaf','sCafOut',function(v){return v+' 小时前'},renderSleep);bind('sLight','sLightOut',function(v){return v},renderSleep);bind('sReg','sRegOut',function(v){return v},renderSleep);
+/* 07 livable */
+var CITIES=[["洛杉矶 · 美国",88,92,38,72],["昆明 · 中国",92,74,78,85],["三亚 · 中国",85,68,66,90],["成都 · 中国",76,80,82,74],["里斯本 · 葡萄牙",90,84,62,80],["冲绳 · 日本",84,88,58,92],["撒丁岛 · 意大利",89,80,64,94],["温哥华 · 加拿大",72,90,42,95],["墨尔本 · 澳大利亚",82,91,45,84],["清迈 · 泰国",80,70,88,82]];
+function renderLiv(){var w=[+$('wClim').value,+$('wMed').value,+$('wCost').value,+$('wNat').value],sum=w.reduce(function(a,b){return a+b},0)||1;
+var rows=CITIES.map(function(c){var s=Math.round((c[1]*w[0]+c[2]*w[1]+c[3]*w[2]+c[4]*w[3])/sum);return[c[0],s,c]}).sort(function(a,b){return b[1]-a[1]});
+$('livableList').innerHTML=rows.map(function(r,i){return '<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #12384a"><b style="width:26px;color:#2ee6a8">'+(i+1)+'</b><div style="flex:1;min-width:0">'+r[0]+'<div class="bar"><i style="width:'+r[1]+'%"></i></div><small style="color:#8fb6bc">气候 '+r[2][1]+' · 医疗 '+r[2][2]+' · 成本友好 '+r[2][3]+' · 自然 '+r[2][4]+'</small></div><b>'+r[1]+'</b></div>'}).join('')}
+bind('wClim','wClimOut',function(v){return v},renderLiv);bind('wMed','wMedOut',function(v){return v},renderLiv);
+bind('wCost','wCostOut',function(v){return v},renderLiv);bind('wNat','wNatOut',function(v){return v},renderLiv);
+/* 08 wuyun */
+function renderWY(){var y=+$('year').value;
+var gan='甲乙丙丁戊己庚辛壬癸',zhi='子丑寅卯辰巳午未申酉戌亥';
+var gi=((y-4)%10+10)%10,zi=((y-4)%12+12)%12;
+var yun=['土','金','水','木','火'][gi%5],tai=gi%2===0;
+var sitian=['少阴君火','太阴湿土','少阳相火','阳明燥金','太阳寒水','厥阴风木'][zi%6];
+var zaiquan=['阳明燥金','太阳寒水','厥阴风木','少阴君火','太阴湿土','少阳相火'][zi%6];
+var zang={土:'脾',金:'肺',水:'肾',木:'肝',火:'心'}[yun];
+$('wuyunMetrics').innerHTML=metric(gan[gi]+zhi[zi]+'年','干支')+metric(yun+'运'+(tai?'太过':'不及'),'岁运')+metric(sitian,'司天（上半年）')+metric(zaiquan,'在泉（下半年）');
+$('wuyunDetail').innerHTML=y+' 年为'+gan[gi]+zhi[zi]+'年：岁运'+yun+'运'+(tai?'太过，'+yun+'气偏盛':'不及，'+yun+'气偏弱')+'，对应脏腑重在<b>'+zang+'</b>；司天'+sitian+'主上半年气候，在泉'+zaiquan+'主下半年。养生参考：顺'+yun+'运调'+zang+'，'+(tai?'防偏盛之气伤及所克之脏':'扶助不及之气、培补'+zang)+'，起居顺四时。传统理论参考，非医疗建议。';}
+bind('year','yOut',function(v){return v+' 年'},renderWY);
+</script></body></html>
