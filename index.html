@@ -111,6 +111,7 @@ select{background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:1
 .note{font-size:13px;color:#8fb6bc;line-height:1.7}.err{color:#ffc46b}
 footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-width:1080px;margin:auto}
 @media(max-width:560px){.hero h1{font-size:28px}section{padding:16px 12px}.grid{grid-template-columns:1fr 1fr}th:nth-child(4),td:nth-child(4){display:none}}
+
 </style></head><body>
 <header class="hero"><h1>抗衰老<span>空间</span></h1>
 <p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气。一个页面，全部可调参数模拟。</p>
@@ -271,8 +272,9 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <section id="wuyun"><h2><i>08</i> 五运六气</h2><p class="sub">按干支推算岁运、司天在泉（传统运气学说参考，非医疗建议）。<span class="badge sim">传统理论参考</span></p>
 <div class="ctrl"><label>年份 <output id="yOut"></output><input type="range" id="year" min="2020" max="2035" value="2026"></label></div>
 <div class="metrics" id="wuyunMetrics"></div><div class="detail" id="wuyunDetail"></div></section>
+
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 OpenSky Network，卫星底图为 Esri World Imagery，均为打开页面时实时获取，各源延迟见模块内标注。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存；星链上网需终端硬件与订阅，本页无法直接接入。身体不适请咨询医生。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 OpenSky Network，卫星底图为 Esri World Imagery，均为打开页面时实时获取，各源延迟见模块内标注。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存；星链上网需终端硬件与订阅，本页无法直接接入。身体不适请咨询医生。<br>访问统计说明：本页打开时及点击模块时，会向匿名计数服务发送一次计数请求，只统计访问与点击的数量，用于了解页面使用情况；计数请求参数中不附带姓名、账号或定位；计数服务会按其自身政策处理请求来源 IP。</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -1048,4 +1050,16 @@ var zang={土:'脾',金:'肺',水:'肾',木:'肝',火:'心'}[yun];
 $('wuyunMetrics').innerHTML=metric(gan[gi]+zhi[zi]+'年','干支')+metric(yun+'运'+(tai?'太过':'不及'),'岁运')+metric(sitian,'司天（上半年）')+metric(zaiquan,'在泉（下半年）');
 $('wuyunDetail').innerHTML=y+' 年为'+gan[gi]+zhi[zi]+'年：岁运'+yun+'运'+(tai?'太过，'+yun+'气偏盛':'不及，'+yun+'气偏弱')+'，对应脏腑重在<b>'+zang+'</b>；司天'+sitian+'主上半年气候，在泉'+zaiquan+'主下半年。养生参考：顺'+yun+'运调'+zang+'，'+(tai?'防偏盛之气伤及所克之脏':'扶助不及之气、培补'+zang)+'，起居顺四时。传统理论参考，非医疗建议。';}
 bind('year','yOut',function(v){return v+' 年'},renderWY);
+
+/* visitor counting (anonymous, count-only); dashboard lives in a separate private space reading the same namespace */
+(function(){
+var NS='anti-aging-space-kimi',BASE='https://abacus.jasoncameron.dev';
+function dayKey(d){return 'day-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+function hit(key){try{fetch(BASE+'/hit/'+NS+'/'+key,{keepalive:true}).catch(function(){})}catch(e){}}
+hit('visits');hit(dayKey(new Date()));
+var lastClick={};
+Array.prototype.forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){
+a.addEventListener('click',function(){var id=a.getAttribute('href').slice(1),now=Date.now();
+if(lastClick[id]&&now-lastClick[id]<2000)return;lastClick[id]=now;hit('mod-'+id);});});
+})();
 </script></body></html>
