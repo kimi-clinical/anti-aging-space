@@ -123,12 +123,71 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 #musicPlayBtn{width:100%;min-height:48px;border:0;border-radius:12px;background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;font-weight:800;font-size:16px;cursor:pointer}
 #musicPanel label{display:block;font-size:13px;color:#9fc6c9;margin-top:12px}
 #musicVol{width:100%;accent-color:#2ee6a8}
+/* 人体模型 */
+.bodywrap{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.bodywrap{grid-template-columns:1fr}}
+.bodystage{background:radial-gradient(420px 520px at 50% 38%,#0a3550 0%,#04182b 72%);border:1px solid #16465e;border-radius:16px;padding:10px 6px 4px;text-align:center}
+.bodystage svg{width:100%;max-width:400px;height:auto;max-height:640px}
+.bodyctl h3{margin:14px 0 8px;font-size:16px;color:#7ef0c9}
+.bodyctl h3:first-child{margin-top:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid #1c5a72;background:#08233c;color:#bfe9e2;cursor:pointer;font-weight:700}
+.seg button.on{background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;border-color:transparent}
+.layerchips{display:flex;flex-wrap:wrap;gap:8px}
+.layerchips button{min-height:42px;padding:8px 15px;border-radius:999px;border:1px solid #1c5a72;background:#04182b;color:#8fb6bc;cursor:pointer;font-size:15px}
+.layerchips button.on{color:#03251f;font-weight:800;border-color:transparent}
+.layerchips button[data-layer="bone"].on{background:#e8e4d8}
+.layerchips button[data-layer="muscle"].on{background:#ff9d8a}
+.layerchips button[data-layer="organ"].on{background:#2ee6a8}
+.layerchips button[data-layer="vessel"].on{background:#ff7a6b}
+.layerchips button[data-layer="nerve"].on{background:#ffd166}
+.layerchips button[data-layer="meridian"].on{background:#c9a7ff}
+.organlist{display:flex;flex-wrap:wrap;gap:7px}
+.organlist button{min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid #1c5a72;background:#08233c;color:#bfe9e2;cursor:pointer;font-size:14px}
+.organlist button.on{border-color:#ffc46b;color:#ffe1a8;box-shadow:0 0 0 1px #ffc46b66}
+.organlist button.ziwu{border-color:#ffc46b;color:#ffc46b}
+#bodySvg .organ,#bodySvg .acupoint{cursor:pointer}
+#bodySvg .organ:hover{filter:brightness(1.35)}
+#bodySvg .organ.sel{stroke:#fff;stroke-width:2.5}
+#bodySvg .organ.ziwu-on{stroke:#ffc46b;stroke-width:3;filter:drop-shadow(0 0 7px #ffc46bcc)}
+#bodySvg .acupoint circle{fill:#ffe1a8;stroke:#8a5a1d;stroke-width:1.4}
+#bodySvg .acupoint:hover circle{fill:#fff}
+#bodySvg .acupoint text{fill:#ffe1a8;font-size:11.5px;paint-order:stroke;stroke:#04182b;stroke-width:3px}
+#bodySvg[data-view="back"] .only-front{display:none}
+#bodySvg[data-view="front"] .only-back{display:none}
+.flowline{fill:none;stroke:#2ee6a8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 9;opacity:.9;animation:flowmove 1.1s linear infinite}
+.flowline.gold{stroke:#ffc46b}
+@keyframes flowmove{to{stroke-dashoffset:-16}}
+.pulse-ring{fill:none;stroke:#ffc46b;stroke-width:2;opacity:.85;animation:pulsering 1.8s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulsering{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+#ziwuBanner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(150deg,#2c2410,#07332f);border:1px solid #ffc46b88;border-radius:14px;padding:13px 15px;line-height:1.65}
+#ziwuBanner b{color:#ffc46b}
+#ziwuBanner button{min-height:40px;padding:7px 15px;border-radius:999px;border:0;background:#ffc46b;color:#2c1e06;font-weight:800;cursor:pointer}
+.jqs label{font-size:14px;color:#bfe9e2;display:block}
+.jqs output{font-weight:800;float:right}
+#jJingOut{color:#7aa8ff}#jQiOut{color:#2ee6a8}#jShenOut{color:#c9a7ff}
+#jJing{accent-color:#7aa8ff}#jQi{accent-color:#2ee6a8}#jShen{accent-color:#c9a7ff}
+.heatlegend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:#9fc6c9;margin-top:8px}
+.heatlegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+@media(prefers-reduced-motion:reduce){.flowline,.pulse-ring{animation:none}}
+/* 中药医书 */
+.tcmsearch{width:100%;min-height:48px;background:#04182b;color:#e6f4f1;border:1px solid #2ee6a888;border-radius:12px;padding:10px 14px;font-size:16px;margin:12px 0 4px}
+.tcmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-top:12px}
+@media(max-width:560px){.tcmgrid{grid-template-columns:1fr 1fr}.tcmgrid .card b{font-size:14px}}
+.tcmgrid .card .tag{display:inline-block;font-size:11px;color:#7ef0c9;border:1px solid #1f6f6a;border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.linkchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.linkchips button{min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid #8a5a1d;background:#2c2410;color:#ffe1a8;cursor:pointer;font-size:13.5px}
+#organBooks{margin-top:12px;background:#1d1830;border:1px solid #5b4a8a;border-radius:14px;padding:14px;line-height:1.75}
+#organBooks b{color:#c9a7ff}
+#tcmLink{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(150deg,#1d1830,#07332f);border:1px solid #5b4a8a;border-radius:14px;padding:13px 15px;line-height:1.7}
+#tcmLink b{color:#c9a7ff}
+#tcmLink button{min-height:40px;padding:7px 15px;border-radius:999px;border:1px solid #c9a7ff;background:transparent;color:#e3d7ff;font-weight:700;cursor:pointer}
 </style></head><body>
 <header class="hero"><h1>抗衰老<span>空间</span></h1>
-<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气 · 宇宙运行变化。一个页面，全部可调参数模拟。</p>
+<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气 · 宇宙运行变化 · 可交互人体模型 · 中药医书互联。一个页面，全部可调参数模拟。</p>
 <div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
 <nav>
-<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·卫星航班</a><a href="#universe">宇宙运行</a><a href="#gpsnet">GPS·网络</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
+<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·卫星航班</a><a href="#universe">宇宙运行</a><a href="#body">人体模型</a><a href="#tcm">中药医书</a><a href="#gpsnet">GPS·网络</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
 </nav><main>
 
 <section id="hallmarks"><h2><i>01</i> 十二衰老标志</h2><p class="sub">López-Otín 等《Cell》2023 框架。拖动年龄，看各标志模拟负荷；点任意一张卡看干预杠杆。<span class="badge sim">测试数据（模拟）</span></p>
@@ -291,6 +350,211 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <div class="detail" id="uniTip" style="margin-top:12px">天人相应提示生成中…</div>
 </section>
 
+<section id="body"><h2><i>人体</i> 人体模型 · 器官系统与经络</h2><p class="sub">可交互教学模型：正面 / 背面切换，骨骼、肌肉、内脏、血管、神经、经络穴位六层可叠加；点任意器官或穴位看功能与抗衰要点；金色光圈为子午流注当令脏腑（按上方所选城市当地时间）；拖动精气神滑杆，人体热力图与气血运行速度随之变化。位置与比例为教学示意，非诊断、非医疗建议。<span class="badge sim">教学示意（模拟）</span> <span class="badge sim">经络穴位为传统理论参考</span></p>
+<div class="bodywrap">
+<div class="bodystage">
+<svg id="bodySvg" viewBox="0 0 360 660" data-view="front" role="img" aria-label="可交互人体模型图">
+<defs>
+<linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#134a63"/><stop offset="1" stop-color="#0a2c44"/></linearGradient>
+<radialGradient id="gradJing"><stop offset="0" stop-color="#ffc46b" stop-opacity=".95"/><stop offset=".45" stop-color="#4d7cff" stop-opacity=".55"/><stop offset="1" stop-color="#4d7cff" stop-opacity="0"/></radialGradient>
+<radialGradient id="gradQi"><stop offset="0" stop-color="#2ee6a8" stop-opacity=".9"/><stop offset=".55" stop-color="#18c8d8" stop-opacity=".45"/><stop offset="1" stop-color="#18c8d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="gradShen"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".4" stop-color="#c9a7ff" stop-opacity=".6"/><stop offset="1" stop-color="#c9a7ff" stop-opacity="0"/></radialGradient>
+<g id="bodySil" fill="url(#skinGrad)" stroke="#2e7d96" stroke-width="2">
+<ellipse cx="180" cy="62" rx="42" ry="52"/><ellipse cx="137" cy="66" rx="7" ry="12"/><ellipse cx="223" cy="66" rx="7" ry="12"/>
+<path d="M163,98 h34 l4,30 c-12,8-30,8-42,0 Z"/>
+<path d="M112,138 C130,124 152,118 180,118 C208,118 230,124 248,138 C244,190 236,240 230,292 C228,330 234,356 230,392 C214,404 146,404 130,392 C126,356 132,330 130,292 C124,240 116,190 112,138 Z"/>
+<path d="M112,142 C94,150 84,176 80,220 C76,272 80,330 88,376 L112,380 C110,320 112,250 120,196 Z"/><ellipse cx="99" cy="394" rx="13" ry="19"/>
+<path d="M248,142 C266,150 276,176 280,220 C284,272 280,330 272,376 L248,380 C250,320 248,250 240,196 Z"/><ellipse cx="261" cy="394" rx="13" ry="19"/>
+<path d="M132,388 C130,450 136,520 144,592 L146,622 L172,622 C174,540 176,462 178,400 Z"/><ellipse cx="158" cy="634" rx="21" ry="9"/>
+<path d="M228,388 C230,450 224,520 216,592 L214,622 L188,622 C186,540 184,462 182,400 Z"/><ellipse cx="202" cy="634" rx="21" ry="9"/>
+</g>
+<clipPath id="bodyClip"><use href="#bodySil"/></clipPath>
+</defs>
+<use href="#bodySil"/>
+<g id="heatGroup" clip-path="url(#bodyClip)">
+<ellipse id="heatQi" cx="180" cy="255" rx="115" ry="165" fill="url(#gradQi)"/>
+<ellipse id="heatJing" cx="180" cy="365" rx="90" ry="100" fill="url(#gradJing)"/>
+<ellipse id="heatShen" cx="180" cy="66" rx="75" ry="85" fill="url(#gradShen)"/>
+</g>
+<g id="layer-muscle" style="display:none" fill="#d94f3d" opacity=".55">
+<ellipse cx="118" cy="158" rx="20" ry="26"/><ellipse cx="242" cy="158" rx="20" ry="26"/>
+<g class="only-front"><ellipse cx="152" cy="185" rx="27" ry="20"/><ellipse cx="208" cy="185" rx="27" ry="20"/>
+<rect x="156" y="238" width="21" height="24" rx="7"/><rect x="183" y="238" width="21" height="24" rx="7"/>
+<rect x="156" y="268" width="21" height="24" rx="7"/><rect x="183" y="268" width="21" height="24" rx="7"/>
+<rect x="156" y="298" width="21" height="24" rx="7"/><rect x="183" y="298" width="21" height="24" rx="7"/></g>
+<g class="only-back"><path d="M180,128 L138,190 L180,215 L222,190 Z"/><ellipse cx="145" cy="255" rx="24" ry="42"/><ellipse cx="215" cy="255" rx="24" ry="42"/>
+<ellipse cx="155" cy="388" rx="27" ry="24"/><ellipse cx="205" cy="388" rx="27" ry="24"/></g>
+<ellipse cx="96" cy="235" rx="13" ry="38"/><ellipse cx="264" cy="235" rx="13" ry="38"/>
+<ellipse cx="93" cy="325" rx="11" ry="34"/><ellipse cx="267" cy="325" rx="11" ry="34"/>
+<ellipse cx="154" cy="462" rx="21" ry="52"/><ellipse cx="206" cy="462" rx="21" ry="52"/>
+<ellipse cx="157" cy="560" rx="16" ry="38"/><ellipse cx="203" cy="560" rx="16" ry="38"/>
+</g>
+<g id="layer-bone" style="display:none" fill="none" stroke="#e8e4d8" stroke-width="5" stroke-linecap="round" opacity=".92">
+<ellipse cx="180" cy="56" rx="34" ry="42" fill="#e8e4d822"/><path d="M160,96 h40" stroke-width="7"/>
+<path d="M180,128 L132,146 M180,128 L228,146" stroke-width="6"/>
+<path d="M180,140 V372" stroke-width="9" stroke-dasharray="11 7"/>
+<g stroke-width="4.5">
+<path d="M178,160 C150,152 132,164 128,184 M182,160 C210,152 228,164 232,184"/>
+<path d="M178,182 C148,176 130,190 127,212 M182,182 C212,176 230,190 233,212"/>
+<path d="M178,204 C150,200 134,214 132,236 M182,204 C210,200 226,214 228,236"/>
+<path d="M178,226 C154,224 140,236 140,254 M182,226 C206,224 220,236 220,254"/>
+</g>
+<path d="M136,378 C156,362 204,362 224,378 C218,398 198,406 180,406 C162,406 142,398 136,378 Z" fill="#e8e4d822"/>
+<path d="M114,152 L98,238 L94,362 M246,152 L262,238 L266,362"/>
+<path d="M156,402 L156,502 L158,616 M204,402 L204,502 L202,616"/>
+<g fill="#e8e4d8" stroke="none"><circle cx="98" cy="238" r="7"/><circle cx="262" cy="238" r="7"/><circle cx="156" cy="502" r="8"/><circle cx="204" cy="502" r="8"/></g>
+<g class="only-back"><path d="M140,150 L168,205 L136,215 Z M220,150 L192,205 L224,215 Z" fill="#e8e4d833"/></g>
+</g>
+<g id="layer-organ">
+<ellipse class="organ" data-organ="brain" cx="180" cy="44" rx="30" ry="21" fill="#c9a7ff" opacity=".9"/>
+<g class="only-front">
+<path class="organ" data-organ="lungs" d="M166,150 C140,142 124,160 124,196 C124,228 140,244 164,242 C172,214 172,180 166,150 Z" fill="#7aa8ff" opacity=".85"/>
+<path class="organ" data-organ="lungs" d="M194,150 C220,142 236,160 236,196 C236,228 220,244 196,242 C188,214 188,180 194,150 Z" fill="#7aa8ff" opacity=".85"/>
+<path class="organ" data-organ="heart" d="M180,238 C158,218 156,192 172,184 C182,180 190,186 194,194 C206,184 218,196 212,214 C207,228 192,238 180,238 Z" fill="#ff5a4e"/>
+<path class="organ" data-organ="liver" d="M128,252 C160,240 205,240 228,252 C226,272 205,282 168,282 C142,282 128,270 128,252 Z" fill="#b5533c"/>
+<ellipse class="organ" data-organ="gallbladder" cx="152" cy="288" rx="10" ry="13" fill="#58b368"/>
+<path class="organ" data-organ="stomach" d="M168,282 C190,278 202,290 198,306 C194,322 172,326 160,316 C150,306 154,286 168,282 Z" fill="#ffb26b"/>
+<ellipse class="organ" data-organ="spleen" cx="224" cy="292" rx="13" ry="20" fill="#9b5de5" opacity=".9"/>
+<ellipse class="organ" data-organ="kidney" cx="140" cy="322" rx="13" ry="22" fill="#8e3b63" opacity=".75"/>
+<ellipse class="organ" data-organ="kidney" cx="220" cy="322" rx="13" ry="22" fill="#8e3b63" opacity=".75"/>
+<path class="organ" data-organ="intestine" d="M142,330 h76 v44 c0,10-8,16-18,16 h-40 c-10,0-18-6-18-16 Z" fill="#f2a65a" opacity=".92"/>
+<path d="M150,344 h60 M150,358 h60 M150,372 h60" stroke="#b5533c" stroke-width="3" fill="none" opacity=".7"/>
+<ellipse class="organ" data-organ="bladder" cx="180" cy="398" rx="17" ry="13" fill="#ffd166"/>
+</g>
+<g class="only-back">
+<path class="organ" data-organ="liver" d="M132,252 C162,242 200,242 226,252 C224,268 204,276 170,276 C146,276 132,266 132,252 Z" fill="#b5533c" opacity=".55"/>
+<ellipse class="organ" data-organ="kidney" cx="146" cy="318" rx="16" ry="27" fill="#8e3b63"/>
+<ellipse class="organ" data-organ="kidney" cx="214" cy="318" rx="16" ry="27" fill="#8e3b63"/>
+<ellipse class="organ" data-organ="lungs" cx="148" cy="198" rx="24" ry="42" fill="#7aa8ff" opacity=".45"/>
+<ellipse class="organ" data-organ="lungs" cx="212" cy="198" rx="24" ry="42" fill="#7aa8ff" opacity=".45"/>
+</g>
+</g>
+<g id="layer-vessel" style="display:none" fill="none" stroke-linecap="round">
+<g stroke="#ff5a4e" stroke-width="4.5"><path d="M180,196 V368"/><path d="M180,150 L168,110 M180,150 L192,110"/><path d="M176,205 C140,190 112,205 100,240 L95,360 M184,205 C220,190 248,205 260,240 L265,360"/><path d="M178,368 L158,500 L159,618 M182,368 L202,500 L201,618"/></g>
+<g stroke="#4d9fff" stroke-width="3.5"><path d="M193,200 V360"/><path d="M190,215 C226,202 252,218 266,248 L270,358 M170,215 C134,202 108,218 94,248 L90,358"/><path d="M188,368 L166,500 L166,614 M196,368 L210,500 L209,614"/></g>
+</g>
+<g id="layer-nerve" style="display:none" fill="none" stroke="#ffd166" stroke-linecap="round">
+<path d="M180,62 V378" stroke-width="6"/>
+<g stroke-width="2.6">
+<path d="M180,150 L104,235 L96,360 M180,150 L256,235 L264,360"/>
+<path d="M180,200 L132,228 M180,200 L228,228 M180,245 L134,272 M180,245 L226,272 M180,295 L140,320 M180,295 L220,320"/>
+<path d="M180,378 L157,500 L159,616 M180,378 L203,500 L201,616"/>
+</g></g>
+<g id="layer-meridian" style="display:none">
+<g fill="none" stroke="#c9a7ff" stroke-width="2.2" opacity=".9">
+<path class="only-front" d="M180,104 V402" stroke="#ffc46b" stroke-width="2.8"/>
+<path class="only-back" d="M180,14 V402" stroke="#ffc46b" stroke-width="2.8"/>
+<path d="M168,140 C130,180 104,260 97,388 M192,140 C230,180 256,260 263,388"/>
+<path d="M150,402 L148,512 L156,632 M210,402 L212,512 L204,632"/>
+<path d="M172,402 L170,520 L166,620 M188,402 L190,520 L194,620" opacity=".6"/>
+</g>
+<g class="acupoint" data-point="baihui"><circle cx="180" cy="12" r="5.5"/><text x="190" y="16">百会</text></g>
+<g class="only-front">
+<g class="acupoint" data-point="neiguan"><circle cx="95" cy="352" r="5.5"/><text x="52" y="348">内关</text></g>
+<g class="acupoint" data-point="hegu"><circle cx="99" cy="390" r="5.5"/><text x="56" y="406">合谷</text></g>
+<g class="acupoint" data-point="tanzhong"><circle cx="180" cy="208" r="5.5"/><text x="190" y="204">膻中</text></g>
+<g class="acupoint" data-point="zhongwan"><circle cx="180" cy="294" r="5.5"/><text x="190" y="290">中脘</text></g>
+<g class="acupoint" data-point="guanyuan"><circle cx="180" cy="374" r="5.5"/><text x="190" y="370">关元</text></g>
+<g class="acupoint" data-point="zusanli"><circle cx="146" cy="518" r="5.5"/><text x="102" y="522">足三里</text></g>
+<g class="acupoint" data-point="yongquan"><circle cx="156" cy="634" r="5.5"/><text x="112" y="652">涌泉</text></g>
+</g>
+<g class="only-back">
+<g class="acupoint" data-point="dazhui"><circle cx="180" cy="124" r="5.5"/><text x="190" y="120">大椎</text></g>
+<g class="acupoint" data-point="feishu"><circle cx="156" cy="176" r="5.5"/><text x="112" y="172">肺俞</text></g>
+<g class="acupoint" data-point="xinshu"><circle cx="156" cy="216" r="5.5"/><text x="112" y="212">心俞</text></g>
+<g class="acupoint" data-point="shenshu"><circle cx="156" cy="328" r="5.5"/><text x="112" y="324">肾俞</text></g>
+<g class="acupoint" data-point="mingmen"><circle cx="180" cy="334" r="5.5"/><text x="190" y="330">命门</text></g>
+<g class="acupoint" data-point="weizhong"><circle cx="156" cy="504" r="5.5"/><text x="112" y="500">委中</text></g>
+</g>
+</g>
+<g id="flowGroup">
+<path id="flowLoop" d="M180,92 C242,165 252,325 226,472 C211,562 196,618 180,640 C164,618 149,562 134,472 C108,325 118,165 180,92 Z" fill="none" stroke="none"/>
+<path class="flowline gold only-front" d="M180,108 V400"/>
+<path class="flowline gold only-back" d="M180,20 V400"/>
+<path class="flowline" d="M180,205 C140,240 108,300 98,388 M180,205 C220,240 252,300 262,388"/>
+<path class="flowline" d="M172,398 L156,512 L157,630 M188,398 L204,512 L203,630"/>
+<circle class="flowdot" r="5" fill="#2ee6a8"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#flowLoop"/></animateMotion></circle>
+<circle class="flowdot" r="4" fill="#ffc46b"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite"><mpath href="#flowLoop"/></animateMotion></circle>
+<circle class="flowdot" r="4" fill="#7aa8ff"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite"><mpath href="#flowLoop"/></animateMotion></circle>
+</g>
+<circle id="ziwuRing" class="pulse-ring" cx="180" cy="210" r="34" style="display:none"/>
+<g class="only-front" fill="none" stroke="#9fc6c9" stroke-width="2" opacity=".8">
+<circle cx="163" cy="72" r="3.4" fill="#e6f4f1" stroke="none"/><circle cx="197" cy="72" r="3.4" fill="#e6f4f1" stroke="none"/>
+<path d="M180,76 v12 M166,98 c8,6 20,6 28,0"/><circle cx="180" cy="338" r="3"/>
+</g>
+<g class="only-back" fill="none" stroke="#9fc6c9" stroke-width="2" opacity=".7">
+<path d="M140,52 C146,18 214,18 220,52 C205,36 155,36 140,52 Z" fill="#0a2c44"/>
+<path d="M180,130 V400" stroke-dasharray="4 6"/><path d="M136,392 C156,406 204,406 224,392"/>
+</g>
+</svg>
+<p class="note" id="bodyStageNote" style="margin:2px 0 8px">正面 · 内脏层 · 点器官或下方名称查看</p>
+</div>
+<div class="bodyctl">
+<h3>视角与图层（可叠加）</h3>
+<div class="seg"><button type="button" id="viewFrontBtn" class="on">正面</button><button type="button" id="viewBackBtn">背面</button>
+<button type="button" id="flowBtn" class="on" aria-pressed="true">气血运行：开</button>
+<button type="button" id="heatBtn" class="on" aria-pressed="true">精气神热力图：开</button></div>
+<div class="layerchips" style="margin-top:10px">
+<button type="button" data-layer="bone" aria-pressed="false">🦴 骨骼</button>
+<button type="button" data-layer="muscle" aria-pressed="false">💪 肌肉</button>
+<button type="button" data-layer="organ" class="on" aria-pressed="true">🫀 内脏</button>
+<button type="button" data-layer="vessel" aria-pressed="false">🩸 血管</button>
+<button type="button" data-layer="nerve" aria-pressed="false">⚡ 神经</button>
+<button type="button" data-layer="meridian" aria-pressed="false">🧭 经络穴位</button>
+</div>
+<h3>子午流注 · 当令脏腑</h3>
+<div id="ziwuBanner"><span id="ziwuBannerText">按所选城市当地时间计算当令时辰…</span><button type="button" id="ziwuViewBtn">查看当令脏腑</button></div>
+<div class="ctrl" style="margin-bottom:0"><label>预览时辰 <output id="bodyHourOut"></output><input type="range" id="bodyHour" min="0" max="23" value="9"></label></div>
+<div class="seg"><button type="button" id="bodyFollowBtn" class="on">跟随城市当前时间</button></div>
+<h3>点器官看功能与抗衰要点</h3>
+<div class="organlist" id="organList"></div>
+<div class="detail" id="bodyDetail"></div>
+<div id="organBooks"><b>📚 相关医书条文</b><br>点任意器官，这里显示相关经典条文、医书、方剂与中药，可一键跳转互查。</div>
+<h3>精气神状态 → 人体热力图</h3>
+<div class="ctrl jqs" style="margin-top:0">
+<label>精 · 储备（肾/下丹田）<output id="jJingOut"></output><input type="range" id="jJing" min="0" max="100" value="65"></label>
+<label>气 · 动力（肺脾/气血运行）<output id="jQiOut"></output><input type="range" id="jQi" min="0" max="100" value="60"></label>
+<label>神 · 光彩（心脑/睡眠情绪）<output id="jShenOut"></output><input type="range" id="jShen" min="0" max="100" value="70"></label>
+</div>
+<div class="metrics" id="jqsMetrics" style="margin-top:0"></div>
+<div class="heatlegend"><span><i style="background:#c9a7ff"></i>神 · 头部光晕</span><span><i style="background:#2ee6a8"></i>气 · 胸腹循环</span><span><i style="background:#4d7cff"></i>精 · 腰腹储备</span><span>越亮越充盈，越暗越需休养（示意映射）</span></div>
+<div class="detail" id="jqsTip"></div>
+</div>
+</div>
+</section>
+
+<section id="tcm"><h2><i>医书</i> 中药医书 · 互联入口</h2><p class="sub">核心医书 218 部目录摘要（18 学科筛选 + 搜索）· 经典方剂 28 首（只列药味名，不给剂量）· 64 味中药速查（性味归经功效）。与上方人体模型、子午流注、五运六气互联：点器官看相关医书条文，点书名/方名/药名互相跳转。教学参考，非医嘱，用药请咨询中医师。<span class="badge sim">传统理论参考</span></p>
+<div id="tcmLink"><span id="tcmLinkText">正在联动子午流注与五运六气…</span>
+<button type="button" id="tcmGoZiwu">在人体模型看当令脏腑</button>
+<button type="button" id="tcmGoWuyun">在人体模型看岁运对应脏</button></div>
+<div class="seg" style="margin-top:14px">
+<button type="button" data-tcmtab="books" class="on">📚 医书目录 · 218 部</button>
+<button type="button" data-tcmtab="formulas">🧪 经典方剂 · 28 首</button>
+<button type="button" data-tcmtab="herbs">🌿 中药速查 · 64 味</button>
+</div>
+<div id="tcmPanel-books">
+<input class="tcmsearch" id="bookSearch" type="search" placeholder="搜索医书：书名 / 作者 / 朝代，如 伤寒、李时珍、清" autocomplete="off" aria-label="搜索医书">
+<div class="chips" id="bookDiscChips" aria-label="学科筛选"></div>
+<p class="note" id="bookCount" style="margin:10px 0 0"></p>
+<div class="tcmgrid" id="bookGrid"></div>
+<div class="detail" id="bookDetail" hidden></div>
+</div>
+<div id="tcmPanel-formulas" hidden>
+<input class="tcmsearch" id="formulaSearch" type="search" placeholder="搜索方剂：方名 / 出处 / 药味，如 补中益气、黄芪" autocomplete="off" aria-label="搜索方剂">
+<div class="chips" id="formulaCatChips" aria-label="方剂分类筛选"></div>
+<p class="note" style="margin:10px 0 0">只列组成药味名与主治方向，不给剂量、煎服法；点药味可跳到中药速查。</p>
+<div class="tcmgrid" id="formulaGrid"></div>
+<div class="detail" id="formulaDetail" hidden></div>
+</div>
+<div id="tcmPanel-herbs" hidden>
+<input class="tcmsearch" id="herbSearch" type="search" placeholder="搜索中药：药名 / 功效 / 归经，如 黄芪、补气、脾经" autocomplete="off" aria-label="搜索中药">
+<div class="chips" id="herbCatChips" aria-label="中药分类筛选"></div>
+<p class="note" style="margin:10px 0 0">性味归经功效为教材口径速查；毒性、配伍禁忌与用量请遵医嘱，本页不作处方依据。</p>
+<div class="tcmgrid" id="herbGrid"></div>
+<div class="detail" id="herbDetail" hidden></div>
+</div>
+</section>
+
 <section id="cell"><h2><i>04</i> 细胞 · 线粒体模拟</h2><p class="sub">锚定文献斜率（ATP 约每十年 −8%、端粒约 −24 bp/年）的示意模型，干预系数为示意值。<span class="badge sim">测试数据（模拟）</span></p>
 <div class="ctrl">
 <label>年龄 <output id="cAgeOut"></output><input type="range" id="cAge" min="20" max="90" value="45"></label>
@@ -352,7 +616,7 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <p class="note" id="musicStatus" style="margin:8px 0 0">未播放。选好曲目后点「播放」。</p>
 </div>
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -1888,5 +2152,332 @@ status.textContent='正在播放：'+NAMES[track]+'（浏览器实时合成，�
       })
       .catch(function () {});
   }
+})();
+</script>
+<script>
+/* 人体模型：图层 / 器官 / 穴位 / 子午流注当令 / 精气神热力图（教学示意） */
+(function(){
+var ORGANS={
+brain:{n:"大脑",f:"神经中枢：记忆、情绪、睡眠节律与全身调控。",a:"抗衰要点：规律睡眠清代谢废物、晨光校准生物钟、有氧运动促脑源性神经营养因子；控制血压血糖护脑血管。",t:"亥时三焦经/子时胆经宜入睡"},
+heart:{n:"心脏",f:"泵血中枢：每分钟把含氧血送往全身，心率变异性反映自主神经弹性。",a:"抗衰要点：有氧+力量训练提升每搏输出、控盐控压、戒烟限酒；午时小憩养心，忌熬夜硬撑。",t:"午时 11–13 心经当令"},
+lungs:{n:"肺",f:"气体交换与免疫门户：吸入氧气、排出二氧化碳，肺活量随年龄下降。",a:"抗衰要点：有氧运动与呼吸训练维持肺活量、远离烟尘、接种流感/肺炎疫苗（遵医嘱）。",t:"寅时 3–5 肺经当令"},
+liver:{n:"肝",f:"代谢与解毒工厂：合成蛋白、储存糖原、分解酒精药物，夜间修复活跃。",a:"抗衰要点：限酒、控体重防脂肪肝、少熬夜；丑时深睡最养肝，药物保健品勿乱叠加。",t:"丑时 1–3 肝经当令"},
+gallbladder:{n:"胆",f:"储存浓缩胆汁，帮助脂肪消化；中医主决断。",a:"抗衰要点：规律三餐促胆汁排空、少高脂暴食；子时前入睡养胆气。",t:"子时 23–1 胆经当令"},
+stomach:{n:"胃",f:"受纳腐熟水谷：把食物磨碎成食糜，是气血生化之源的入口。",a:"抗衰要点：辰时吃好早餐、细嚼慢咽七分饱、少冰冷刺激；脾胃虚寒者饮食宜温。",t:"辰时 7–9 胃经当令"},
+spleen:{n:"脾",f:"中医主运化与统血：把水谷精微输布全身；现代解剖脾为免疫器官。菌群是地基，脾胃是灶火。",a:"抗衰要点：巳时工作学习效率高；饮食规律、纤维多样化养菌群，久坐伤脾宜每小时起身。",t:"巳时 9–11 脾经当令"},
+kidney:{n:"肾",f:"过滤血液、调节水盐与血压，分泌促红细胞生成素；中医肾藏精，主生长生殖与骨髓。",a:"抗衰要点：控压控糖护肾小球、足量饮水不憋尿、避免滥用止痛药；酉时轻运动忌大汗，护精勿透支。",t:"酉时 17–19 肾经当令"},
+intestine:{n:"肠道",f:"消化吸收主战场 + 菌群家园：约七成免疫细胞在此，菌群代谢产物影响全身炎症与情绪。",a:"抗衰要点：纤维多样化、发酵食品、规律排便（卯时窗口）；养好菌，气血才有源头。",t:"卯时大肠经 / 未时小肠经当令"},
+bladder:{n:"膀胱",f:"储存尿液、排出代谢废物；中医膀胱经为人体最长经络，主一身之表。",a:"抗衰要点：申时多饮水活动筋骨、不憋尿、护腰保暖。",t:"申时 15–17 膀胱经当令"}};
+var POINTS={
+baihui:["百会","头顶正中，诸阳之会。日常梳头、轻叩头皮作放松参考；头晕不适请就医，勿重压。"],
+tanzhong:["膻中","两乳连线中点，气会。胸闷时轻揉放松、配合深呼吸；胸痛须立即就医。"],
+zhongwan:["中脘","脐上约四横指，胃之募穴。饭后散步、掌心顺时针轻摩腹作日常养护参考。"],
+guanyuan:["关元","脐下约三横指，下丹田。腰腹保暖、睡前泡脚，护精养元的日常参考。"],
+zusanli:["足三里","膝下约四横指、胫骨外侧。健脾养胃要穴，日常轻揉或艾灸遵专业指导。"],
+yongquan:["涌泉","足底前部凹陷，肾经起点。睡前泡脚后轻揉，引火归元助眠参考。"],
+hegu:["合谷","虎口肌肉最高点。头面不适时轻压放松参考，孕妇慎用强刺激。"],
+neiguan:["内关","腕横纹上约三横指、两筋之间。心悸恶心时轻压放松参考，持续不适就医。"],
+dazhui:["大椎","低头颈后最高骨下凹陷。颈肩保暖、避免空调直吹，护一身阳气。"],
+feishu:["肺俞","背部第三胸椎旁开。换季护背保暖，呼吸道敏感者日常参考。"],
+xinshu:["心俞","背部第五胸椎旁开。睡前放松背部、调暗灯光，养心安神参考。"],
+shenshu:["肾俞","腰部第二腰椎旁开。双手搓热捂腰、护腰保暖，养肾护精日常参考。"],
+mingmen:["命门","后腰正中、与脐相对。腰腹保暖忌受凉，命门火衰者尤重保暖与睡眠。"],
+weizhong:["委中","膝后腘窝正中。久坐后起身活动、轻拍腘窝，舒筋活络参考。"]};
+var RING={brain:[180,44,40],heart:[186,210,38],lungs:[180,196,64],liver:[178,262,50],gallbladder:[152,288,24],stomach:[180,302,36],spleen:[224,292,30],kidney:[180,320,54],intestine:[180,360,50],bladder:[180,398,30],sanjiao:[180,270,98]};
+var ZI_ORGAN=["gallbladder","liver","lungs","intestine","stomach","spleen","heart","intestine","bladder","kidney","heart",null];
+var FRONT_ONLY={heart:1,liver:1,gallbladder:1,stomach:1,spleen:1,intestine:1,bladder:1};
+var BACK_POINTS={dazhui:1,feishu:1,xinshu:1,shenshu:1,mingmen:1,weizhong:1};
+var svg=$('bodySvg'),view='front',selOrgan='heart',ziwuOrgan=null,follow=true;
+var LAYER_NAMES={bone:'骨骼',muscle:'肌肉',organ:'内脏',vessel:'血管',nerve:'神经',meridian:'经络穴位'};
+function note(){var on=[];document.querySelectorAll('.layerchips button.on').forEach(function(b){on.push(LAYER_NAMES[b.dataset.layer])});
+$('bodyStageNote').textContent=(view==='front'?'正面':'背面')+' · '+(on.length?on.join(' + ')+'层':'无图层')+' · 点器官/穴位或下方名称查看'}
+function setView(v){view=v;svg.dataset.view=v;$('viewFrontBtn').classList.toggle('on',v==='front');$('viewBackBtn').classList.toggle('on',v==='back');note()}
+$('viewFrontBtn').onclick=function(){setView('front')};
+$('viewBackBtn').onclick=function(){setView('back')};
+document.querySelectorAll('.layerchips button').forEach(function(b){b.onclick=function(){
+var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+$('layer-'+b.dataset.layer).style.display=on?'':'none';note()}});
+function setLayer(name,on){var b=document.querySelector('.layerchips button[data-layer="'+name+'"]');
+if(b&&b.classList.contains('on')!==on)b.click()}
+var flowOn=true,heatOn=true;
+function setFlow(on){flowOn=on;$('flowGroup').style.display=on?'':'none';
+$('flowBtn').textContent='气血运行：'+(on?'开':'关');$('flowBtn').classList.toggle('on',on);$('flowBtn').setAttribute('aria-pressed',on)}
+$('flowBtn').onclick=function(){setFlow(!flowOn)};
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)setFlow(false);
+$('heatBtn').onclick=function(){heatOn=!heatOn;$('heatGroup').style.display=heatOn?'':'none';
+this.textContent='精气神热力图：'+(heatOn?'开':'关');this.classList.toggle('on',heatOn);this.setAttribute('aria-pressed',heatOn)};
+function selectOrgan(id){var o=ORGANS[id];if(!o)return;selOrgan=id;setLayer('organ',true);
+if(FRONT_ONLY[id]&&view!=='front')setView('front');
+document.querySelectorAll('#bodySvg .organ').forEach(function(s){s.classList.toggle('sel',s.dataset.organ===id)});
+document.querySelectorAll('#organList button').forEach(function(b){b.classList.toggle('on',b.dataset.organ===id)});
+$('bodyDetail').innerHTML='<b style="font-size:17px">'+o.n+'</b>'+(id===ziwuOrgan?' <span class="nowtag">当令</span>':'')+'<br>'+o.f+'<br>'+o.a+'<br><span style="color:#ffc46b">子午流注：'+o.t+'</span>';
+try{document.dispatchEvent(new CustomEvent('organ-select',{detail:id}))}catch(e){}}
+function selectPoint(id){var p=POINTS[id];if(!p)return;setLayer('meridian',true);
+setView(BACK_POINTS[id]?'back':'front');
+$('bodyDetail').innerHTML='<b style="font-size:17px">穴位 · '+p[0]+'</b> <span class="badge sim">传统理论参考</span><br>'+p[1]+'<br><span style="color:#93b8bd">穴位定位为教学示意，按压以舒适为度，不替代诊疗。</span>'}
+$('organList').innerHTML=Object.keys(ORGANS).map(function(id){return '<button type="button" data-organ="'+id+'">'+ORGANS[id].n+'</button>'}).join('');
+document.querySelectorAll('#organList button').forEach(function(b){b.onclick=function(){selectOrgan(b.dataset.organ)}});
+document.querySelectorAll('#bodySvg .organ').forEach(function(s){s.addEventListener('click',function(){selectOrgan(s.dataset.organ)})});
+document.querySelectorAll('#bodySvg .acupoint').forEach(function(s){s.addEventListener('click',function(){selectPoint(s.dataset.point)})});
+function cityHour(){try{return +cityParts(curCityObj.tz).hour}catch(e){return new Date().getHours()}}
+function updateZiwu(){var h=follow?cityHour():+$('bodyHour').value;
+if(follow)$('bodyHour').value=h;
+$('bodyHourOut').textContent=h+':00'+(follow?'（'+curCityObj.name+'当地）':'（预览）');
+var i=Math.floor(((h+1)%24)/2),zi=ZI[i];ziwuOrgan=ZI_ORGAN[i];
+document.querySelectorAll('#bodySvg .organ').forEach(function(s){s.classList.toggle('ziwu-on',s.dataset.organ===ziwuOrgan)});
+document.querySelectorAll('#organList button').forEach(function(b){b.classList.toggle('ziwu',b.dataset.organ===ziwuOrgan)});
+var ring=$('ziwuRing'),pos=RING[ziwuOrgan||'sanjiao'];
+ring.setAttribute('cx',pos[0]);ring.setAttribute('cy',pos[1]);ring.setAttribute('r',pos[2]);ring.style.display='';
+$('ziwuBannerText').innerHTML='<b>'+zi[0]+' '+zi[1]+'点 · '+zi[2]+'当令</b>（'+(follow?curCityObj.name+'当地 '+h+' 点':'预览 '+h+' 点')+'）<br>'+zi[3]+(ziwuOrgan?'。金色光圈为当令脏腑：'+ORGANS[ziwuOrgan].n+'。':'。三焦主气化与水道，光圈示意躯干气机。');
+$('ziwuViewBtn').textContent=ziwuOrgan?('查看'+ORGANS[ziwuOrgan].n):'查看经络层'}
+$('ziwuViewBtn').onclick=function(){if(ziwuOrgan)selectOrgan(ziwuOrgan);else setLayer('meridian',true)};
+$('bodyHour').addEventListener('input',function(){follow=false;$('bodyFollowBtn').classList.remove('on');updateZiwu()});
+$('bodyFollowBtn').onclick=function(){follow=true;this.classList.add('on');updateZiwu()};
+setInterval(function(){if(follow)updateZiwu()},20000);
+function renderJQS(){var jing=+$('jJing').value,qi=+$('jQi').value,shen=+$('jShen').value;
+$('jJingOut').textContent=jing;$('jQiOut').textContent=qi;$('jShenOut').textContent=shen;
+$('heatJing').style.opacity=(0.12+0.88*jing/100).toFixed(2);
+$('heatQi').style.opacity=(0.12+0.88*qi/100).toFixed(2);
+$('heatShen').style.opacity=(0.12+0.88*shen/100).toFixed(2);
+var dur=(15-qi*0.11).toFixed(1);
+document.querySelectorAll('#flowGroup animateMotion').forEach(function(m,i){m.setAttribute('dur',dur+'s');m.setAttribute('begin',(-i*dur/3).toFixed(1)+'s')});
+var idx=Math.round(jing*0.35+qi*0.35+shen*0.3);
+var state=idx>=75?'精气神充盈':idx>=55?'平稳向好':idx>=38?'略有透支':'亟需休养';
+$('jqsMetrics').innerHTML=metric(idx,'精气神综合指数（示意）')+metric(state,'当前状态')+metric(dur+' 秒/圈','气血运行速度（随「气」变化）');
+var weak=Math.min(jing,qi,shen),tip;
+if(weak===jing&&jing<55)tip='<b>精偏低</b>：储备不足，先睡够、护腰保暖、酉时轻运动忌大汗；精是存款，别靠咖啡因透支。';
+else if(weak===qi&&qi<55)tip='<b>气偏低</b>：动力不足，辰时吃好早餐、巳时晒太阳走动、纤维多样化养菌群；气是力气，脾胃是灶火。';
+else if(weak===shen&&shen<55)tip='<b>神偏低</b>：光彩不足，亥时熄灯、午时小憩、调暗晚间灯光；神是光，睡眠是最好的充电。';
+else tip='<b>三者均衡</b>：保持作息与运动节律，顺时辰养生——当令脏腑顺势而为，不逆天时。';
+$('jqsTip').innerHTML=tip+'<br><span style="color:#93b8bd">精是存款，气是力气，神是光。热力图为状态示意映射，非体温/生理测量。</span>'}
+['jJing','jQi','jShen'].forEach(function(id){$(id).addEventListener('input',renderJQS)});
+selectOrgan('heart');renderJQS();updateZiwu();note();
+})();
+</script>
+<script>
+/* 中药医书数据：218部 / 18学科（书名|作者|朝代|摘要） */
+var TCM_BOOKS=[
+["医经","黄帝内经|佚名|先秦|阴阳五行、藏象经络、养生治未病总纲，中医理论源头;灵枢经|佚名|先秦|经络腧穴与针刺理论专篇，针灸学根基;难经|秦越人（传）|先秦|八十一难答疑，补内经未尽之义，脉诊与命门说源头;黄帝内经太素|杨上善|唐|类编注释内经，保存古本面貌;黄帝内经素问注|王冰|唐|次注素问并补运气七篇，通行本底本;素问玄机原病式|刘完素|金|阐发火热病机，寒凉派理论纲领;内经知要|李中梓|明|选注内经精要，入门读本;类经|张景岳|明|分类重编内经，注释详明;素问注证发微|马莳|明|逐篇注释素问;灵枢注证发微|马莳|明|首部灵枢全注;黄帝内经素问集注|张志聪|清|集诸家注疏，钱塘医派代表;灵枢集注|张志聪|清|集注灵枢，阐发经络气化;医经原旨|薛雪|清|选录内经要旨加以发挥;素问悬解|黄元御|清|以气化立论重解素问"],
+["伤寒","伤寒论|张仲景|东汉|六经辨证与经方体系奠基之作;注解伤寒论|成无己|金|首部伤寒论全注，以经解经;伤寒明理论|成无己|金|阐明伤寒证候机理;伤寒发微|许叔微|宋|阐发仲景微旨，兼载验案;伤寒九十论|许叔微|宋|以医案证伤寒条文;伤寒总病论|庞安时|宋|论伤寒与温病异同;类证活人书|朱肱|宋|类证类方，便于临床检索;伤寒来苏集|柯琴|清|以方类证，六经地面说;伤寒贯珠集|尤在泾|清|以法类证，条理清晰;伤寒论条辨|方有执|明|错简重订派开端;尚论篇|喻昌|清|三纲鼎立说，阐发秋燥;伤寒悬解|黄元御|清|六经气化立论;伤寒指掌|吴贞|清|辨舌察苔，临证实用;通俗伤寒论|俞根初|清|绍派伤寒，六经辨证通俗化;伤寒论辑义|丹波元简|日本江户|汇集诸家注释，考据精审;伤寒溯源集|钱潢|清|溯源辨流，注释详备"],
+["金匮","金匮要略|张仲景|东汉|杂病辨证论治专著，经方杂病体系;金匮玉函经|张仲景（传）|东汉|伤寒论别本，保存古貌;金匮要略方论本义|魏荔彤|清|注释金匮，阐发方义;金匮要略心典|尤在泾|清|简明扼要，注家上乘;金匮要略浅注|陈修园|清|通俗注释，适合入门;金匮悬解|黄元御|清|气化立论解金匮;金匮要略辑义|丹波元简|日本江户|集注考据;金匮要略广注|李㴛|清|广引诸家，注释详尽"],
+["温病","温疫论|吴有性|明|戾气学说，传染病病因突破;温热论|叶桂|清|卫气营血辨证纲领;湿热病篇|薛雪|清|湿热病辨治专论;温病条辨|吴瑭|清|三焦辨证体系，温病学集大成;温热经纬|王士雄|清|汇编温病诸家，条分缕析;随息居重订霍乱论|王士雄|清|霍乱辨治与防疫;时病论|雷丰|清|四时外感病辨治;温热逢源|柳宝诒|清|伏气温病理论;伏邪新书|刘吉人|清|伏邪学说发挥;温病正宗|王德宣|民国|汇通中西论温病;温热暑疫全书|周扬俊|清|温热暑疫合论;广温热论|戴天章|清|温疫辨治发挥;伤寒温疫条辨|杨璿|清|升降散源头，温疫条辨;瘟疫明辨|戴天章|清|辨瘟疫与伤寒异同"],
+["诊法","脉经|王叔和|西晋|脉学专著，二十四脉规范;脉诀|高阳生（传）|宋|七表八里九道脉，歌诀流传广;诊家枢要|滑寿|元|脉诊纲要，简明实用;诊家正眼|李中梓|明|四诊合参，脉法精要;濒湖脉学|李时珍|明|二十七脉歌诀，脉学入门经典;四诊抉微|林之翰|清|望闻问切汇编;望诊遵经|汪宏|清|望诊专著，察色审苗窍;脉义简摩|周学海|清|脉理阐发，汇通中西;脉理求真|黄宫绣|清|脉理求真务实;三指禅|周学霆|清|以缓脉为纲论脉;舌鉴辨正|梁玉瑜|清|舌诊图谱辨正;察舌辨症新法|刘恒瑞|清|舌诊新法;辨舌指南|曹炳章|民国|舌诊集大成，图文并茂;脉学正义|张山雷|民国|汇通中西脉学"],
+["本草","神农本草经|佚名|东汉|三品分类，药学源头;本草经集注|陶弘景|梁|增补注释，创自然属性分类;雷公炮炙论|雷敩|南朝|炮制学专著鼻祖;新修本草|苏敬等|唐|首部官修药典，图文对照;食疗本草|孟诜|唐|食疗专著;证类本草|唐慎微|宋|集宋以前本草大成;本草衍义|寇宗奭|宋|辨药性真伪，纠前人谬误;汤液本草|王好古|元|药性与归经发挥;饮膳正要|忽思慧|元|宫廷饮食养生;本草纲目|李时珍|明|本草集大成，十六部六十类;本草经疏|缪希雍|明|疏注药性，阐发炮制;炮炙大法|缪希雍|明|炮制方法汇编;本草备要|汪昂|清|简明实用，流传极广;本草从新|吴仪洛|清|增订备要，补新药;本草求真|黄宫绣|清|按功效分类论药;本草崇原|张志聪|清|以气化释药性;神农本草经百种录|徐大椿|清|选注百药，阐发药理;本草纲目拾遗|赵学敏|清|补纲目未收之药"],
+["方剂","五十二病方|佚名|先秦|现存最古方书，帛书出土;肘后备急方|葛洪|东晋|急症简便方，青蒿治疟记载;千金要方|孙思邈|唐|临床百科，大医精诚出处;千金翼方|孙思邈|唐|补千金要方未备;外台秘要|王焘|唐|汇集唐以前方书;太平圣惠方|王怀隐等|宋|官修大型方书;太平惠民和剂局方|宋官修|宋|成药规范，局方体系;圣济总录|宋官修|宋|官修医学全书;普济方|朱橚|明|古代最大方书;奇效良方|董宿|明|汇集验方;医方考|吴昆|明|考方源流，阐发方义;医方集解|汪昂|清|方剂学分类注释经典;汤头歌诀|汪昂|清|方剂歌诀，入门必背;成方切用|吴仪洛|清|增订集解，切于实用;串雅内外编|赵学敏|清|走方医经验汇编;验方新编|鲍相璈|清|民间验方汇编，流传广"],
+["内科","诸病源候论|巢元方|隋|病因病机证候学专著;脾胃论|李杲|金|补土派纲领，内伤脾胃百病由生;内外伤辨惑论|李杲|金|辨内伤外感;兰室秘藏|李杲|金|内伤杂病方论;儒门事亲|张从正|金|攻邪派，汗吐下三法;三因极一病证方论|陈言|宋|三因学说;济生方|严用和|宋|济生诸方，实用;丹溪心法|朱震亨|元|滋阴派，阳常有余阴常不足;格致余论|朱震亨|元|阐发滋阴学说;证治准绳|王肯堂|明|临证大全，条理清晰;景岳全书|张景岳|明|温补学派集大成;医贯|赵献可|明|命门学说;医宗必读|李中梓|明|内科入门，乙癸同源;石室秘录|陈士铎|清|辨证奇方，思路新颖;辨证录|陈士铎|清|辨证论治专著;医林改错|王清任|清|活血化瘀，纠正脏腑图;血证论|唐宗海|清|血证辨治专著;医学衷中参西录|张锡纯|民国|中西汇通临证实录"],
+["外科","刘涓子鬼遗方|刘涓子|南朝|现存最早外科专著;外科精要|陈自明|宋|外科辨证论治;疮疡经验全书|窦汉卿|元|疮疡经验汇编;外科启玄|申斗垣|明|外科图谱与辨治;外科正宗|陈实功|明|外科集大成，刀针手法;外科大成|祁坤|清|外科辨治大全;洞天奥旨|陈士铎|清|疮疡辨证新论;外科证治全生集|王维德|清|阳和汤源头，阴疽辨治;医宗金鉴外科心法要诀|吴谦等|清|官修外科教材;疡科心得集|高秉钧|清|疡科辨证心得"],
+["妇科","经效产宝|昝殷|唐|产科专著;妇人大全良方|陈自明|宋|妇科集大成;女科证治准绳|王肯堂|明|妇科临证大全;济阴纲目|武之望|明|妇科纲目;傅青主女科|傅山|清|调肝补肾治女科，影响深远;女科经纶|萧埙|清|汇集女科诸家论述;沈氏女科辑要|沈又彭|清|辑要女科精华;胎产心法|阎纯玺|清|胎产辨治;达生篇|亟斋居士|清|临产调护，通俗易懂;竹林寺女科秘传|佚名|清|民间女科秘传;女科要旨|陈修园|清|女科入门要旨;妇科玉尺|沈金鳌|清|妇科辨治尺度"],
+["儿科","小儿药证直诀|钱乙|宋|儿科奠基，五脏辨证;幼幼新书|刘昉|宋|儿科汇编;小儿卫生总微论方|佚名|宋|儿科总论;活幼心书|曾世荣|元|儿科临证心得;幼科发挥|万全|明|儿科世家经验;婴童百问|鲁伯嗣|明|问答体儿科;幼科证治准绳|王肯堂|明|儿科临证大全;幼幼集成|陈复正|清|儿科集大成，推拿附录;儿科醒|芝屿樵客|清|儿科通俗读本;麻科活人全书|谢玉琼|清|麻疹辨治专著"],
+["针灸经络","针灸甲乙经|皇甫谧|西晋|针灸学奠基，腧穴规范;铜人腧穴针灸图经|王惟一|宋|腧穴定位标准，铸铜人;针灸资生经|王执中|宋|针灸临证经验;十四经发挥|滑寿|元|十四经脉循行发挥;针经指南|窦汉卿|元|针法与流注八法;标幽赋|窦汉卿|元|针灸歌赋经典;子午流注针经|何若愚|金|子午流注纳甲法源头;针灸大全|徐凤|明|针灸汇编，金针赋;针灸聚英|高武|明|汇集针灸诸家;针灸问对|汪机|明|问答论针灸;针灸大成|杨继洲|明|针灸集大成，影响最广;奇经八脉考|李时珍|明|奇经八脉专论;经络全书|沈子禄|明|经络汇编;针灸逢源|李学川|清|针灸临证汇编;针灸集成|廖润鸿|清|针灸集大成续编;针灸易学|李守先|清|针灸入门易学"],
+["推拿养生","养性延命录|陶弘景|梁|养生导引专著;寿亲养老新书|陈直 邹铉|宋元|老年养生;摄生消息论|丘处机|元|四季养生;修龄要旨|冷谦|明|导引养生要旨;遵生八笺|高濂|明|养生百科，起居安乐;养生四要|万全|明|寡欲慎动法时却疾;寿世保元|龚廷贤|明|养生与临证;易筋经|佚名|明|导引功法经典;老老恒言|曹庭栋|清|老年养生随笔;小儿推拿广意|熊应雄|清|小儿推拿专著;保赤推拿法|夏云集|清|小儿推拿手法;推拿抉微|涂蔚生|民国|推拿集大成"],
+["医案医话","寓意草|喻昌|清|医案与议病式;名医类案|江瓘|明|首部医案类编;续名医类案|魏之琇|清|续编医案类编;临证指南医案|叶桂|清|叶天士临证实录;古今医案按|俞震|清|医案评按;柳选四家医案|柳宝诒|清|选评四家医案;丁甘仁医案|丁甘仁|民国|孟河医派临证实录;医学源流论|徐大椿|清|医论专著，针砭时弊;医碥|何梦瑶|清|医论与临证;读医随笔|周学海|清|读书临证随笔;冷庐医话|陆以湉|清|医话笔记;医医病书|吴瑭|清|医论，纠医界积弊"],
+["医史目录","历代名医蒙求|周守忠|宋|名医传记蒙求;医经溯洄集|王履|明|溯源医经，阐发亢害承制;医学入门|李梃|明|医学入门全书;古今医统大全|徐春甫|明|医学全书，医史资料丰富;医宗金鉴|吴谦等|清|官修医学教科书;四库全书总目·医家类|纪昀等|清|医籍目录提要;医学读书志|曹禾|清|医籍读书目录;医籍考|丹波元胤|日本江户|医籍目录考据巨著"],
+["基础理论","中藏经|华佗（传）|汉|脏腑辨证源头;医门法律|喻昌|清|临证规范与六气病机;医学心悟|程国彭|清|八纲八法，入门经典;医学三字经|陈修园|清|三字歌诀医学入门;时方妙用|陈修园|清|时方运用要诀;医理真传|郑钦安|清|火神派，扶阳理论;医法圆通|郑钦安|清|扶阳临证发挥;医门棒喝|章楠|清|医论，阐发阴阳"],
+["运气医易","素问六气玄珠密语|王冰（传）|唐|运气学说专著;运气论奥|刘温舒|宋|五运六气图解;圣济经|宋徽宗|宋|运气与养生;医学启源|张元素|金|脏腑辨证与药性归经;运气要诀|吴谦等|清|运气歌诀要诀;五运六气|任应秋|现代|运气学说系统整理"],
+["临证综合","医学正传|虞抟|明|临证综合，尊古创新;医学纲目|楼英|明|临证纲目，条理分明;证治汇补|李用粹|清|证治汇编补遗;杂病源流犀烛|沈金鳌|清|杂病源流辨治;类证治裁|林珮琴|清|类证论治裁决;医醇賸义|费伯雄|清|孟河医派，和缓醇正"]
+];
+</script>
+<script>
+/* 方剂28首（方名|出处|类别|药味名|主治方向）无剂量；中药64味（药名|类别|性味|归经|功效） */
+var TCM_FORMULAS=[
+"桂枝汤|伤寒论|解表|桂枝 白芍 生姜 大枣 甘草|调和营卫，太阳中风表虚证",
+"麻黄汤|伤寒论|解表|麻黄 桂枝 杏仁 甘草|发汗解表，风寒表实证",
+"银翘散|温病条辨|解表|金银花 连翘 薄荷 牛蒡子 桔梗 淡竹叶 荆芥 淡豆豉 甘草 芦根|辛凉解表，风热表证",
+"桑菊饮|温病条辨|解表|桑叶 菊花 杏仁 连翘 薄荷 桔梗 甘草 芦根|疏风清热，风热咳嗽",
+"小柴胡汤|伤寒论|和解|柴胡 黄芩 半夏 人参 甘草 生姜 大枣|和解少阳，寒热往来",
+"逍遥散|太平惠民和剂局方|和解|柴胡 当归 白芍 白术 茯苓 甘草 薄荷 生姜|疏肝解郁，肝郁脾虚",
+"柴胡疏肝散|景岳全书|理气活血|柴胡 陈皮 川芎 香附 枳实 白芍 甘草|疏肝理气，胁痛郁滞",
+"白虎汤|伤寒论|清热|石膏 知母 甘草 粳米|清热生津，阳明气分热盛",
+"葛根芩连汤|伤寒论|清热|葛根 黄芩 黄连 甘草|解表清里，湿热下利",
+"麻杏石甘汤|伤寒论|清热|麻黄 杏仁 石膏 甘草|清肺平喘，肺热咳喘",
+"大承气汤|伤寒论|清热|大黄 芒硝 枳实 厚朴|峻下热结，阳明腑实（峻剂，须医师指导）",
+"四君子汤|太平惠民和剂局方|补益|人参 白术 茯苓 甘草|益气健脾，脾胃气虚",
+"参苓白术散|太平惠民和剂局方|补益|人参 白术 茯苓 山药 薏苡仁 莲子 白扁豆 砂仁 桔梗 甘草 大枣|健脾渗湿，脾虚湿盛",
+"补中益气汤|脾胃论|补益|黄芪 人参 白术 甘草 当归 陈皮 升麻 柴胡|补中益气，升阳举陷，中气下陷",
+"四物汤|太平惠民和剂局方|补益|熟地黄 当归 白芍 川芎|补血调血，营血虚滞",
+"八珍汤|正体类要|补益|人参 白术 茯苓 甘草 熟地黄 当归 白芍 川芎|气血双补",
+"归脾汤|济生方|补益|人参 黄芪 白术 茯苓 酸枣仁 龙眼肉 木香 甘草 当归 远志 生姜 大枣|益气补血，健脾养心，心脾两虚",
+"六味地黄丸|小儿药证直诀|补益|熟地黄 山茱萸 山药 泽泻 牡丹皮 茯苓|滋阴补肾，肾阴不足",
+"肾气丸|金匮要略|补益|熟地黄 山茱萸 山药 泽泻 牡丹皮 茯苓 桂枝 附子|温补肾阳，肾阳不足（附子有毒，须医师指导）",
+"玉屏风散|丹溪心法|补益|黄芪 白术 防风|益气固表，表虚自汗易感",
+"生脉散|医学启源|补益|人参 麦冬 五味子|益气生津，敛阴止汗，气阴两虚",
+"血府逐瘀汤|医林改错|理气活血|桃仁 红花 当归 生地黄 川芎 赤芍 牛膝 桔梗 柴胡 枳实 甘草|活血化瘀，胸中血瘀",
+"半夏泻心汤|伤寒论|祛湿化痰|半夏 黄芩 黄连 人参 甘草 干姜 大枣|寒热平调，痞满呕逆",
+"藿香正气散|太平惠民和剂局方|祛湿化痰|藿香 紫苏 白芷 半夏 陈皮 厚朴 大腹皮 白术 茯苓 桔梗 甘草 生姜 大枣|解表化湿，夏月感冒胃肠不适",
+"平胃散|太平惠民和剂局方|祛湿化痰|苍术 厚朴 陈皮 甘草 生姜 大枣|燥湿运脾，湿滞脾胃",
+"温胆汤|三因极一病证方论|祛湿化痰|半夏 竹茹 枳实 陈皮 茯苓 甘草 生姜 大枣|理气化痰，胆郁痰扰心烦不眠",
+"酸枣仁汤|金匮要略|安神|酸枣仁 甘草 知母 茯苓 川芎|养血安神，虚烦不眠",
+"天王补心丹|校注妇人良方|安神|生地黄 人参 玄参 丹参 茯苓 五味子 远志 桔梗 当归 天冬 麦冬 柏子仁 酸枣仁 朱砂|滋阴养血，补心安神（朱砂有毒，须医师指导）"];
+var TCM_HERBS=[
+"人参|补气|甘微苦微温|脾肺心肾经|大补元气，补脾益肺，生津安神",
+"党参|补气|甘平|脾肺经|补脾益肺，养血生津",
+"黄芪|补气|甘微温|脾肺经|补气升阳，固表止汗，利水消肿",
+"白术|补气|甘苦温|脾胃经|健脾益气，燥湿利水，止汗安胎",
+"山药|补气|甘平|脾肺肾经|补脾养胃，生津益肺，补肾涩精",
+"甘草|补气|甘平|心肺脾胃经|补脾益气，清热解毒，调和诸药",
+"大枣|补气|甘温|脾胃心经|补中益气，养血安神",
+"当归|补血|甘辛温|肝心脾经|补血活血，调经止痛，润肠通便",
+"熟地黄|补血|甘微温|肝肾经|补血滋阴，益精填髓",
+"白芍|补血|苦酸微寒|肝脾经|养血调经，敛阴止汗，柔肝止痛",
+"阿胶|补血|甘平|肺肝肾经|补血滋阴，润燥止血",
+"何首乌|补血|苦甘涩微温|肝心肾经|制用补肝肾益精血（生用解毒通便）",
+"枸杞子|补阴|甘平|肝肾经|滋补肝肾，益精明目",
+"麦冬|补阴|甘微苦微寒|心肺胃经|养阴生津，润肺清心",
+"石斛|补阴|甘微寒|胃肾经|益胃生津，滋阴清热",
+"玉竹|补阴|甘微寒|肺胃经|养阴润燥，生津止渴",
+"百合|补阴|甘寒|心肺经|养阴润肺，清心安神",
+"沙参|补阴|甘微寒|肺胃经|养阴清肺，益胃生津",
+"桑葚|补阴|甘酸寒|心肝肾经|滋阴补血，生津润燥",
+"女贞子|补阴|甘苦凉|肝肾经|滋补肝肾，明目乌发",
+"鹿茸|补阳|甘咸温|肾肝经|壮肾阳，益精血，强筋骨",
+"肉苁蓉|补阳|甘咸温|肾大肠经|补肾阳，益精血，润肠通便",
+"杜仲|补阳|甘温|肝肾经|补肝肾，强筋骨，安胎",
+"菟丝子|补阳|辛甘平|肝肾脾经|补益肝肾，固精缩尿，明目止泻",
+"淫羊藿|补阳|辛甘温|肝肾经|补肾阳，强筋骨，祛风湿",
+"麻黄|解表|辛微苦温|肺膀胱经|发汗解表，宣肺平喘，利水消肿",
+"桂枝|解表|辛甘温|心肺膀胱经|发汗解肌，温通经脉，助阳化气",
+"柴胡|解表|辛苦微寒|肝胆肺经|疏散退热，疏肝解郁，升举阳气",
+"薄荷|解表|辛凉|肺肝经|疏散风热，清利头目，疏肝行气",
+"葛根|解表|甘辛凉|脾胃肺经|解肌退热，生津止渴，升阳止泻",
+"金银花|清热|甘寒|肺心胃经|清热解毒，疏散风热",
+"连翘|清热|苦微寒|肺心小肠经|清热解毒，消肿散结，疏散风热",
+"黄芩|清热|苦寒|肺胆脾大肠小肠经|清热燥湿，泻火解毒，止血安胎",
+"黄连|清热|苦寒|心脾胃肝胆大肠经|清热燥湿，泻火解毒",
+"栀子|清热|苦寒|心肺三焦经|泻火除烦，清热利湿，凉血解毒",
+"石膏|清热|甘辛大寒|肺胃经|清热泻火，除烦止渴",
+"知母|清热|苦甘寒|肺胃肾经|清热泻火，滋阴润燥",
+"生地黄|清热|甘寒|心肝肾经|清热凉血，养阴生津",
+"牡丹皮|清热|苦辛微寒|心肝肾经|清热凉血，活血化瘀",
+"赤芍|清热|苦微寒|肝经|清热凉血，散瘀止痛",
+"丹参|活血|苦微寒|心肝经|活血祛瘀，通经止痛，清心除烦",
+"川芎|活血|辛温|肝胆心包经|活血行气，祛风止痛",
+"红花|活血|辛温|心肝经|活血通经，散瘀止痛",
+"桃仁|活血|苦甘平|心肝大肠经|活血祛瘀，润肠通便，止咳平喘",
+"陈皮|理气|苦辛温|脾肺经|理气健脾，燥湿化痰",
+"枳实|理气|苦辛酸微寒|脾胃经|破气消积，化痰散痞",
+"厚朴|理气|苦辛温|脾胃肺大肠经|燥湿消痰，下气除满",
+"半夏|化痰止咳|辛温有毒|脾胃肺经|燥湿化痰，降逆止呕，消痞散结（须炮制）",
+"桔梗|化痰止咳|苦辛平|肺经|宣肺利咽，祛痰排脓",
+"川贝母|化痰止咳|苦甘微寒|肺心经|清热润肺，化痰止咳，散结消痈",
+"杏仁|化痰止咳|苦微温有小毒|肺大肠经|降气止咳平喘，润肠通便",
+"茯苓|祛湿|甘淡平|心肺脾肾经|利水渗湿，健脾宁心",
+"薏苡仁|祛湿|甘淡凉|脾胃肺经|利水渗湿，健脾止泻，清热排脓",
+"泽泻|祛湿|甘淡寒|肾膀胱经|利水渗湿，泄热化浊",
+"苍术|祛湿|辛苦温|脾胃肝经|燥湿健脾，祛风散寒",
+"藿香|祛湿|辛微温|脾胃肺经|芳香化湿，和中止呕，解表",
+"砂仁|祛湿|辛温|脾胃肾经|化湿开胃，温脾止泻，理气安胎",
+"酸枣仁|安神|甘酸平|肝胆心经|养心补肝，宁心安神，敛汗生津",
+"远志|安神|苦辛温|心肾肺经|安神益智，交通心肾，祛痰消肿",
+"柏子仁|安神|甘平|心肾大肠经|养心安神，润肠通便",
+"五味子|收涩|酸甘温|肺心肾经|收敛固涩，益气生津，补肾宁心",
+"山茱萸|收涩|酸涩微温|肝肾经|补益肝肾，收涩固脱",
+"山楂|消食|酸甘微温|脾胃肝经|消食健胃，行气散瘀，化浊降脂",
+"天麻|平肝|甘平|肝经|息风止痉，平抑肝阳，祛风通络"];
+/* 器官 -> 条文/医书/方剂/中药 联动 */
+var ORGAN_TCM={
+brain:{q:"《素问·灵兰秘典论》心者君主之官，神明出焉；脑为髓海（《灵枢·海论》）。",books:["黄帝内经","灵枢经","难经"],formulas:["天王补心丹","归脾汤"],herbs:["远志","酸枣仁","人参"]},
+heart:{q:"《素问·灵兰秘典论》心者，君主之官也，神明出焉；午时心经当令宜小憩。",books:["黄帝内经","伤寒论","金匮要略"],formulas:["天王补心丹","酸枣仁汤","生脉散"],herbs:["丹参","麦冬","酸枣仁"]},
+lungs:{q:"《素问·灵兰秘典论》肺者，相傅之官，治节出焉；寅时肺经当令。",books:["黄帝内经","伤寒论","温病条辨"],formulas:["麻杏石甘汤","玉屏风散","桑菊饮"],herbs:["黄芪","麦冬","桔梗"]},
+liver:{q:"《素问·灵兰秘典论》肝者，将军之官，谋虑出焉；丑时肝经当令宜深睡。",books:["黄帝内经","金匮要略","傅青主女科"],formulas:["逍遥散","柴胡疏肝散","四物汤"],herbs:["柴胡","白芍","枸杞子"]},
+gallbladder:{q:"《素问·灵兰秘典论》胆者，中正之官，决断出焉；子时胆经当令宜入睡。",books:["黄帝内经","伤寒论","三因极一病证方论"],formulas:["小柴胡汤","温胆汤"],herbs:["柴胡","黄芩","半夏"]},
+stomach:{q:"《素问·灵兰秘典论》脾胃者，仓廪之官，五味出焉；辰时胃经当令宜早餐。",books:["脾胃论","黄帝内经","伤寒论"],formulas:["四君子汤","平胃散","半夏泻心汤"],herbs:["白术","砂仁","陈皮"]},
+spleen:{q:"《脾胃论》内伤脾胃，百病由生；巳时脾经当令，菌群是地基，脾胃是灶火。",books:["脾胃论","内外伤辨惑论","兰室秘藏"],formulas:["补中益气汤","参苓白术散","四君子汤"],herbs:["黄芪","白术","茯苓"]},
+kidney:{q:"《素问·灵兰秘典论》肾者，作强之官，伎巧出焉；肾藏精，酉时肾经当令。",books:["黄帝内经","金匮要略","景岳全书"],formulas:["六味地黄丸","肾气丸"],herbs:["熟地黄","枸杞子","杜仲"]},
+intestine:{q:"《素问·灵兰秘典论》大肠者，传道之官，变化出焉；卯时大肠经宜排便。",books:["伤寒论","温病条辨","脾胃论"],formulas:["葛根芩连汤","藿香正气散","参苓白术散"],herbs:["薏苡仁","茯苓","山楂"]},
+bladder:{q:"《素问·灵兰秘典论》膀胱者，州都之官，津液藏焉；申时膀胱经宜饮水活动。",books:["黄帝内经","伤寒论","金匮要略"],formulas:["肾气丸","六味地黄丸"],herbs:["泽泻","茯苓","桂枝"]}};
+</script>
+<script>
+/* 中药医书互联逻辑 */
+(function(){
+var BOOKS=[];TCM_BOOKS.forEach(function(d){d[1].split(';').forEach(function(e){var p=e.split('|');
+BOOKS.push({disc:d[0],title:p[0],author:p[1],era:p[2],sum:p[3]})})});
+var FORMULAS=TCM_FORMULAS.map(function(e){var p=e.split('|');return{name:p[0],src:p[1],cat:p[2],herbs:p[3],use:p[4]}});
+var HERBS=TCM_HERBS.map(function(e){var p=e.split('|');return{name:p[0],cat:p[1],xw:p[2],gj:p[3],use:p[4]}});
+var DISC_ORGAN={医经:'brain',伤寒:'lungs',金匮:'spleen',温病:'lungs',诊法:'heart',本草:'spleen',方剂:'spleen',内科:'spleen',外科:'lungs',妇科:'liver',儿科:'spleen',针灸经络:'kidney',推拿养生:'kidney',医案医话:'heart',医史目录:'brain',基础理论:'spleen',运气医易:'kidney',临证综合:'spleen'};
+var ORGAN_NAME={brain:'大脑',heart:'心脏',lungs:'肺',liver:'肝',gallbladder:'胆',stomach:'胃',spleen:'脾',kidney:'肾',intestine:'肠道',bladder:'膀胱'};
+var ZI_ORGAN=['gallbladder','liver','lungs','intestine','stomach','spleen','heart','intestine','bladder','kidney','heart',null];
+var ZANG_ORGAN={脾:'spleen',肺:'lungs',肾:'kidney',肝:'liver',心:'heart'};
+var selDisc='全部',selFCat='全部',selHCat='全部';
+function chips(el,items,sel,fn){$(el).innerHTML=items.map(function(c){return '<button type="button" class="chip'+(c===sel?' on':'')+'" data-v="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+Array.prototype.forEach.call($(el).querySelectorAll('button'),function(b){b.onclick=function(){fn(b.dataset.v)}})}
+function setTab(t){document.querySelectorAll('[data-tcmtab]').forEach(function(b){b.classList.toggle('on',b.dataset.tcmtab===t)});
+['books','formulas','herbs'].forEach(function(x){$('tcmPanel-'+x).hidden=x!==t})}
+document.querySelectorAll('[data-tcmtab]').forEach(function(b){b.onclick=function(){setTab(b.dataset.tcmtab)}});
+function goOrgan(id){if(!id)return;var b=document.querySelector('#organList button[data-organ="'+id+'"]');
+if(b)b.click();document.getElementById('body').scrollIntoView({behavior:'smooth'})}
+function renderBooks(){var q=$('bookSearch').value.trim();
+var list=BOOKS.filter(function(b){return (selDisc==='全部'||b.disc===selDisc)&&(!q||(b.title+b.author+b.era+b.disc+b.sum).indexOf(q)>=0)});
+$('bookCount').textContent='共 218 部 · 18 学科，当前显示 '+list.length+' 部'+(selDisc!=='全部'?'（'+selDisc+'）':'')+(q?'（搜索「'+q+'」）':'')+'。点任意一本看摘要与联动。';
+$('bookGrid').innerHTML=list.map(function(b){return '<button type="button" class="card" data-book="'+esc(b.title)+'"><span class="tag">'+esc(b.disc)+'</span><b>《'+esc(b.title)+'》</b><small>'+esc(b.author)+' · '+esc(b.era)+'</small><small>'+esc(b.sum)+'</small></button>'}).join('')||'<p class="note">没找到，换个关键词或学科试试。</p>';
+Array.prototype.forEach.call($('bookGrid').querySelectorAll('[data-book]'),function(c){c.onclick=function(){showBook(c.dataset.book)}})}
+function showBook(title){var b=BOOKS.filter(function(x){return x.title===title})[0];if(!b)return;
+var organ=DISC_ORGAN[b.disc];
+$('bookDetail').hidden=false;
+$('bookDetail').innerHTML='<b style="font-size:17px">《'+esc(b.title)+'》</b> <span class="tag" style="color:#7ef0c9;border:1px solid #1f6f6a;border-radius:999px;padding:1px 8px;font-size:11px">'+esc(b.disc)+'</span><br>'+esc(b.author)+' · '+esc(b.era)+'<br>摘要：'+esc(b.sum)+'。'+
+'<div class="linkchips"><button type="button" data-go-organ="'+organ+'">🫀 在人体模型看'+ORGAN_NAME[organ]+'</button>'+
+'<button type="button" data-same-disc="'+esc(b.disc)+'">📚 同学科（'+esc(b.disc)+'）全部医书</button></div>';
+bindLinks($('bookDetail'));$('bookDetail').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function renderFormulas(){var q=$('formulaSearch').value.trim();
+var list=FORMULAS.filter(function(f){return (selFCat==='全部'||f.cat===selFCat)&&(!q||(f.name+f.src+f.herbs+f.use).indexOf(q)>=0)});
+$('formulaGrid').innerHTML=list.map(function(f){return '<button type="button" class="card" data-formula="'+esc(f.name)+'"><span class="tag">'+esc(f.cat)+'</span><b>'+esc(f.name)+'</b><small>出自《'+esc(f.src)+'》</small><small>'+esc(f.use)+'</small></button>'}).join('')||'<p class="note">没找到，换个关键词试试。</p>';
+Array.prototype.forEach.call($('formulaGrid').querySelectorAll('[data-formula]'),function(c){c.onclick=function(){showFormula(c.dataset.formula)}})}
+function showFormula(name){var f=FORMULAS.filter(function(x){return x.name===name})[0];if(!f)return;
+$('formulaDetail').hidden=false;
+$('formulaDetail').innerHTML='<b style="font-size:17px">'+esc(f.name)+'</b> · 出自《'+esc(f.src)+'》 · '+esc(f.cat)+'<br>主治方向：'+esc(f.use)+'<br>组成药味（无剂量）：'+
+'<div class="linkchips">'+f.herbs.split(' ').map(function(h){return '<button type="button" data-go-herb="'+esc(h)+'">🌿 '+esc(h)+'</button>'}).join('')+
+'<button type="button" data-go-book="'+esc(f.src)+'">📚 出处医书《'+esc(f.src)+'》</button></div>'+
+'<span style="color:#93b8bd">教学参考，非医嘱；是否适用、剂量与煎服法须由中医师辨证决定。</span>';
+bindLinks($('formulaDetail'));$('formulaDetail').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function renderHerbs(){var q=$('herbSearch').value.trim();
+var list=HERBS.filter(function(h){return (selHCat==='全部'||h.cat===selHCat)&&(!q||(h.name+h.cat+h.xw+h.gj+h.use).indexOf(q)>=0)});
+$('herbGrid').innerHTML=list.map(function(h){return '<button type="button" class="card" data-herb="'+esc(h.name)+'"><span class="tag">'+esc(h.cat)+'</span><b>'+esc(h.name)+'</b><small>'+esc(h.xw)+' · 归'+esc(h.gj)+'</small><small>'+esc(h.use)+'</small></button>'}).join('')||'<p class="note">没找到，换个关键词试试。</p>';
+Array.prototype.forEach.call($('herbGrid').querySelectorAll('[data-herb]'),function(c){c.onclick=function(){showHerb(c.dataset.herb)}})}
+function showHerb(name){var h=HERBS.filter(function(x){return x.name===name})[0];
+if(!h){setTab('herbs');$('herbSearch').value=name;selHCat='全部';drawHerbChips();renderHerbs();
+document.getElementById('tcm').scrollIntoView({behavior:'smooth'});return}
+var rel=FORMULAS.filter(function(f){return f.herbs.split(' ').indexOf(h.name)>=0});
+$('herbDetail').hidden=false;
+$('herbDetail').innerHTML='<b style="font-size:17px">'+esc(h.name)+'</b> · '+esc(h.cat)+'药<br>性味：'+esc(h.xw)+' · 归经：'+esc(h.gj)+'<br>功效：'+esc(h.use)+
+(rel.length?'<div class="linkchips"><span style="align-self:center;color:#93b8bd">相关经典方：</span>'+rel.map(function(f){return '<button type="button" data-go-formula="'+esc(f.name)+'">🧪 '+esc(f.name)+'</button>'}).join('')+'</div>':'')+
+'<span style="color:#93b8bd">速查为教材口径，毒性与配伍禁忌、用量请遵医嘱。</span>';
+bindLinks($('herbDetail'));$('herbDetail').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function openBook(t){setTab('books');$('bookSearch').value=t;selDisc='全部';drawBookChips();renderBooks();showBook(t);
+document.getElementById('tcm').scrollIntoView({behavior:'smooth'})}
+function openFormula(n){setTab('formulas');$('formulaSearch').value='';selFCat='全部';drawFormulaChips();renderFormulas();showFormula(n);
+document.getElementById('tcm').scrollIntoView({behavior:'smooth'})}
+function openHerb(n){setTab('herbs');$('herbSearch').value='';selHCat='全部';drawHerbChips();renderHerbs();showHerb(n);
+document.getElementById('tcm').scrollIntoView({behavior:'smooth'})}
+function bindLinks(root){Array.prototype.forEach.call(root.querySelectorAll('[data-go-book]'),function(b){b.onclick=function(){openBook(b.dataset.goBook)}});
+Array.prototype.forEach.call(root.querySelectorAll('[data-go-formula]'),function(b){b.onclick=function(){openFormula(b.dataset.goFormula)}});
+Array.prototype.forEach.call(root.querySelectorAll('[data-go-herb]'),function(b){b.onclick=function(){openHerb(b.dataset.goHerb)}});
+Array.prototype.forEach.call(root.querySelectorAll('[data-go-organ]'),function(b){b.onclick=function(){goOrgan(b.dataset.goOrgan)}});
+Array.prototype.forEach.call(root.querySelectorAll('[data-same-disc]'),function(b){b.onclick=function(){selDisc=b.dataset.sameDisc;$('bookSearch').value='';drawBookChips();renderBooks()}})}
+function drawBookChips(){chips('bookDiscChips',['全部'].concat(TCM_BOOKS.map(function(d){return d[0]})),selDisc,function(v){selDisc=v;drawBookChips();renderBooks()})}
+function drawFormulaChips(){var cats=['全部'];FORMULAS.forEach(function(f){if(cats.indexOf(f.cat)<0)cats.push(f.cat)});
+chips('formulaCatChips',cats,selFCat,function(v){selFCat=v;drawFormulaChips();renderFormulas()})}
+function drawHerbChips(){var cats=['全部'];HERBS.forEach(function(h){if(cats.indexOf(h.cat)<0)cats.push(h.cat)});
+chips('herbCatChips',cats,selHCat,function(v){selHCat=v;drawHerbChips();renderHerbs()})}
+$('bookSearch').addEventListener('input',renderBooks);
+$('formulaSearch').addEventListener('input',renderFormulas);
+$('herbSearch').addEventListener('input',renderHerbs);
+function renderOrganBooks(id){var t=ORGAN_TCM[id];if(!t)return;
+$('organBooks').innerHTML='<b>📚 '+ORGAN_NAME[id]+' · 相关医书条文</b><br>'+esc(t.q)+
+'<div class="linkchips">'+t.books.map(function(b){return '<button type="button" data-go-book="'+esc(b)+'">📚 《'+esc(b)+'》</button>'}).join('')+
+t.formulas.map(function(f){return '<button type="button" data-go-formula="'+esc(f)+'">🧪 '+esc(f)+'</button>'}).join('')+
+t.herbs.map(function(h){return '<button type="button" data-go-herb="'+esc(h)+'">🌿 '+esc(h)+'</button>'}).join('')+'</div>'+
+'<span style="color:#93b8bd">条文为经典原文节选，方药只列名无剂量，教学参考非医嘱。</span>';
+bindLinks($('organBooks'))}
+document.addEventListener('organ-select',function(e){renderOrganBooks(e.detail)});
+var curZiOrgan=null,curWyOrgan=null;
+function updateLink(){try{var p=cityParts(curCityObj.tz),h=+p.hour,i=Math.floor(((h+1)%24)/2),zi=ZI[i];
+curZiOrgan=ZI_ORGAN[i];var wy=wuyunOf(+p.year);curWyOrgan=ZANG_ORGAN[wy.zang];
+$('tcmLinkText').innerHTML='<b>互联中</b> · '+esc(curCityObj.name)+'当地 '+h+' 点，<b>'+zi[0]+' '+zi[2]+'当令</b>'+(curZiOrgan?'（'+ORGAN_NAME[curZiOrgan]+'）':'（三焦气化）')+'：'+esc(zi[3])+'<br>'+
+p.year+' 年 '+wy.ganzi+' · '+wy.yun+'运'+(wy.tai?'太过':'不及')+'，司天'+wy.sitian+' / 在泉'+wy.zaiquan+'，<b>重在养'+wy.zang+'</b>（'+ORGAN_NAME[curWyOrgan]+'）。相关医书见「运气医易」学科。';
+}catch(e){}}
+$('tcmGoZiwu').onclick=function(){if(curZiOrgan)goOrgan(curZiOrgan);else{setTab('books');selDisc='针灸经络';drawBookChips();renderBooks();document.getElementById('tcm').scrollIntoView({behavior:'smooth'})}};
+$('tcmGoWuyun').onclick=function(){goOrgan(curWyOrgan)};
+drawBookChips();drawFormulaChips();drawHerbChips();
+renderBooks();renderFormulas();renderHerbs();
+renderOrganBooks('heart');updateLink();setInterval(updateLink,30000);
 })();
 </script></body></html>
