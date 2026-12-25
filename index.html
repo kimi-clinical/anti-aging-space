@@ -69,8 +69,6 @@ select{background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:1
 .addrgrid span{display:block;font-size:12px;color:#8fb6bc}
 #mapBox{height:270px;border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid #16465e;background:#04182b}
 #mapBox iframe{width:100%;height:100%;border:0}
-.starlink{margin-top:12px;font-size:14px}
-.starlink table{font-size:13px;margin-top:8px}
 .dailybtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .dailybtns button{min-height:48px;padding:10px 20px;border-radius:12px;cursor:pointer;font-weight:700}
 #copyDailyBtn{border:0;background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f}
@@ -117,7 +115,7 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气。一个页面，全部可调参数模拟。</p>
 <div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
 <nav>
-<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·卫星航班</a><a href="#gpsnet">GPS·星链</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
+<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·卫星航班</a><a href="#gpsnet">GPS·网络</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
 </nav><main>
 
 <section id="hallmarks"><h2><i>01</i> 十二衰老标志</h2><p class="sub">López-Otín 等《Cell》2023 框架。拖动年龄，看各标志模拟负荷；点任意一张卡看干预杠杆。<span class="badge sim">测试数据（模拟）</span></p>
@@ -169,19 +167,10 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 </div>
 </div>
 <div class="panel">
-<h3>网络状态 · 星链说明</h3>
-<p class="note" style="margin:0">浏览器能检测的网络状态如下；它无法确认你当前用的是不是星链网络。</p>
+<h3>网络状态</h3>
+<p class="note" style="margin:0">浏览器能检测的网络状态如下。</p>
 <div class="metrics netmetrics" id="netMetrics"></div>
 <div class="gpsbtns"><button id="pingBtn" type="button">测延迟（ping 天气 API）</button><span id="pingResult">点按钮测到天气服务器的往返延迟。</span></div>
-<div class="detail starlink">
-<b>本页没有、也无法直接接入星链。</b>星链（Starlink）是 SpaceX 的卫星上网服务，浏览器没有连接星链卫星的接口。要用星链上网，必须有星链终端（天线 + 路由器）和有效订阅；手机或电脑连上终端的 Wi-Fi（或网线）后，本页的天气等请求会自动走星链网络，页面无需任何设置。覆盖范围与套餐（住宅 / 漫游 / 移动等）以 Starlink 官网的当地可用性查询为准，部分国家和地区未开通民用服务；终端还需要能看到大片天空的位置。
-<table><tr><th>对比</th><th>GPS 定位</th><th>星链上网</th></tr>
-<tr><td>卫星</td><td>导航卫星（GPS、北斗等）</td><td>SpaceX 低轨通信卫星</td></tr>
-<tr><td>方向</td><td>单向接收信号算位置</td><td>双向收发数据联网</td></tr>
-<tr><td>需要什么</td><td>手机/电脑 + 定位权限</td><td>星链终端硬件 + 订阅</td></tr>
-<tr><td>作用</td><td>知道你在哪</td><td>让你能上网传数据</td></tr>
-<tr><td>本页状态</td><td>可获取（见左侧面板）</td><td>无法直接接入；连上星链 Wi-Fi 后自动走该网络</td></tr></table>
-</div>
 </div>
 </div>
 <div id="wx"><p class="note">正在获取实时预报…</p></div>
@@ -274,7 +263,7 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <div class="metrics" id="wuyunMetrics"></div><div class="detail" id="wuyunDetail"></div></section>
 
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 OpenSky Network，卫星底图为 Esri World Imagery，均为打开页面时实时获取，各源延迟见模块内标注。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存；星链上网需终端硬件与订阅，本页无法直接接入。身体不适请咨询医生。<br>访问统计说明：本页打开时及点击模块时，会向匿名计数服务发送一次计数请求，只统计访问与点击的数量，用于了解页面使用情况；计数请求参数中不附带姓名、账号或定位；计数服务会按其自身政策处理请求来源 IP。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 OpenSky Network，卫星底图为 Esri World Imagery，均为打开页面时实时获取，各源延迟见模块内标注。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。身体不适请咨询医生。<br>访问统计说明：本页打开时及点击模块时，会向匿名计数服务发送一次计数请求，只统计访问与点击的数量，用于了解页面使用情况；计数请求参数中不附带姓名、账号或定位；计数服务会按其自身政策处理请求来源 IP。</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -545,7 +534,7 @@ else setGpsStatus('追踪暂时取不到位置，仍在重试…',1);
 $('locateBtn').onclick=function(){autoLocate(false)};
 $('gpsBtn').onclick=function(){autoLocate(false)};
 $('trackBtn').onclick=toggleTrack;
-/* 网络状态 + 延迟测速（星链需终端硬件，浏览器无法直接接入，见说明卡片） */
+/* 网络状态 + 延迟测速 */
 function renderNet(){var on=navigator.onLine;
 var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
 var type='浏览器未提供',down='—',rtt='—';
@@ -567,7 +556,7 @@ function finish(failed){pinging=false;btn.disabled=false;btn.textContent='测延
 if(!times.length){$('pingResult').textContent='测速失败：天气 API 无响应，请检查网络。';return}
 times.sort(function(a,b){return a-b});
 $('pingResult').textContent='延迟中位数 '+times[Math.floor(times.length/2)]+' ms（'+times.join(' / ')+' ms）'
-+(failed?'，其中一次失败':'')+'。这是到天气服务器的往返时间，含服务器处理；星链/宽带/移动网络都用同一测法。'}
++(failed?'，其中一次失败':'')+'。这是到天气服务器的往返时间，含服务器处理。'}
 function once(){var t0=performance.now();
 fetch('https://api.open-meteo.com/v1/forecast?latitude='+curCityObj.lat+'&longitude='+curCityObj.lon+'&current=temperature_2m&_='+Date.now()+'_'+i,{cache:'no-store'})
 .then(function(r){return r.text()}).then(function(){times.push(Math.round(performance.now()-t0));i++;if(i<3)once();else finish(false)})
