@@ -113,7 +113,8 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 
 #musicFab{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:56px;height:56px;border-radius:50%;border:1px solid #2ee6a888;background:linear-gradient(145deg,#07332f,#08233c);color:#7ef0c9;font-size:24px;cursor:pointer;box-shadow:0 6px 22px #000a}
 #musicFab.playing{background:linear-gradient(145deg,#18c8d8,#2ee6a8);color:#03251f}
-#musicPanel{position:fixed;right:14px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:min(300px,calc(100vw - 28px));background:#071d33f2;border:1px solid #1c5a72;border-radius:16px;padding:14px;box-shadow:0 10px 30px #000c}
+#musicPanel{position:fixed;right:14px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:min(320px,calc(100vw - 28px));max-height:calc(100vh - 110px);overflow-y:auto;background:#071d33f2;border:1px solid #1c5a72;border-radius:16px;padding:14px;box-shadow:0 10px 30px #000c}
+#musicPanel .tracks small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
 #musicPanel h3{margin:0 0 4px;font-size:16px;color:#7ef0c9}
 #musicPanel .tracks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 #musicPanel .tracks button{min-height:44px;border-radius:10px;border:1px solid #1c5a72;background:#08233c;color:#bfe9e2;cursor:pointer;font-weight:700}
@@ -286,13 +287,19 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 
 <button id="musicFab" type="button" aria-label="打开音乐播放器" aria-expanded="false">🎵</button>
 <div id="musicPanel" hidden role="region" aria-label="治愈音乐播放器">
-<h3>🎵 治愈纯音乐</h3>
-<p class="note" style="margin:0">浏览器实时合成的氛围音（无外链音频，不会自动播放）。点播放开始，再点暂停。</p>
+<h3>🎵 治愈音乐</h3>
+<p class="note" style="margin:0">浏览器实时合成（无外链音频，不会自动播放）。点曲目一键切换，播放中切换立即生效。</p>
 <div class="tracks">
-<button type="button" data-track="guqin" class="on">古琴</button>
-<button type="button" data-track="water">流水</button>
-<button type="button" data-track="rain">雨声</button>
-<button type="button" data-track="meditate">冥想</button>
+<button type="button" data-track="piano" class="on">治愈钢琴<small>舒缓琶音</small></button>
+<button type="button" data-track="strings">温暖弦乐<small>慢速和弦垫</small></button>
+<button type="button" data-track="windchime">风铃<small>清脆疏落</small></button>
+<button type="button" data-track="forest">森林鸟鸣<small>林间晨光</small></button>
+<button type="button" data-track="ocean">海浪<small>潮汐起伏</small></button>
+<button type="button" data-track="sleep">睡前安神<small>低频慢呼吸</small></button>
+<button type="button" data-track="guqin">古琴<small>五声音阶</small></button>
+<button type="button" data-track="water">流水<small>溪流潺潺</small></button>
+<button type="button" data-track="rain">雨声<small>夜雨绵绵</small></button>
+<button type="button" data-track="meditate">冥想<small>深沉共鸣</small></button>
 </div>
 <button id="musicPlayBtn" type="button">▶ 播放</button>
 <label>音量 <output id="musicVolOut">60</output><input type="range" id="musicVol" min="0" max="100" value="60" aria-label="音乐音量"></label>
@@ -1229,11 +1236,11 @@ $('wuyunDetail').innerHTML=y+' 年为'+gan[gi]+zhi[zi]+'年：岁运'+yun+'运'+
 bind('year','yOut',function(v){return v+' 年'},renderWY);
 
 
-/* 悬浮音乐播放器：WebAudio 合成（古琴/流水/雨声/冥想），无外链、不自动播放 */
+/* 悬浮音乐播放器：WebAudio 合成（治愈钢琴/弦乐/风铃/森林/海浪/安神/古琴/流水/雨声/冥想），无外链、不自动播放 */
 (function(){
 var fab=$('musicFab'),panel=$('musicPanel'),playBtn=$('musicPlayBtn'),status=$('musicStatus');
-var track='guqin',playing=false,ctx=null,master=null,nodes=[],timers=[];
-var NAMES={guqin:'古琴',water:'流水',rain:'雨声',meditate:'冥想'};
+var track='piano',playing=false,ctx=null,master=null,nodes=[],timers=[];
+var NAMES={piano:'治愈钢琴',strings:'温暖弦乐',windchime:'风铃',forest:'森林鸟鸣',ocean:'海浪',sleep:'睡前安神',guqin:'古琴',water:'流水',rain:'雨声',meditate:'冥想'};
 fab.onclick=function(){var open=panel.hidden;panel.hidden=!open;
 fab.setAttribute('aria-expanded',String(open));
 fab.setAttribute('aria-label',open?'关闭音乐播放器':'打开音乐播放器')};
@@ -1273,6 +1280,43 @@ g.gain.setValueAtTime(0,t);
 g.gain.linearRampToValueAtTime(vol,t+dur*0.35);
 g.gain.linearRampToValueAtTime(0,t+dur);
 o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.1);nodes.push(o)})}
+function pianoNote(freq,vol,decay){var t=ctx.currentTime;
+[['triangle',1,1],['sine',2,0.28],['sine',3,0.08]].forEach(function(h){
+var o=ctx.createOscillator(),g=ctx.createGain();
+o.type=h[0];o.frequency.value=freq*h[1];
+g.gain.setValueAtTime(0,t);
+g.gain.linearRampToValueAtTime(vol*h[2],t+0.01);
+g.gain.exponentialRampToValueAtTime(0.0001,t+decay);
+o.connect(g);g.connect(master);o.start(t);o.stop(t+decay+0.1);nodes.push(o)})}
+function stringPad(freq,vol,dur){var t=ctx.currentTime;
+var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1100;f.Q.value=0.4;f.connect(master);
+[-6,0,6].forEach(function(det){var o=ctx.createOscillator(),g=ctx.createGain();
+o.type='sawtooth';o.frequency.value=freq;o.detune.value=det;
+g.gain.setValueAtTime(0,t);
+g.gain.linearRampToValueAtTime(vol,t+dur*0.4);
+g.gain.linearRampToValueAtTime(0,t+dur);
+o.connect(g);g.connect(f);o.start(t);o.stop(t+dur+0.1);nodes.push(o)})}
+function chirp(){var t=ctx.currentTime,base=2400+Math.random()*1600,n=2+Math.floor(Math.random()*3);
+for(var i=0;i<n;i++){var o=ctx.createOscillator(),g=ctx.createGain(),st=t+i*0.16;
+o.type='sine';o.frequency.setValueAtTime(base,st);
+o.frequency.exponentialRampToValueAtTime(base*(1.25+Math.random()*0.3),st+0.06);
+o.frequency.exponentialRampToValueAtTime(base*0.9,st+0.12);
+g.gain.setValueAtTime(0,st);
+g.gain.linearRampToValueAtTime(0.035,st+0.03);
+g.gain.exponentialRampToValueAtTime(0.0001,st+0.14);
+o.connect(g);g.connect(master);o.start(st);o.stop(st+0.2);nodes.push(o)}}
+function swellNoise(freq,gainVal,period){var src=ctx.createBufferSource();
+src.buffer=noiseBuffer();src.loop=true;
+var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=freq;
+var g=ctx.createGain();g.gain.value=gainVal*0.55;
+var lfo=ctx.createOscillator(),lg=ctx.createGain();
+lfo.frequency.value=1/period;lg.gain.value=gainVal*0.45;
+lfo.connect(lg);lg.connect(g.gain);
+var lfo2=ctx.createOscillator(),lg2=ctx.createGain();
+lfo2.frequency.value=1/period;lg2.gain.value=freq*0.45;
+lfo2.connect(lg2);lg2.connect(f.frequency);
+src.connect(f);f.connect(g);g.connect(master);
+src.start();lfo.start();lfo2.start();nodes.push(src,lfo,lfo2)}
 function every(ms,fn){fn();timers.push(setInterval(fn,ms))}
 function startEngine(){
 if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;
@@ -1280,7 +1324,37 @@ if(!AC){status.textContent='当前浏览器不支持 WebAudio，无法播放合�
 ctx=new AC();master=ctx.createGain();
 master.gain.value=(+$('musicVol').value/100)*0.9;master.connect(ctx.destination)}
 if(ctx.state==='suspended')ctx.resume();
-if(track==='guqin'){
+if(track==='piano'){
+var chords=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]],step=0;
+var pattern=[0,1,2,3,2,1];
+every(1250,function(){var ch=chords[Math.floor(step/pattern.length)%chords.length];
+var note=ch[pattern[step%pattern.length]];step++;
+pianoNote(note,0.16,3.6);
+if(step%pattern.length===1)pianoNote(ch[0]/2,0.10,4.5)});
+}else if(track==='strings'){
+var schords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,349.23],[196,293.66,392]],si=0;
+every(8500,function(){var ch=schords[si%schords.length];si++;
+ch.forEach(function(fr){stringPad(fr,0.028,9.5)});stringPad(ch[0]/2,0.035,9.5)});
+}else if(track==='windchime'){
+var bells=[880,1046.5,1174.66,1318.51,1567.98,1760];
+every(1700,function(){if(Math.random()<0.75)
+pluck(bells[Math.floor(Math.random()*bells.length)],0.07,3.8);
+if(Math.random()<0.25)pluck(bells[Math.floor(Math.random()*bells.length)]*1.5,0.03,2.5)});
+addNoise('lowpass',500,0.5,0.010,0.06,160);
+}else if(track==='forest'){
+addNoise('bandpass',600,0.4,0.035,0.09,260);
+addNoise('highpass',3500,0.4,0.006,0.17,900);
+every(1900,function(){if(Math.random()<0.8)chirp()});
+}else if(track==='ocean'){
+swellNoise(650,0.30,11);
+swellNoise(1800,0.045,11);
+}else if(track==='sleep'){
+var sroots=[110,98,87.31,98],sri=0;
+every(11000,function(){var r=sroots[sri%sroots.length];sri++;
+pad(r,0.11,12);pad(r*1.5,0.05,12);pad(r*2,0.035,12);
+pluck(r*4,0.025,7)});
+swellNoise(420,0.035,10);
+}else if(track==='guqin'){
 var scale=[196,220,261.63,293.66,329.63,392,440,523.25],idx=3;
 every(2100,function(){idx=Math.max(0,Math.min(scale.length-1,
 idx+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
