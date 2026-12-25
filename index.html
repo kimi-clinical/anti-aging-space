@@ -263,7 +263,7 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <div class="metrics" id="wuyunMetrics"></div><div class="detail" id="wuyunDetail"></div></section>
 
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 OpenSky Network，卫星底图为 Esri World Imagery，均为打开页面时实时获取，各源延迟见模块内标注。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。身体不适请咨询医生。<br>访问统计说明：本页打开时及点击模块时，会向匿名计数服务发送一次计数请求，只统计访问与点击的数量，用于了解页面使用情况；计数请求参数中不附带姓名、账号或定位；计数服务会按其自身政策处理请求来源 IP。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 OpenSky Network，卫星底图为 Esri World Imagery，均为打开页面时实时获取，各源延迟见模块内标注。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，只统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，用于了解页面使用情况；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位；计数服务会按其自身政策处理请求来源 IP。</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -1040,15 +1040,65 @@ $('wuyunMetrics').innerHTML=metric(gan[gi]+zhi[zi]+'年','干支')+metric(yun+'�
 $('wuyunDetail').innerHTML=y+' 年为'+gan[gi]+zhi[zi]+'年：岁运'+yun+'运'+(tai?'太过，'+yun+'气偏盛':'不及，'+yun+'气偏弱')+'，对应脏腑重在<b>'+zang+'</b>；司天'+sitian+'主上半年气候，在泉'+zaiquan+'主下半年。养生参考：顺'+yun+'运调'+zang+'，'+(tai?'防偏盛之气伤及所克之脏':'扶助不及之气、培补'+zang)+'，起居顺四时。传统理论参考，非医疗建议。';}
 bind('year','yOut',function(v){return v+' 年'},renderWY);
 
-/* visitor counting (anonymous, count-only); dashboard lives in a separate private space reading the same namespace */
-(function(){
-var NS='anti-aging-space-kimi',BASE='https://abacus.jasoncameron.dev';
-function dayKey(d){return 'day-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
-function hit(key){try{fetch(BASE+'/hit/'+NS+'/'+key,{keepalive:true}).catch(function(){})}catch(e){}}
-hit('visits');hit(dayKey(new Date()));
-var lastClick={};
-Array.prototype.forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){
-a.addEventListener('click',function(){var id=a.getAttribute('href').slice(1),now=Date.now();
-if(lastClick[id]&&now-lastClick[id]<2000)return;lastClick[id]=now;hit('mod-'+id);});});
+/* 抗衰老空间 · 访客埋点（匿名计数，后台在私有空间读取同一 namespace） */
+(function () {
+  var NS = "kimi-anti-aging";
+  function hit(key) {
+    fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" + key, {keepalive:true}).catch(function () {});
+  }
+  var now = new Date();
+  var day = now.getFullYear() +
+    String(now.getMonth() + 1).padStart(2, "0") +
+    String(now.getDate()).padStart(2, "0");
+  hit("visits");
+  hit("d-" + day);
+
+  // 来源渠道（按 referrer 粗分，不记录完整网址）
+  var ref = document.referrer || "";
+  var ua = navigator.userAgent;
+  var src = /MicroMessenger/i.test(ua) ? "src-wechat"
+    : /douyin|aweme/i.test(ref + ua) ? "src-douyin"
+    : /google|bing|baidu|sogou/i.test(ref) ? "src-search"
+    : ref ? "src-other" : "src-direct";
+  hit(src);
+
+  // 设备与浏览器（只记类别，不记指纹）
+  hit(/iPad|Tablet/i.test(ua) ? "dev-tablet"
+    : /Mobi|Android|iPhone/i.test(ua) ? "dev-mobile" : "dev-desktop");
+  hit(/MicroMessenger/i.test(ua) ? "br-wechat"
+    : /Edg\//i.test(ua) ? "br-edge"
+    : /Chrome/i.test(ua) ? "br-chrome"
+    : /Safari/i.test(ua) ? "br-safari" : "br-other");
+
+  // 城市：用页面里用户所选城市（不采集 IP 定位）
+  var cityMap = { "洛杉矶": "luoshanji", "北京": "beijing", "上海": "shanghai",
+    "广州": "guangzhou", "深圳": "shenzhen", "成都": "chengdu", "杭州": "hangzhou",
+    "武汉": "wuhan", "西安": "xian", "南京": "nanjing", "重庆": "chongqing" };
+  var city = "";
+  try {
+    var savedCity = JSON.parse(localStorage.getItem("kangshuai-city") || "null");
+    city = (savedCity && savedCity.name) || localStorage.getItem("city") || "";
+  } catch (e) {}
+  hit("city-" + (cityMap[city] || "other"));
+
+  // 热门模块：导航锚点点击
+  document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      hit("mod-" + a.getAttribute("href").slice(1));
+    });
+  });
+
+  // 停留时长分桶（离开页面时打一次）
+  var start = Date.now(), sent = false;
+  function dwell() {
+    if (sent) return; sent = true;
+    var s = (Date.now() - start) / 1000;
+    hit(s < 30 ? "dwell-0-30" : s < 120 ? "dwell-30-120"
+      : s < 300 ? "dwell-120-300" : "dwell-300p");
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") dwell();
+  });
+  window.addEventListener("pagehide", dwell);
 })();
 </script></body></html>
