@@ -38,6 +38,14 @@ select{background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:1
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #1c5a72;background:#08233c;color:#bfe9e2;cursor:pointer;font-size:15px}
 .chip.on{background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;font-weight:700;border-color:transparent}
+.locrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#locateBtn{min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;font-weight:800;font-size:16px;cursor:pointer}
+#locateBtn:disabled{opacity:.55;cursor:wait}
+#locateStatus{font-size:13px;color:#9fc6c9;line-height:1.6;flex:1 1 220px}
+.regionlabel{font-size:13px;color:#9fc6c9;margin:16px 0 0}
+#regionChips{margin-top:8px}
+#regionCities{margin-top:8px;padding:10px;background:#04182b;border:1px solid #16465e;border-radius:12px}
+#regionCities .chips{margin-top:0}
 .wxnow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.wxnow .t{font-size:54px;font-weight:800;color:#fff}
 .hourly{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:12px}.hourly div,.day{background:#08233c;border:1px solid #16465e;border-radius:12px;padding:9px;font-size:13px;line-height:1.6}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
@@ -71,8 +79,12 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <div class="srow"><input id="citySearch" type="search" placeholder="输入城市名，如：昆明 / Paris" autocomplete="off"><button id="citySearchBtn" type="button">搜索</button></div>
 <div id="cityResults"></div></div>
 </div>
+<div class="locrow"><button id="locateBtn" type="button">📍 自动定位</button><span id="locateStatus">点「自动定位」获取你所在城市，天气、时区与子午流注自动切换。</span></div>
+<p class="regionlabel">按区域选择城市</p>
+<div class="chips" id="regionChips" aria-label="区域选择"></div>
+<div id="regionCities" aria-label="该区域城市"></div>
 <div class="chips" id="cityChips" aria-label="常用城市"></div>
-<p class="note" style="margin:12px 0 0">点常用城市或搜索后选择，天气与十二时辰立即按当地时区切换；上次选择会被记住。</p>
+<p class="note" style="margin:12px 0 0">自动定位、按区域、常用城市或搜索任选一种，天气与十二时辰立即按当地时区切换；上次选择会被记住。</p>
 </div>
 <div id="wx"><p class="note">正在获取实时预报…</p></div>
 <h3 id="ziwuTitle" style="margin:20px 0 8px">子午流注 · 十二时辰</h3><div id="ziwu"></div></section>
@@ -164,9 +176,19 @@ bind('hour','hourOut',function(v){return v+':00'},renderCirc);
 var ZI=[["子时","23–1","胆经","胆汁新陈代谢，宜入睡养胆气"],["丑时","1–3","肝经","肝藏血解毒，深睡最养肝"],["寅时","3–5","肺经","肺朝百脉，气血重新分布"],["卯时","5–7","大肠经","排便窗口，起床饮温水"],["辰时","7–9","胃经","早餐黄金期，胃气最旺"],["巳时","9–11","脾经","脾主运化，工作学习效率高"],["午时","11–13","心经","小憩养心，忌剧烈运动"],["未时","13–15","小肠经","分清泌浊，午餐后散步助消化"],["申时","15–17","膀胱经","多饮水、活动筋骨排毒"],["酉时","17–19","肾经","肾藏精，宜轻运动忌大汗"],["戌时","19–21","心包经","放松心情，准备入睡"],["亥时","21–23","三焦经","百脉休养，宜熄灯入眠"]];
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var PRESET=[
-["洛杉矶",34.0522,-118.2437,"America/Los_Angeles"],["广州",23.1291,113.2644,"Asia/Shanghai"],["深圳",22.5455,114.0577,"Asia/Shanghai"],["北京",39.9042,116.4074,"Asia/Shanghai"],["上海",31.2304,121.4737,"Asia/Shanghai"],["成都",30.5728,104.0668,"Asia/Shanghai"],["杭州",30.2741,120.1551,"Asia/Shanghai"],["西安",34.3416,108.9398,"Asia/Shanghai"],["重庆",29.5630,106.5516,"Asia/Shanghai"],["武汉",30.5928,114.3055,"Asia/Shanghai"],["南京",32.0603,118.7969,"Asia/Shanghai"],["天津",39.3434,117.3616,"Asia/Shanghai"],["苏州",31.2989,120.5853,"Asia/Shanghai"],["香港",22.3193,114.1694,"Asia/Hong_Kong"],["台北",25.0330,121.5654,"Asia/Taipei"],["新加坡",1.3521,103.8198,"Asia/Singapore"],["东京",35.6762,139.6503,"Asia/Tokyo"],["悉尼",-33.8688,151.2093,"Australia/Sydney"],["伦敦",51.5074,-0.1278,"Europe/London"],["纽约",40.7128,-74.0060,"America/New_York"],["旧金山",37.7749,-122.4194,"America/Los_Angeles"],["温哥华",49.2827,-123.1207,"America/Vancouver"]
-].map(function(c){return{name:c[0],lat:c[1],lon:c[2],tz:c[3]}});
-var curCityObj=PRESET[0],wxToken=0;
+["广州",23.1291,113.2644,"Asia/Shanghai","华南"],["深圳",22.5455,114.0577,"Asia/Shanghai","华南"],["佛山",23.0215,113.1214,"Asia/Shanghai","华南"],["东莞",23.0207,113.7518,"Asia/Shanghai","华南"],["三亚",18.2528,109.5120,"Asia/Shanghai","华南"],["海口",20.0440,110.1999,"Asia/Shanghai","华南"],["南宁",22.8170,108.3665,"Asia/Shanghai","华南"],
+["上海",31.2304,121.4737,"Asia/Shanghai","华东"],["杭州",30.2741,120.1551,"Asia/Shanghai","华东"],["南京",32.0603,118.7969,"Asia/Shanghai","华东"],["苏州",31.2989,120.5853,"Asia/Shanghai","华东"],["合肥",31.8206,117.2272,"Asia/Shanghai","华东"],["济南",36.6512,117.1201,"Asia/Shanghai","华东"],["青岛",36.0671,120.3826,"Asia/Shanghai","华东"],["厦门",24.4798,118.0894,"Asia/Shanghai","华东"],["福州",26.0745,119.2965,"Asia/Shanghai","华东"],
+["北京",39.9042,116.4074,"Asia/Shanghai","华北"],["天津",39.3434,117.3616,"Asia/Shanghai","华北"],["石家庄",38.0428,114.5149,"Asia/Shanghai","华北"],["太原",37.8706,112.5489,"Asia/Shanghai","华北"],["呼和浩特",40.8426,111.7492,"Asia/Shanghai","华北"],
+["成都",30.5728,104.0668,"Asia/Shanghai","西南"],["重庆",29.5630,106.5516,"Asia/Shanghai","西南"],["昆明",25.0389,102.7183,"Asia/Shanghai","西南"],["贵阳",26.6470,106.6302,"Asia/Shanghai","西南"],["拉萨",29.6520,91.1721,"Asia/Shanghai","西南"],
+["西安",34.3416,108.9398,"Asia/Shanghai","西北"],["兰州",36.0611,103.8343,"Asia/Shanghai","西北"],["乌鲁木齐",43.8256,87.6168,"Asia/Shanghai","西北"],["银川",38.4872,106.2309,"Asia/Shanghai","西北"],["西宁",36.6171,101.7782,"Asia/Shanghai","西北"],
+["香港",22.3193,114.1694,"Asia/Hong_Kong","港澳台"],["澳门",22.1987,113.5439,"Asia/Macau","港澳台"],["台北",25.0330,121.5654,"Asia/Taipei","港澳台"],["高雄",22.6273,120.3014,"Asia/Taipei","港澳台"],
+["洛杉矶",34.0522,-118.2437,"America/Los_Angeles","北美"],["旧金山",37.7749,-122.4194,"America/Los_Angeles","北美"],["西雅图",47.6062,-122.3321,"America/Los_Angeles","北美"],["纽约",40.7128,-74.0060,"America/New_York","北美"],["芝加哥",41.8781,-87.6298,"America/Chicago","北美"],["温哥华",49.2827,-123.1207,"America/Vancouver","北美"],["多伦多",43.6532,-79.3832,"America/Toronto","北美"],
+["伦敦",51.5074,-0.1278,"Europe/London","欧洲"],["巴黎",48.8566,2.3522,"Europe/Paris","欧洲"],["柏林",52.5200,13.4050,"Europe/Berlin","欧洲"],["罗马",41.9028,12.4964,"Europe/Rome","欧洲"],["马德里",40.4168,-3.7038,"Europe/Madrid","欧洲"],["阿姆斯特丹",52.3676,4.9041,"Europe/Amsterdam","欧洲"],
+["东京",35.6762,139.6503,"Asia/Tokyo","亚太"],["首尔",37.5665,126.9780,"Asia/Seoul","亚太"],["新加坡",1.3521,103.8198,"Asia/Singapore","亚太"],["曼谷",13.7563,100.5018,"Asia/Bangkok","亚太"],["吉隆坡",3.1390,101.6869,"Asia/Kuala_Lumpur","亚太"],["悉尼",-33.8688,151.2093,"Australia/Sydney","亚太"],["墨尔本",-37.8136,144.9631,"Australia/Melbourne","亚太"],["奥克兰",-36.8485,174.7633,"Pacific/Auckland","亚太"]
+].map(function(c){return{name:c[0],lat:c[1],lon:c[2],tz:c[3],region:c[4]}});
+var REGIONS=["华南","华东","华北","西南","西北","港澳台","北美","欧洲","亚太"];
+var selRegion=null;
+var curCityObj=PRESET.filter(function(c){return c.name==='洛杉矶'})[0],wxToken=0;
 try{var saved=JSON.parse(localStorage.getItem('kangshuai-city')||'null');
 if(saved&&saved.name&&isFinite(saved.lat)&&isFinite(saved.lon))curCityObj=saved;}catch(e){}
 function cityParts(tz){try{var f=new Intl.DateTimeFormat('zh-CN',{timeZone:tz||undefined,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'});
@@ -185,9 +207,16 @@ sel.innerHTML=PRESET.map(function(c,i){return '<option value="'+i+'">'+esc(c.nam
 var idx=PRESET.findIndex(function(c){return c.name===curCityObj.name&&Math.abs(c.lat-curCityObj.lat)<0.01&&Math.abs(c.lon-curCityObj.lon)<0.01});
 if(idx<0){var o=document.createElement('option');o.value='custom';o.textContent=curCityObj.name+(curCityObj.admin?' · '+curCityObj.admin:'');sel.appendChild(o);sel.value='custom'}
 else sel.value=String(idx);
-$('cityChips').innerHTML=PRESET.map(function(c,i){return '<button type="button" class="chip'+(i===idx?' on':'')+'" data-city="'+i+'">'+esc(c.name)+'</button>'}).join('');
-Array.prototype.forEach.call(document.querySelectorAll('[data-city]'),function(b){b.onclick=function(){selectCity(PRESET[+b.dataset.city])}})}
-function selectCity(c){curCityObj=c;try{localStorage.setItem('kangshuai-city',JSON.stringify(c))}catch(e){}
+var COMMON=['洛杉矶','广州','深圳','北京','上海','成都','杭州','香港','台北','新加坡','东京','伦敦','纽约'];
+$('cityChips').innerHTML=PRESET.map(function(c,i){return[c,i]}).filter(function(x){return COMMON.indexOf(x[0].name)>=0}).map(function(x){return '<button type="button" class="chip'+(x[1]===idx?' on':'')+'" data-city="'+x[1]+'">'+esc(x[0].name)+'</button>'}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('[data-city]'),function(b){b.onclick=function(){selectCity(PRESET[+b.dataset.city])}});
+if(!selRegion||REGIONS.indexOf(selRegion)<0)selRegion=(idx>=0&&PRESET[idx].region)?PRESET[idx].region:'华南';
+$('regionChips').innerHTML=REGIONS.map(function(r){return '<button type="button" class="chip'+(r===selRegion?' on':'')+'" data-region="'+r+'" aria-expanded="'+(r===selRegion)+'">'+r+'</button>'}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('[data-region]'),function(b){b.onclick=function(){selRegion=b.dataset.region;syncCityUI()}});
+var rc=PRESET.map(function(c,i){return[c,i]}).filter(function(x){return x[0].region===selRegion});
+$('regionCities').innerHTML='<div class="chips">'+rc.map(function(x){return '<button type="button" class="chip'+(x[1]===idx?' on':'')+'" data-rcity="'+x[1]+'">'+esc(x[0].name)+'</button>'}).join('')+'</div>';
+Array.prototype.forEach.call(document.querySelectorAll('[data-rcity]'),function(b){b.onclick=function(){selectCity(PRESET[+b.dataset.rcity])}})}
+function selectCity(c){curCityObj=c;if(c.region)selRegion=c.region;try{localStorage.setItem('kangshuai-city',JSON.stringify(c))}catch(e){}
 $('cityResults').innerHTML='';syncCityUI();renderZiwu();loadWx()}
 $('city').addEventListener('change',function(){if(this.value!=='custom')selectCity(PRESET[+this.value])});
 var searchTimer=null;
@@ -242,7 +271,32 @@ $('wx').innerHTML='<div class="wxnow"><div class="t">'+Math.round(det.air_temper
 +'<h3 style="margin:16px 0 4px">7 天温度范围</h3><div class="days">'+days+'</div>'
 +'<p class="note">数据来源：MET Norway（Open-Meteo 额度已满时自动切换），打开页面时实时获取。</p>';
 }).catch(function(e){if(token===wxToken)$('wx').innerHTML='<p class="err">实时预报获取失败，请检查网络后刷新，或换一个城市试试。子午流注已按'+esc(name)+'当地时间显示。</p>'})}
+function setLocate(msg,err){var el=$('locateStatus');el.textContent=msg;el.style.color=err?'#ffc46b':'#9fc6c9'}
+function autoLocate(silent){var btn=$('locateBtn');
+if(!navigator.geolocation){if(!silent)setLocate('这个浏览器不支持定位，请按区域或搜索手动选择城市。',1);return}
+btn.disabled=true;btn.textContent='定位中…';if(!silent)setLocate('正在获取你的位置，请在浏览器弹窗中允许定位…');
+navigator.geolocation.getCurrentPosition(function(pos){
+var lat=pos.coords.latitude,lon=pos.coords.longitude;
+setLocate('已获取位置，正在识别城市…');
+var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=zh')
+.then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+.then(function(d){var name=d.city||d.locality||d.principalSubdivision||'我的位置';
+var admin=[d.principalSubdivision,d.countryName].filter(function(x,i,a){return x&&x!==name&&a.indexOf(x)===i}).join(' · ');
+btn.disabled=false;btn.textContent='📍 自动定位';
+selectCity({name:name,lat:lat,lon:lon,tz:tz,admin:admin});
+setLocate('已定位到 '+name+(admin?'（'+admin+'）':'')+'，天气与子午流注已按当地切换。')})
+.catch(function(){btn.disabled=false;btn.textContent='📍 自动定位';
+selectCity({name:'我的位置',lat:lat,lon:lon,tz:tz,admin:lat.toFixed(3)+', '+lon.toFixed(3)});
+setLocate('已定位（城市名识别失败），已按你的经纬度加载当地天气与时辰。')});
+},function(err){btn.disabled=false;btn.textContent='📍 自动定位';
+if(err&&err.code===1)setLocate('定位被拒绝了。可以按区域、常用城市或搜索手动选择；想自动定位的话，在浏览器设置里允许本站位置权限再点一次。',1);
+else if(err&&err.code===3)setLocate('定位超时，请重试，或按区域/搜索手动选择城市。',1);
+else setLocate('定位失败，请按区域或搜索手动选择城市。',1);
+},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
+$('locateBtn').onclick=function(){autoLocate(false)};
 syncCityUI();renderZiwu();loadWx();
+try{if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(function(st){if(st.state==='granted')autoLocate(true)}).catch(function(){})}}catch(e){}
 /* 04 cell */
 function renderCell(){var age=+$('cAge').value,ex=+$('cEx').value,sl=+$('cSl').value,fast=+$('cFast').value,inf=+$('cInf').value;
 function atp(a){return Math.max(28,100-(a-20)*0.8+ex*2.2+(sl-50)*0.12+(12-fast)*1.1-inf*0.14)}
