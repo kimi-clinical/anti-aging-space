@@ -46,6 +46,24 @@ select{background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:1
 #regionChips{margin-top:8px}
 #regionCities{margin-top:8px;padding:10px;background:#04182b;border:1px solid #16465e;border-radius:12px}
 #regionCities .chips{margin-top:0}
+.gpsnet{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px;align-items:start}
+.panel{background:#08233c;border:1px solid #16465e;border-radius:16px;padding:16px}
+.panel h3{margin:0 0 6px;font-size:18px;color:#7ef0c9}
+.gpsmetrics,.netmetrics{grid-template-columns:1fr 1fr}
+.gpsmetrics .metric b,.netmetrics .metric b{font-size:17px;word-break:break-all}
+.gpsbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.gpsbtns button{min-height:48px;padding:10px 18px;border-radius:12px;cursor:pointer;font-weight:700}
+#gpsBtn{border:0;background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f}
+#gpsBtn:disabled{opacity:.55;cursor:wait}
+#trackBtn,#pingBtn{background:#04182b;color:#bfe9e2;border:1px solid #1c5a72}
+#trackBtn.on{background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;border-color:transparent}
+#pingBtn:disabled{opacity:.55;cursor:wait}
+#gpsStatus,#pingResult{font-size:13px;color:#9fc6c9;line-height:1.6;flex:1 1 160px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ee6a8;margin-right:6px}
+.dot.off{background:#ff7a6b}
+.starlink{margin-top:12px;font-size:14px}
+.starlink table{font-size:13px;margin-top:8px}
+@media(max-width:760px){.gpsnet{grid-template-columns:1fr}}
 .wxnow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.wxnow .t{font-size:54px;font-weight:800;color:#fff}
 .hourly{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:12px}.hourly div,.day{background:#08233c;border:1px solid #16465e;border-radius:12px;padding:9px;font-size:13px;line-height:1.6}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
@@ -54,10 +72,10 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 @media(max-width:560px){.hero h1{font-size:28px}section{padding:16px 12px}.grid{grid-template-columns:1fr 1fr}th:nth-child(4),td:nth-child(4){display:none}}
 </style></head><body>
 <header class="hero"><h1>抗衰老<span>空间</span></h1>
-<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气。一个页面，全部可调参数模拟。</p>
+<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气。一个页面，全部可调参数模拟。</p>
 <div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
 <nav>
-<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
+<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#gpsnet">GPS·星链</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
 </nav><main>
 
 <section id="hallmarks"><h2><i>01</i> 十二衰老标志</h2><p class="sub">López-Otín 等《Cell》2023 框架。拖动年龄，看各标志模拟负荷；点任意一张卡看干预杠杆。<span class="badge sim">测试数据（模拟）</span></p>
@@ -79,12 +97,41 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <div class="srow"><input id="citySearch" type="search" placeholder="输入城市名，如：昆明 / Paris" autocomplete="off"><button id="citySearchBtn" type="button">搜索</button></div>
 <div id="cityResults"></div></div>
 </div>
-<div class="locrow"><button id="locateBtn" type="button">📍 自动定位</button><span id="locateStatus">点「自动定位」获取你所在城市，天气、时区与子午流注自动切换。</span></div>
+<div class="locrow"><button id="locateBtn" type="button">📍 GPS自动定位</button><span id="locateStatus">点「GPS自动定位」获取你所在城市，天气、时区与子午流注自动切换；经纬度、海拔、精度等详情见下方 GPS 面板。</span></div>
 <p class="regionlabel">按区域选择城市</p>
 <div class="chips" id="regionChips" aria-label="区域选择"></div>
 <div id="regionCities" aria-label="该区域城市"></div>
 <div class="chips" id="cityChips" aria-label="常用城市"></div>
 <p class="note" style="margin:12px 0 0">自动定位、按区域、常用城市或搜索任选一种，天气与十二时辰立即按当地时区切换；上次选择会被记住。</p>
+</div>
+<div class="gpsnet" id="gpsnet">
+<div class="panel">
+<h3>GPS 定位详情</h3>
+<p class="note" style="margin:0">浏览器定位（GPS / Wi-Fi / 基站融合），需你授权。精度、海拔、速度与方向取决于设备和环境：室内多为粗定位，静止时速度与方向常为空。坐标会发送至城市识别与天气服务，用于显示当地天气。</p>
+<div class="metrics gpsmetrics" id="gpsMetrics">
+<div class="metric"><b>—</b><span>纬度</span></div><div class="metric"><b>—</b><span>经度</span></div>
+<div class="metric"><b>—</b><span>海拔</span></div><div class="metric"><b>—</b><span>海拔精度</span></div>
+<div class="metric"><b>—</b><span>定位精度</span></div><div class="metric"><b>—</b><span>速度</span></div>
+<div class="metric"><b>—</b><span>方向</span></div><div class="metric"><b>—</b><span>定位时间</span></div>
+</div>
+<div class="gpsbtns"><button id="gpsBtn" type="button">获取GPS定位</button><button id="trackBtn" type="button" aria-pressed="false">持续追踪：关</button><span id="gpsStatus">尚未定位。点「获取GPS定位」，或打开持续追踪实时更新。</span></div>
+<p class="note" id="gpsExtra" style="margin:10px 0 0"></p>
+</div>
+<div class="panel">
+<h3>网络状态 · 星链说明</h3>
+<p class="note" style="margin:0">浏览器能检测的网络状态如下；它无法确认你当前用的是不是星链网络。</p>
+<div class="metrics netmetrics" id="netMetrics"></div>
+<div class="gpsbtns"><button id="pingBtn" type="button">测延迟（ping 天气 API）</button><span id="pingResult">点按钮测到天气服务器的往返延迟。</span></div>
+<div class="detail starlink">
+<b>本页没有、也无法直接接入星链。</b>星链（Starlink）是 SpaceX 的卫星上网服务，浏览器没有连接星链卫星的接口。要用星链上网，必须有星链终端（天线 + 路由器）和有效订阅；手机或电脑连上终端的 Wi-Fi（或网线）后，本页的天气等请求会自动走星链网络，页面无需任何设置。覆盖范围与套餐（住宅 / 漫游 / 移动等）以 Starlink 官网的当地可用性查询为准，部分国家和地区未开通民用服务；终端还需要能看到大片天空的位置。
+<table><tr><th>对比</th><th>GPS 定位</th><th>星链上网</th></tr>
+<tr><td>卫星</td><td>导航卫星（GPS、北斗等）</td><td>SpaceX 低轨通信卫星</td></tr>
+<tr><td>方向</td><td>单向接收信号算位置</td><td>双向收发数据联网</td></tr>
+<tr><td>需要什么</td><td>手机/电脑 + 定位权限</td><td>星链终端硬件 + 订阅</td></tr>
+<tr><td>作用</td><td>知道你在哪</td><td>让你能上网传数据</td></tr>
+<tr><td>本页状态</td><td>可获取（见左侧面板）</td><td>无法直接接入；连上星链 Wi-Fi 后自动走该网络</td></tr></table>
+</div>
+</div>
 </div>
 <div id="wx"><p class="note">正在获取实时预报…</p></div>
 <h3 id="ziwuTitle" style="margin:20px 0 8px">子午流注 · 十二时辰</h3><div id="ziwu"></div></section>
@@ -129,7 +176,7 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <div class="ctrl"><label>年份 <output id="yOut"></output><input type="range" id="year" min="2020" max="2035" value="2026"></label></div>
 <div class="metrics" id="wuyunMetrics"></div><div class="detail" id="wuyunDetail"></div></section>
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气数据来自 Open-Meteo，打开页面时实时获取。身体不适请咨询医生。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气数据来自 Open-Meteo，打开页面时实时获取。GPS 定位经你授权后由浏览器获取，坐标用于识别城市与加载当地天气；星链上网需终端硬件与订阅，本页无法直接接入。身体不适请咨询医生。</footer>
 <script>
 var $=function(id){return document.getElementById(id)};
 function bind(id,out,fmt,fn){var e=$(id);function u(){if(out)$(out).textContent=fmt(+e.value);fn&&fn()}e.addEventListener('input',u);u();return e}
@@ -272,29 +319,99 @@ $('wx').innerHTML='<div class="wxnow"><div class="t">'+Math.round(det.air_temper
 +'<p class="note">数据来源：MET Norway（Open-Meteo 额度已满时自动切换），打开页面时实时获取。</p>';
 }).catch(function(e){if(token===wxToken)$('wx').innerHTML='<p class="err">实时预报获取失败，请检查网络后刷新，或换一个城市试试。子午流注已按'+esc(name)+'当地时间显示。</p>'})}
 function setLocate(msg,err){var el=$('locateStatus');el.textContent=msg;el.style.color=err?'#ffc46b':'#9fc6c9'}
-function autoLocate(silent){var btn=$('locateBtn');
-if(!navigator.geolocation){if(!silent)setLocate('这个浏览器不支持定位，请按区域或搜索手动选择城市。',1);return}
-btn.disabled=true;btn.textContent='定位中…';if(!silent)setLocate('正在获取你的位置，请在浏览器弹窗中允许定位…');
-navigator.geolocation.getCurrentPosition(function(pos){
-var lat=pos.coords.latitude,lon=pos.coords.longitude;
-setLocate('已获取位置，正在识别城市…');
-var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+function setGpsStatus(msg,err){var el=$('gpsStatus');el.textContent=msg;el.style.color=err?'#ffc46b':'#9fc6c9'}
+function compass(deg){var dirs=['北','东北','东','东南','南','西南','西','西北'];
+return dirs[Math.round((((deg%360)+360)%360)/45)%8]}
+function renderGPS(pos){var c=pos.coords;
+function num(v,d,u){return v==null||!isFinite(v)?'—':v.toFixed(d)+(u||'')}
+var speedTxt=c.speed==null||!isFinite(c.speed)?'—':(c.speed*3.6).toFixed(1)+' km/h';
+var headTxt=c.heading==null||!isFinite(c.heading)?'—':Math.round(c.heading)+'° '+compass(c.heading);
+var timeTxt=new Date(pos.timestamp).toLocaleString('zh-CN',{hour12:false});
+$('gpsMetrics').innerHTML=metric(num(c.latitude,6,'°'),'纬度')+metric(num(c.longitude,6,'°'),'经度')
++metric(num(c.altitude,0,' m'),'海拔')+metric(c.altitudeAccuracy==null?'—':'±'+Math.round(c.altitudeAccuracy)+' m','海拔精度')
++metric('±'+Math.round(c.accuracy)+' m','定位精度')+metric(speedTxt,'速度')
++metric(headTxt,'方向')+metric(esc(timeTxt),'定位时间');
+$('gpsExtra').innerHTML='<a href="https://www.openstreetmap.org/?mlat='+c.latitude+'&mlon='+c.longitude+'#map=15/'+c.latitude+'/'+c.longitude+'" target="_blank" rel="noopener">在地图上查看这个位置</a>'
++(c.altitude==null?' · 设备未提供海拔':'')+(c.speed==null?' · 静止或设备未提供速度/方向':'');
+setGpsStatus((watchId!=null?'持续追踪中 · ':'')+'已获取定位，精度 ±'+Math.round(c.accuracy)+' 米。')}
+function reverseAndSelect(lat,lon){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=zh')
 .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
 .then(function(d){var name=d.city||d.locality||d.principalSubdivision||'我的位置';
 var admin=[d.principalSubdivision,d.countryName].filter(function(x,i,a){return x&&x!==name&&a.indexOf(x)===i}).join(' · ');
-btn.disabled=false;btn.textContent='📍 自动定位';
 selectCity({name:name,lat:lat,lon:lon,tz:tz,admin:admin});
 setLocate('已定位到 '+name+(admin?'（'+admin+'）':'')+'，天气与子午流注已按当地切换。')})
-.catch(function(){btn.disabled=false;btn.textContent='📍 自动定位';
-selectCity({name:'我的位置',lat:lat,lon:lon,tz:tz,admin:lat.toFixed(3)+', '+lon.toFixed(3)});
-setLocate('已定位（城市名识别失败），已按你的经纬度加载当地天气与时辰。')});
-},function(err){btn.disabled=false;btn.textContent='📍 自动定位';
-if(err&&err.code===1)setLocate('定位被拒绝了。可以按区域、常用城市或搜索手动选择；想自动定位的话，在浏览器设置里允许本站位置权限再点一次。',1);
-else if(err&&err.code===3)setLocate('定位超时，请重试，或按区域/搜索手动选择城市。',1);
-else setLocate('定位失败，请按区域或搜索手动选择城市。',1);
-},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
+.catch(function(){selectCity({name:'我的位置',lat:lat,lon:lon,tz:tz,admin:lat.toFixed(3)+', '+lon.toFixed(3)});
+setLocate('已定位（城市名识别失败），已按你的经纬度加载当地天气与时辰。')})}
+function locateBtns(busy){var a=$('locateBtn'),b=$('gpsBtn');
+a.disabled=busy;b.disabled=busy;a.textContent=busy?'定位中…':'📍 GPS自动定位';b.textContent=busy?'定位中…':'获取GPS定位'}
+function locateErrMsg(err){
+if(err&&err.code===1)return '定位被拒绝了。可以按区域、常用城市或搜索手动选择；想自动定位的话，在浏览器设置里允许本站位置权限再点一次。';
+if(err&&err.code===3)return '定位超时，请到开阔处重试，或按区域/搜索手动选择城市。';
+return '定位失败，请按区域或搜索手动选择城市。'}
+function autoLocate(silent){
+if(!navigator.geolocation){if(!silent){setLocate('这个浏览器不支持定位，请按区域或搜索手动选择城市。',1);setGpsStatus('这个浏览器不支持定位。',1)}return}
+locateBtns(true);if(!silent){setLocate('正在获取 GPS 位置，请在浏览器弹窗中允许定位…');setGpsStatus('正在获取 GPS 位置…')}
+navigator.geolocation.getCurrentPosition(function(pos){
+locateBtns(false);renderGPS(pos);
+setLocate('已获取位置，正在识别城市…');
+reverseAndSelect(pos.coords.latitude,pos.coords.longitude);
+},function(err){locateBtns(false);var m=locateErrMsg(err);setLocate(m,1);setGpsStatus(m,1);
+},{enableHighAccuracy:true,timeout:15000,maximumAge:10000})}
+var watchId=null,trackFirst=false,lastTrackCity=null;
+function haversineKm(lat1,lon1,lat2,lon2){var R=6371,dLa=(lat2-lat1)*Math.PI/180,dLo=(lon2-lon1)*Math.PI/180;
+var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+return 2*R*Math.asin(Math.sqrt(a))}
+function stopTrack(msg){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
+var b=$('trackBtn');b.textContent='持续追踪：关';b.classList.remove('on');b.setAttribute('aria-pressed','false');
+if(msg)setGpsStatus(msg)}
+function toggleTrack(){
+if(watchId!=null){stopTrack('持续追踪已停止。');return}
+if(!navigator.geolocation){setGpsStatus('这个浏览器不支持定位，无法持续追踪。',1);return}
+trackFirst=true;lastTrackCity=null;
+var b=$('trackBtn');b.textContent='持续追踪：开';b.classList.add('on');b.setAttribute('aria-pressed','true');
+setGpsStatus('持续追踪中，移动超过约 5 公里会自动更新城市天气…');
+watchId=navigator.geolocation.watchPosition(function(pos){
+renderGPS(pos);var lat=pos.coords.latitude,lon=pos.coords.longitude;
+if(trackFirst||!lastTrackCity||haversineKm(lastTrackCity[0],lastTrackCity[1],lat,lon)>5){
+trackFirst=false;lastTrackCity=[lat,lon];reverseAndSelect(lat,lon)}
+},function(err){
+if(err&&err.code===1){stopTrack(locateErrMsg(err));setLocate(locateErrMsg(err),1)}
+else setGpsStatus('追踪暂时取不到位置，仍在重试…',1);
+},{enableHighAccuracy:true,timeout:20000,maximumAge:5000})}
 $('locateBtn').onclick=function(){autoLocate(false)};
+$('gpsBtn').onclick=function(){autoLocate(false)};
+$('trackBtn').onclick=toggleTrack;
+/* 网络状态 + 延迟测速（星链需终端硬件，浏览器无法直接接入，见说明卡片） */
+function renderNet(){var on=navigator.onLine;
+var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+var type='浏览器未提供',down='—',rtt='—';
+if(conn){type=(conn.type?conn.type+' · ':'')+(conn.effectiveType?conn.effectiveType.toUpperCase():'未知');
+if(conn.downlink)down=conn.downlink+' Mbps';if(conn.rtt!=null)rtt=conn.rtt+' ms';
+if(conn.saveData)type+=' · 省流量开'}
+$('netMetrics').innerHTML=metric('<span class="dot'+(on?'':' off')+'"></span>'+(on?'在线':'离线'),'网络状态')
++metric(esc(type),'连接类型')+metric(down,'下行估算')+metric(rtt,'浏览器估算延迟')}
+window.addEventListener('online',function(){renderNet();$('pingResult').textContent='网络已恢复在线，可测延迟。'});
+window.addEventListener('offline',function(){renderNet();$('pingResult').textContent='当前离线：天气与城市搜索不可用，GPS 定位仍可尝试（地图/天气需网络）。'});
+try{var conn0=navigator.connection;if(conn0&&conn0.addEventListener)conn0.addEventListener('change',renderNet)}catch(e){}
+var pinging=false;
+function pingTest(){if(pinging)return;
+if(!navigator.onLine){$('pingResult').textContent='当前离线，无法测延迟。';return}
+pinging=true;var btn=$('pingBtn');btn.disabled=true;btn.textContent='测速中…';
+$('pingResult').textContent='正在 ping 天气 API（3 次）…';
+var times=[],i=0;
+function finish(failed){pinging=false;btn.disabled=false;btn.textContent='测延迟（ping 天气 API）';
+if(!times.length){$('pingResult').textContent='测速失败：天气 API 无响应，请检查网络。';return}
+times.sort(function(a,b){return a-b});
+$('pingResult').textContent='延迟中位数 '+times[Math.floor(times.length/2)]+' ms（'+times.join(' / ')+' ms）'
++(failed?'，其中一次失败':'')+'。这是到天气服务器的往返时间，含服务器处理；星链/宽带/移动网络都用同一测法。'}
+function once(){var t0=performance.now();
+fetch('https://api.open-meteo.com/v1/forecast?latitude='+curCityObj.lat+'&longitude='+curCityObj.lon+'&current=temperature_2m&_='+Date.now()+'_'+i,{cache:'no-store'})
+.then(function(r){return r.text()}).then(function(){times.push(Math.round(performance.now()-t0));i++;if(i<3)once();else finish(false)})
+.catch(function(){finish(true)})}
+once()}
+$('pingBtn').onclick=pingTest;
+renderNet();
 syncCityUI();renderZiwu();loadWx();
 try{if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(function(st){if(st.state==='granted')autoLocate(true)}).catch(function(){})}}catch(e){}
 /* 04 cell */
