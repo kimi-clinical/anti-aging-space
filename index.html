@@ -91,7 +91,7 @@ select{background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:1
 #dailyText{white-space:pre-wrap;word-break:break-word;background:#04182b;border:1px solid #16465e;border-radius:14px;padding:14px;font-size:14px;line-height:1.75;color:#d9fff2;font-family:inherit;margin:12px 0 0}
 @media(max-width:760px){.gpsnet{grid-template-columns:1fr}}
 @media(max-width:560px){.checkitem .when{flex-basis:70px}.checkitem{gap:9px;padding:11px}}
-#satMap,#amapBox{height:360px;border-radius:14px;overflow:hidden;border:1px solid #16465e;background:#04182b;margin-top:10px;z-index:0}
+#satMap,#amapBox,#tencentBox,#baiduBox{height:360px;border-radius:14px;overflow:hidden;border:1px solid #16465e;background:#04182b;margin-top:10px;z-index:0}
 .leaflet-container{font:inherit}
 .flightrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 0;border-bottom:1px solid #12384a;font-size:14px;line-height:1.6}
 .flightrow b{color:#7ef0c9;font-size:15px}.flightrow span{color:#9fc6c9}
@@ -111,6 +111,7 @@ select{background:#08233c;color:#e6f4f1;border:1px solid #1c5a72;border-radius:1
 footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-width:1080px;margin:auto}
 @media(max-width:560px){.hero h1{font-size:28px}section{padding:16px 12px}.grid{grid-template-columns:1fr 1fr}th:nth-child(4),td:nth-child(4){display:none}}
 
+.unicanvas{height:340px}.unigrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.unigrid{grid-template-columns:1fr}.unicanvas{height:270px}}
 #musicFab{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:56px;height:56px;border-radius:50%;border:1px solid #2ee6a888;background:linear-gradient(145deg,#07332f,#08233c);color:#7ef0c9;font-size:24px;cursor:pointer;box-shadow:0 6px 22px #000a}
 #musicFab.playing{background:linear-gradient(145deg,#18c8d8,#2ee6a8);color:#03251f}
 #musicPanel{position:fixed;right:14px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:min(320px,calc(100vw - 28px));max-height:calc(100vh - 110px);overflow-y:auto;background:#071d33f2;border:1px solid #1c5a72;border-radius:16px;padding:14px;box-shadow:0 10px 30px #000c}
@@ -124,10 +125,10 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 #musicVol{width:100%;accent-color:#2ee6a8}
 </style></head><body>
 <header class="hero"><h1>抗衰老<span>空间</span></h1>
-<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气。一个页面，全部可调参数模拟。</p>
+<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气 · 宇宙运行变化。一个页面，全部可调参数模拟。</p>
 <div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
 <nav>
-<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·卫星航班</a><a href="#gpsnet">GPS·网络</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
+<a href="#hallmarks">十二标志</a><a href="#circadian">24小时节律</a><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·卫星航班</a><a href="#universe">宇宙运行</a><a href="#gpsnet">GPS·网络</a><a href="#cell">细胞线粒体</a><a href="#gene">基因模拟</a><a href="#sleep">睡眠神经</a><a href="#livable">全球宜居</a><a href="#wuyun">五运六气</a>
 </nav><main>
 
 <section id="hallmarks"><h2><i>01</i> 十二衰老标志</h2><p class="sub">López-Otín 等《Cell》2023 框架。拖动年龄，看各标志模拟负荷；点任意一张卡看干预杠杆。<span class="badge sim">测试数据（模拟）</span></p>
@@ -201,7 +202,7 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <pre id="dailyText" hidden></pre>
 </section>
 
-<section id="magsat"><h2><i>实时</i> 磁场变化 · 卫星图 · 航空飞行 · 动态轨迹</h2><p class="sub">地磁 Kp 与太阳风来自 NOAA SWPC 公开接口，附近航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图可切换高德 / 卫星（Esri）/ OSM，均为打开页面时实时获取（免 key）。GPS 轨迹、航班航迹、Kp 曲线与天气按下方间隔自动刷新；各数据源本身有数分钟到数十分钟延迟，下方逐项标注。</p>
+<section id="magsat"><h2><i>实时</i> 磁场变化 · 卫星图 · 航空飞行 · 动态轨迹</h2><p class="sub">地磁 Kp 与太阳风来自 NOAA SWPC 公开接口，附近航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图可切换高德 / 腾讯（微信地图同源）/ 百度 / 卫星（Esri）/ OSM，瓦片均为打开页面时实时获取（免 key）。GPS 轨迹、航班航迹、Kp 曲线与天气按下方间隔自动刷新；各数据源本身有数分钟到数十分钟延迟，下方逐项标注。</p>
 <div class="rtbtns"><label style="font-size:14px;color:#bfe9e2">自动刷新间隔
 <select id="refreshSel" aria-label="自动刷新间隔"><option value="0">关</option><option value="30">30 秒</option><option value="60" selected>1 分钟</option><option value="300">5 分钟</option></select></label>
 <span class="note" id="refreshStatus">自动刷新开：Kp 曲线、附近航班与天气定时更新（航班数据源有免费额度限制，最快 30 秒一次）。</span></div>
@@ -215,14 +216,18 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 部分观察性研究报道地磁活动较强时，人群睡眠质量、心率变异性或情绪评分有小幅关联，但效应量小、结果不一致，且多为相关性研究，无法证明因果；也有研究未发现明确影响。日常地磁变化（Kp 0–4）对绝大多数人没有可感知的健康影响，Kp≥5 的地磁暴主要影响电网、卫星与极光，指南针读数也会偏移。本页据此只给作息层面的保守提示，不把失眠或情绪问题归因于磁场；持续睡不好请就医评估。</div>
 <div class="rtbtns"><button id="magRefreshBtn" type="button">立即刷新磁场数据</button><span class="note" id="magStatus">数据源：NOAA Space Weather Prediction Center（services.swpc.noaa.gov）。Kp 为 3 小时均值，发布延迟约数分钟至数十分钟；太阳风为 L1 点实时监测，传到地球约需 30–60 分钟。</span></div>
 
-<h3 style="margin:22px 0 4px">地图 · 定位点视图 <span class="badge">高德地图 / Esri 卫星 / OSM 可切换</span></h3>
-<p class="note" style="margin:0">地图中心跟随当前城市 / GPS 定位点，可缩放拖动。国内用高德更顺畅（已做 WGS-84→GCJ-02 坐标纠偏，标记与航迹不会偏移）；卫星影像为存档拼接图（数月至数年前的拍摄），不是实时画面。无 key 也能用高德瓦片与下方跳转链接。</p>
-<div class="rtbtns"><button id="mapAmapBtn" type="button">高德地图</button><button id="mapSatBtn" type="button" class="on">卫星图</button><button id="mapOsmBtn" type="button">OSM 街道</button>
+<h3 style="margin:22px 0 4px">地图 · 定位点视图 <span class="badge">高德 / 腾讯（微信）/ 百度 / Esri 卫星 / OSM 可切换</span></h3>
+<p class="note" style="margin:0">地图中心跟随当前城市 / GPS 定位点，可缩放拖动。国内用高德、腾讯（微信地图同源）更顺畅（已做 WGS-84→GCJ-02 坐标纠偏，标记与航迹不会偏移）；百度为 BD-09 坐标，无 AK 时瓦片近似对齐（标记可能有小幅偏差），填入百度 AK 后为完整百度地图；卫星影像为存档拼接图（数月至数年前的拍摄），不是实时画面。无 key 也能用各家瓦片与下方跳转链接；在微信内打开本页时默认切到腾讯地图。</p>
+<div class="rtbtns"><button id="mapAmapBtn" type="button">高德地图</button><button id="mapTencentBtn" type="button">腾讯地图（微信）</button><button id="mapBaiduBtn" type="button">百度地图</button><button id="mapSatBtn" type="button" class="on">卫星图</button><button id="mapOsmBtn" type="button">OSM 街道</button>
 <button id="centerBtn" type="button">回到定位点</button>
-<a id="amapOpenLink" href="https://uri.amap.com/marker?position=-118.2437,34.0522&amp;name=%E6%B4%9B%E6%9D%89%E7%9F%B6&amp;coordinate=wgs84&amp;callnative=0" target="_blank" rel="noopener" style="font-weight:700">在高德地图打开定位点 ↗</a>
+<a id="amapOpenLink" href="https://uri.amap.com/marker?position=-118.2437,34.0522&amp;name=%E6%B4%9B%E6%9D%89%E7%9F%B6&amp;coordinate=wgs84&amp;callnative=0" target="_blank" rel="noopener" style="font-weight:700">在高德打开 ↗</a>
+<a id="tencentOpenLink" href="https://apis.map.qq.com/uri/v1/marker?marker=coord:34.0522,-118.2437;title:%E6%B4%9B%E6%9D%89%E7%9F%B6;addr:%E6%B4%9B%E6%9D%89%E7%9F%B6&amp;referer=kangshuai-space" target="_blank" rel="noopener" style="font-weight:700">在腾讯地图（微信）打开 ↗</a>
+<a id="baiduOpenLink" href="https://api.map.baidu.com/marker?location=34.0522,-118.2437&amp;title=%E6%B4%9B%E6%9D%89%E7%9F%B6&amp;content=%E5%AE%9A%E4%BD%8D%E7%82%B9&amp;output=html&amp;src=webapp.kangshuai.space" target="_blank" rel="noopener" style="font-weight:700">在百度地图打开 ↗</a>
 <span class="note" id="satStatus"></span></div>
 <div id="satMap"></div>
 <div id="amapBox" hidden></div>
+<div id="tencentBox" hidden></div>
+<div id="baiduBox" hidden></div>
 <details class="amapbox"><summary>高德地图 JS API（填入自己的 key 后启用完整高德地图）</summary>
 <p class="note" style="margin:8px 0 0">完整高德 JS API 需要你自己的 key：在高德开放平台（lbs.amap.com）注册 → 创建应用 → 添加「Web端(JS API)」key，并把本页域名加入白名单；新版 key 还需配套「安全密钥」。填入后保存在本机浏览器（localStorage），不上传；启用后上方地图切换为高德 JS API 完整地图（标准/卫星图层、定位标记、航班与轨迹同步显示），点「OSM 街道」可切回原地图。不填 key 时，上方「高德地图」按钮使用高德瓦片，同样可看定位点、航班与轨迹。</p>
 <div class="amapkey"><input id="amapKeyInput" type="text" placeholder="高德 JS API key" autocomplete="off" aria-label="高德 JS API key">
@@ -230,6 +235,18 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <button id="amapKeySaveBtn" type="button" class="primary">保存并启用</button>
 <button id="amapKeyClearBtn" type="button">清除 key</button></div>
 <p class="note" id="amapKeyStatus" style="margin:8px 0 0"></p></details>
+<details class="amapbox"><summary>腾讯地图 JS API（微信地图同源，填入自己的 key 后启用完整腾讯地图）</summary>
+<p class="note" style="margin:8px 0 0">完整腾讯地图 JS API 需要你自己的 key：在腾讯位置服务（lbs.qq.com）注册 → 控制台创建应用 → 添加 key（勾选 WebServiceAPI / JavaScript API GL 等产品），并按提示配置域名白名单。填入后保存在本机浏览器（localStorage），不上传；启用后点「腾讯地图（微信）」即切换为腾讯 JS API 完整地图（定位标记、航班与轨迹同步显示），点其他地图源可切回。不填 key 时，上方「腾讯地图（微信）」按钮使用腾讯瓦片，同样可看定位点、航班与轨迹；在微信内打开本页默认使用腾讯地图，跳转链接在微信内同窗口打开，便于返回。</p>
+<div class="amapkey"><input id="tencentKeyInput" type="text" placeholder="腾讯地图 JS API key" autocomplete="off" aria-label="腾讯地图 JS API key">
+<button id="tencentKeySaveBtn" type="button" class="primary">保存并启用</button>
+<button id="tencentKeyClearBtn" type="button">清除 key</button></div>
+<p class="note" id="tencentKeyStatus" style="margin:8px 0 0"></p></details>
+<details class="amapbox"><summary>百度地图 JS API（填入自己的 AK 后启用完整百度地图）</summary>
+<p class="note" style="margin:8px 0 0">完整百度地图 JS API 需要你自己的 AK：在百度地图开放平台（lbsyun.baidu.com）注册 → 控制台创建应用（浏览器端）→ 获取 AK，并配置 Referer 白名单（填本页域名）。填入后保存在本机浏览器（localStorage），不上传；启用后点「百度地图」即切换为百度 JS API 完整地图（BD-09 坐标，定位标记、航班与轨迹同步显示），点其他地图源可切回。不填 AK 时，上方「百度地图」按钮使用百度瓦片近似对齐显示，精确定位可用「在百度地图打开」跳转链接。</p>
+<div class="amapkey"><input id="baiduKeyInput" type="text" placeholder="百度地图 JS API AK" autocomplete="off" aria-label="百度地图 JS API AK">
+<button id="baiduKeySaveBtn" type="button" class="primary">保存并启用</button>
+<button id="baiduKeyClearBtn" type="button">清除 AK</button></div>
+<p class="note" id="baiduKeyStatus" style="margin:8px 0 0"></p></details>
 
 <h3 style="margin:22px 0 4px">附近航班 · 航迹 <span class="badge">真实数据 · ADS-B 多数据源自动切换</span></h3>
 <div class="rtbtns"><label style="font-size:14px;color:#bfe9e2">搜索半径
@@ -243,6 +260,35 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <p class="note" style="margin:0">在上方 GPS 面板打开「持续追踪」后，移动路径会实时画在街道地图与卫星图上（青色线），下方统计距离与速度。轨迹只在本页内存中，刷新页面即清空，不上传、不保存。</p>
 <div class="metrics" id="trackMetrics"></div>
 <div class="rtbtns"><button id="clearTrackBtn" type="button">清除轨迹</button><span class="note" id="trackStatus">暂无轨迹。打开持续追踪并移动后开始记录（移动超过约 10 米记一个点）。</span></div>
+</section>
+
+
+<section id="universe"><h2><i>宇宙</i> 宇宙运行变化 · 天人相应</h2><p class="sub">太阳活动为 NOAA SWPC 实时观测（太阳黑子数、耀斑等级、F10.7 射电流量）；月相按朔望月周期推算；行星轨道、地球公转与银河尺度为示意动画（轨道半径与星体大小非真实比例，行星位置为平均黄经近似）。最后结合节气、五运六气与子午流注给天人相应提示（传统理论参考，非医疗建议）。<span class="badge">太阳活动为真实数据</span> <span class="badge sim">动画为模拟（测试数据）</span></p>
+<h3 style="margin:18px 0 4px">太阳活动 <span class="badge">真实数据 · NOAA SWPC</span></h3>
+<div class="metrics" id="solarMetrics"><div class="metric"><b>—</b><span>正在获取太阳黑子数与耀斑等级…</span></div></div>
+<canvas id="ssnCanvas" width="900" height="300"></canvas>
+<p class="note" id="solarNote" style="margin:8px 0 0">绿线为近 90 天太阳黑子数（SWPC 每日观测）。耀斑等级 A&lt;B&lt;C&lt;M&lt;X，每升一级能量约 10 倍；日常 B/C 级对地面生活无感知影响，强耀斑（M/X）主要影响电离层通信与极光，配合上方地磁 Kp 一起看。</p>
+<div class="rtbtns"><button id="solarRefreshBtn" type="button">立即刷新太阳活动</button><span class="note" id="solarStatus">数据源：NOAA Space Weather Prediction Center（services.swpc.noaa.gov），黑子数每日更新，耀斑为 GOES 卫星近实时监测，每 10 分钟自动刷新。</span></div>
+<div class="unigrid">
+<div><h3 style="margin:18px 0 4px">月相 · 月龄 <span class="badge sim">天文推算</span></h3>
+<canvas id="moonCanvas" class="unicanvas" width="700" height="560"></canvas>
+<div class="metrics" id="moonMetrics"></div></div>
+<div><h3 style="margin:18px 0 4px">地球公转 · 自转与季节 <span class="badge sim">模拟动画（测试数据）</span></h3>
+<canvas id="earthCanvas" class="unicanvas" width="700" height="560"></canvas>
+<div class="metrics" id="earthMetrics"></div></div>
+</div>
+<h3 style="margin:22px 0 4px">太阳系行星运行 <span class="badge sim">模拟动画（测试数据）</span></h3>
+<div class="rtbtns"><button id="uniPlayBtn" type="button" class="on">⏸ 暂停动画</button>
+<label style="font-size:14px;color:#bfe9e2">运行速度 <output id="uniSpeedOut" style="color:#2ee6a8;font-weight:700"></output>
+<input type="range" id="uniSpeed" min="0" max="100" value="45" style="width:170px;vertical-align:middle" aria-label="宇宙动画速度"></label>
+<span class="note" id="uniSimDate"></span></div>
+<canvas id="planetCanvas" class="unicanvas" width="900" height="620"></canvas>
+<p class="note" style="margin:8px 0 0">八大行星按各自公转周期运行（水星 88 天 → 海王星约 165 年），初始位置为当前平均黄经近似；轨道半径为对数压缩、星体大小放大，仅示意运行关系。拖动速度可从「一天一秒」加速到「一年数秒」，看内行星绕圈、外行星缓行。</p>
+<h3 style="margin:22px 0 4px">银河 · 宇宙尺度 <span class="badge sim">模拟动画（测试数据）</span></h3>
+<canvas id="galaxyCanvas" class="unicanvas" width="900" height="560"></canvas>
+<div class="metrics" id="scaleMetrics"></div>
+<p class="note" style="margin:8px 0 0">示意银河系旋臂结构（太阳位于猎户臂，距银心约 2.6 万光年，绕银心一周约 2.3 亿年）；动画旋转速度为示意，真实银河旋转慢到一生看不出位移。尺度阶梯：地月距离约 38 万公里 → 日地 1 天文单位（1.5 亿公里）→ 太阳系（海王星轨道直径约 90 亿公里）→ 最近恒星比邻星 4.24 光年 → 银河系直径约 10 万光年 → 可观测宇宙直径约 930 亿光年。</p>
+<div class="detail" id="uniTip" style="margin-top:12px">天人相应提示生成中…</div>
 </section>
 
 <section id="cell"><h2><i>04</i> 细胞 · 线粒体模拟</h2><p class="sub">锚定文献斜率（ATP 约每十年 −8%、端粒约 −24 bp/年）的示意模型，干预系数为示意值。<span class="badge sim">测试数据（模拟）</span></p>
@@ -306,7 +352,7 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 <p class="note" id="musicStatus" style="margin:8px 0 0">未播放。选好曲目后点「播放」。</p>
 </div>
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / Esri 卫星 / OSM，均为打开页面时实时获取，各源延迟见模块内标注。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -880,9 +926,10 @@ $('magStatus').textContent='磁场数据已更新 '+new Date().toLocaleTimeStrin
 }).catch(function(e){magLoading=false;
 $('magStatus').innerHTML='<span class="err">NOAA 磁场数据获取失败（'+esc(e.message)+'），请检查网络后点「立即刷新」重试；下方仅显示模拟曲线与当地磁偏角估算。</span>';
 renderMag()})}
-/* 地图：高德瓦片 / Esri 卫星 / OSM + 高德 JS API（用户 key） */
-var satMap=null,satLayer=null,streetLayer=null,amapTileLayer=null,satMarker=null,lastGPS=null,satOnGPS=false;
-var mapSource='sat';try{var ms0=localStorage.getItem('kangshuai-mapsource');if(['amap','sat','osm'].indexOf(ms0)>=0)mapSource=ms0}catch(e){}
+/* 地图：高德 / 腾讯（微信）/ 百度瓦片 + Esri 卫星 / OSM + 各家 JS API（用户 key） */
+var satMap=null,satLayer=null,streetLayer=null,amapTileLayer=null,tencentTileLayer=null,baiduTileLayer=null,satMarker=null,lastGPS=null,satOnGPS=false;
+var inWeChat=/MicroMessenger/i.test(navigator.userAgent);
+var mapSource=inWeChat?'tencent':'sat';try{var ms0=localStorage.getItem('kangshuai-mapsource');if(['amap','tencent','baidu','sat','osm'].indexOf(ms0)>=0)mapSource=ms0}catch(e){}
 var lastCenter={lat:curCityObj.lat,lon:curCityObj.lon,zoom:11,label:curCityObj.name};
 function outOfChina(lat,lon){return lon<72.004||lon>137.8347||lat<0.8293||lat>55.8271}
 function wgs2gcj(lat,lon){if(outOfChina(lat,lon))return[lat,lon];
@@ -900,10 +947,47 @@ var sqrtMagic=Math.sqrt(magic);
 dLat=(dLat*180)/((a*(1-ee))/(magic*sqrtMagic)*Math.PI);
 dLon=(dLon*180)/(a/sqrtMagic*Math.cos(radLat)*Math.PI);
 return[lat+dLat,lon+dLon]}
-function dispPt(lat,lon){return mapSource==='amap'&&!amapJsActive?wgs2gcj(lat,lon):[lat,lon]}
-function updateAmapLink(){var a=$('amapOpenLink');if(!a)return;
-a.href='https://uri.amap.com/marker?position='+lastCenter.lon+','+lastCenter.lat
-+'&name='+encodeURIComponent(lastCenter.label||'定位点')+'&coordinate=wgs84&callnative=0'}
+function gcj2bd(lat,lon){var x=lon,y=lat,z=Math.sqrt(x*x+y*y)+0.00002*Math.sin(y*Math.PI*3000/180);
+var th=Math.atan2(y,x)+0.000003*Math.cos(x*Math.PI*3000/180);
+return[z*Math.sin(th)+0.006,z*Math.cos(th)+0.0065]}
+function dispPt(lat,lon){if(mapSource==='baidu'&&!outOfChina(lat,lon)){var g=wgs2gcj(lat,lon);return gcj2bd(g[0],g[1])}
+return(mapSource==='amap'||mapSource==='tencent')?wgs2gcj(lat,lon):[lat,lon]}
+function updateAmapLink(){var label=encodeURIComponent(lastCenter.label||'定位点');
+var a=$('amapOpenLink');if(a)a.href='https://uri.amap.com/marker?position='+lastCenter.lon+','+lastCenter.lat
++'&name='+label+'&coordinate=wgs84&callnative=0';
+var g=wgs2gcj(lastCenter.lat,lastCenter.lon);
+var t=$('tencentOpenLink');if(t){t.href='https://apis.map.qq.com/uri/v1/marker?marker=coord:'+g[0].toFixed(6)+','+g[1].toFixed(6)
++';title:'+label+';addr:'+label+'&referer=kangshuai-space';
+if(inWeChat)t.removeAttribute('target')}
+var bd=outOfChina(lastCenter.lat,lastCenter.lon)?[lastCenter.lat,lastCenter.lon]:gcj2bd(g[0],g[1]);
+var b=$('baiduOpenLink');if(b)b.href='https://api.map.baidu.com/marker?location='+bd[0].toFixed(6)+','+bd[1].toFixed(6)
++'&title='+label+'&content='+label+'&output=html&src=webapp.kangshuai.space'}
+/* 百度瓦片：BD-09 墨卡托网格与 Leaflet 网格不同，用画布把百度瓦片拼接到 Leaflet 瓦片上（近似对齐） */
+function baiduMC(lat,lon){var a=6378206,b=6356584.314245179,e=Math.sqrt(1-(b*b)/(a*a));
+var phi=clamp(lat,-80,80)*Math.PI/180,sn=Math.sin(phi);
+return[a*lon*Math.PI/180,a*(Math.log(Math.tan(Math.PI/4+phi/2))+(e/2)*Math.log((1-e*sn)/(1+e*sn)))]}
+function makeBaiduLayer(){var layer=L.gridLayer({maxZoom:18,attribution:'© 百度地图'});
+layer.createTile=function(coords,done){var tile=document.createElement('canvas');tile.width=tile.height=256;
+var ctx=tile.getContext('2d');ctx.fillStyle='#eef3ee';ctx.fillRect(0,0,256,256);
+try{var nw=satMap.unproject(coords.scaleBy(256),coords.z);
+var se=satMap.unproject(coords.scaleBy(256).add([256,256]),coords.z);
+var mcNW=baiduMC(nw.lat,nw.lng),mcSE=baiduMC(se.lat,se.lng);
+var S=256*Math.pow(2,18-coords.z);
+var bx0=Math.floor(mcNW[0]/S),bx1=Math.floor(mcSE[0]/S);
+var by0=Math.floor(mcSE[1]/S),by1=Math.floor(mcNW[1]/S);
+var pending=0,finished=false;
+function fin(){if(!finished&&pending<=0){finished=true;done(null,tile)}}
+for(var bx=bx0;bx<=bx1;bx++)for(var by=by0;by<=by1;by++)(function(bx,by){pending++;
+var img=new Image();
+img.onload=function(){ctx.drawImage(img,(bx*S-mcNW[0])/(mcSE[0]-mcNW[0])*256,
+(mcNW[1]-(by+1)*S)/(mcNW[1]-mcSE[1])*256,S/(mcSE[0]-mcNW[0])*256+1,S/(mcNW[1]-mcSE[1])*256+1);
+pending--;fin()};
+img.onerror=function(){pending--;fin()};
+img.src='https://maponline'+(Math.abs(bx+by)%4)+'.bdimg.com/tile/?qt=vtile&x='+(bx<0?'M'+(-bx):bx)
++'&y='+(by<0?'M'+(-by):by)+'&z='+coords.z+'&styles=pl&scaler=1&udt=20251201&from=jsapi3_0'})(bx,by);
+if(!pending)fin();setTimeout(fin,9000);
+}catch(e){done(null,tile)}
+return tile};return layer}
 function initSatMap(){if(satMap||!window.L)return;
 try{satMap=L.map('satMap',{scrollWheelZoom:false}).setView(dispPt(lastCenter.lat,lastCenter.lon),lastCenter.zoom||11);
 satLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -911,29 +995,48 @@ satLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World
 streetLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
 amapTileLayer=L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
 {subdomains:['1','2','3','4'],maxZoom:18,attribution:'© 高德地图'});
+tencentTileLayer=L.tileLayer('https://rt{s}.map.gtimg.com/tile?z={z}&x={x}&y={y}&styleid=1&scene=0',
+{subdomains:['0','1','2','3'],tms:true,maxZoom:18,attribution:'© 腾讯地图'});
+baiduTileLayer=makeBaiduLayer();
 applyBaseLayer();
 satMarker=L.marker(dispPt(lastCenter.lat,lastCenter.lon)).addTo(satMap).bindPopup(esc(lastCenter.label||''));
 drawTrackLines();drawFlightMarkers();
 setTimeout(function(){satMap.invalidateSize()},80);
-}catch(e){$('satStatus').textContent='地图组件加载失败，请检查网络后刷新；也可用「在高德地图打开定位点」查看。'}}
-function applyBaseLayer(){if(!satMap)return;
-[satLayer,streetLayer,amapTileLayer].forEach(function(l){if(l&&satMap.hasLayer(l))satMap.removeLayer(l)});
-(mapSource==='amap'?amapTileLayer:mapSource==='osm'?streetLayer:satLayer).addTo(satMap);
+}catch(e){$('satStatus').textContent='地图组件加载失败，请检查网络后刷新；也可用上方「在高德 / 腾讯 / 百度打开」跳转链接查看。'}}
+function applyBaseLayer(){
 $('mapAmapBtn').classList.toggle('on',mapSource==='amap');
+$('mapTencentBtn').classList.toggle('on',mapSource==='tencent');
+$('mapBaiduBtn').classList.toggle('on',mapSource==='baidu');
 $('mapSatBtn').classList.toggle('on',mapSource==='sat');
 $('mapOsmBtn').classList.toggle('on',mapSource==='osm');
-$('satStatus').textContent=(amapJsActive?'高德 JS API 完整地图已启用。':
+$('satStatus').textContent=(tencentJsActive?'腾讯地图 JS API 完整地图已启用（微信地图同源）。':
+baiduJsActive?'百度地图 JS API 完整地图已启用。':
+amapJsActive?'高德 JS API 完整地图已启用。':
 mapSource==='amap'?'底图：高德地图瓦片（免 key，已做坐标纠偏）。':
+mapSource==='tencent'?'底图：腾讯地图瓦片（微信地图同源，免 key，已做坐标纠偏）。':
+mapSource==='baidu'?'底图：百度地图瓦片（BD-09，免 AK 近似对齐；填 AK 后为完整百度地图）。':
 mapSource==='osm'?'底图：OpenStreetMap 街道图。':'底图：Esri World Imagery 卫星图（存档影像，非实时）。')
-+'中心：'+(lastCenter.label||'')+'。'}
++'中心：'+(lastCenter.label||'')+'。'+(inWeChat?'已检测到微信内打开，默认腾讯地图，跳转链接同窗口打开便于返回。':'');
+if(!satMap)return;
+[satLayer,streetLayer,amapTileLayer,tencentTileLayer,baiduTileLayer].forEach(function(l){if(l&&satMap.hasLayer(l))satMap.removeLayer(l)});
+(mapSource==='amap'?amapTileLayer:mapSource==='tencent'?tencentTileLayer:mapSource==='baidu'?baiduTileLayer:
+mapSource==='osm'?streetLayer:satLayer).addTo(satMap)}
 function setMapSource(src){mapSource=src;try{localStorage.setItem('kangshuai-mapsource',src)}catch(e){}
-if(src==='osm'){deactivateAmapJs()}
-else if(amapKeySaved()){activateAmapJs();applyBaseLayer();syncAmapJs();return}
+if(src==='tencent'){deactivateAmapJs();deactivateBaiduJs();
+if(tencentKeySaved()){activateTencentJs();applyBaseLayer();return}}
+else if(src==='baidu'){deactivateAmapJs();deactivateTencentJs();
+if(baiduKeySaved()){activateBaiduJs();applyBaseLayer();return}}
+else if(src==='osm'){deactivateAmapJs();deactivateTencentJs();deactivateBaiduJs()}
+else{deactivateTencentJs();deactivateBaiduJs();
+if(amapKeySaved()){activateAmapJs();applyBaseLayer();syncAmapJs();return}}
 initSatMap();applyBaseLayer();
-if(satMap){satMap.setView(dispPt(lastCenter.lat,lastCenter.lon),satMap.getZoom());
+if(satMap){var z=satMap.getZoom();if(src!=='osm'&&z>18)z=18;
+satMap.setView(dispPt(lastCenter.lat,lastCenter.lon),z);
 if(satMarker)satMarker.setLatLng(dispPt(lastCenter.lat,lastCenter.lon))}
 drawFlightMarkers();drawTrackLines()}
 function centerSat(lat,lon,zoom,label){lastCenter={lat:lat,lon:lon,zoom:zoom||13,label:label||''};updateAmapLink();
+if(tencentJsActive){syncTencentJs();applyBaseLayer();return}
+if(baiduJsActive){syncBaiduJs();applyBaseLayer();return}
 if(amapJsActive){syncAmapJs();applyBaseLayer();return}
 initSatMap();if(!satMap)return;
 satMap.setView(dispPt(lat,lon),zoom||13);
@@ -942,7 +1045,8 @@ applyBaseLayer()}
 function onGpsForRealTime(lat,lon,acc){lastGPS={lat:lat,lon:lon,acc:acc};
 if(!satOnGPS){satOnGPS=true;centerSat(lat,lon,15,'GPS 定位点（精度 ±'+Math.round(acc||0)+' 米）')}
 else{lastCenter={lat:lat,lon:lon,zoom:lastCenter.zoom,label:'GPS 定位点'};updateAmapLink();
-if(amapJsActive)syncAmapJs();else if(satMarker)satMarker.setLatLng(dispPt(lat,lon))}}
+if(tencentJsActive)syncTencentJs();else if(baiduJsActive)syncBaiduJs();
+else if(amapJsActive)syncAmapJs();else if(satMarker)satMarker.setLatLng(dispPt(lat,lon))}}
 function onCityForRealTime(){satOnGPS=false;centerSat(curCityObj.lat,curCityObj.lon,11,curCityObj.name);
 renderMag();if(flightQueried)queryFlights()}
 /* 高德 JS API（用户自备 key，本地保存） */
@@ -963,7 +1067,7 @@ sc.onerror=function(){amapJsLoading=false;
 $('amapKeyStatus').innerHTML='<span class="err">高德 JS API 脚本加载失败（网络或 key 问题）。已回退到瓦片地图，航班与轨迹不受影响。</span>'};
 document.head.appendChild(sc)}
 function showAmapJs(){try{
-$('satMap').hidden=true;$('amapBox').hidden=false;amapJsActive=true;
+$('satMap').hidden=true;$('tencentBox').hidden=true;$('baiduBox').hidden=true;$('amapBox').hidden=false;amapJsActive=true;
 if(!amapJsMap){var c=wgs2gcj(lastCenter.lat,lastCenter.lon);
 amapJsMap=new AMap.Map('amapBox',{zoom:lastCenter.zoom||11,center:[c[1],c[0]]});
 amapJsSat=new AMap.TileLayer.Satellite();amapJsRoad=new AMap.TileLayer.RoadNet()}
@@ -992,6 +1096,92 @@ if(amapJsTrack){amapJsMap.remove(amapJsTrack);amapJsTrack=null}
 if(typeof trackPts!=='undefined'&&trackPts.length>1){
 amapJsTrack=new AMap.Polyline({path:trackPts.map(function(pt){var g=wgs2gcj(pt[0],pt[1]);return[g[1],g[0]]}),
 strokeColor:'#18c8d8',strokeWeight:4,strokeOpacity:.9,map:amapJsMap})}}
+/* 腾讯地图 JS API GL（微信地图同源，用户自备 key，本地保存） */
+var tencentJsActive=false,tencentJsMap=null,tencentJsMarker=null,tencentJsFlights=null,tencentJsTrack=null,tencentJsLoading=false;
+function tencentKeySaved(){try{return localStorage.getItem('kangshuai-tencent-key')||''}catch(e){return''}}
+function activateTencentJs(){if(tencentJsActive){syncTencentJs();return}
+var key=tencentKeySaved();if(!key||tencentJsLoading)return;
+if(window.TMap){showTencentJs();return}
+tencentJsLoading=true;$('tencentKeyStatus').textContent='正在加载腾讯地图 JS API…';
+var sc=document.createElement('script');
+sc.src='https://map.qq.com/api/gljs?v=1.exp&key='+encodeURIComponent(key);
+sc.onload=function(){tencentJsLoading=false;
+if(window.TMap)showTencentJs();
+else $('tencentKeyStatus').innerHTML='<span class="err">腾讯地图 JS API 加载失败：请检查 key 与域名白名单。已回退到腾讯瓦片地图。</span>'};
+sc.onerror=function(){tencentJsLoading=false;
+$('tencentKeyStatus').innerHTML='<span class="err">腾讯地图 JS API 脚本加载失败（网络或 key 问题）。已回退到腾讯瓦片地图，航班与轨迹不受影响。</span>'};
+document.head.appendChild(sc)}
+function showTencentJs(){try{
+$('satMap').hidden=true;$('amapBox').hidden=true;$('baiduBox').hidden=true;$('tencentBox').hidden=false;
+tencentJsActive=true;
+if(!tencentJsMap){var c=wgs2gcj(lastCenter.lat,lastCenter.lon);
+tencentJsMap=new TMap.Map('tencentBox',{center:new TMap.LatLng(c[0],c[1]),zoom:lastCenter.zoom||11,viewMode:'2D'})}
+syncTencentJs();applyBaseLayer();
+$('tencentKeyStatus').textContent='腾讯地图 JS API 已启用（key 只保存在本机浏览器）。点其他地图源可切回瓦片地图。';
+}catch(e){tencentJsActive=false;$('tencentBox').hidden=true;$('satMap').hidden=false;
+$('tencentKeyStatus').innerHTML='<span class="err">腾讯地图 JS API 初始化失败（'+esc(e.message)+'），请检查 key。已回退到腾讯瓦片地图。</span>';
+initSatMap();applyBaseLayer()}}
+function deactivateTencentJs(){if(!tencentJsActive)return;tencentJsActive=false;
+$('tencentBox').hidden=true;$('satMap').hidden=false;initSatMap();
+if(satMap)setTimeout(function(){satMap.invalidateSize()},80)}
+function syncTencentJs(){if(!tencentJsActive||!tencentJsMap||!window.TMap)return;
+try{var c=wgs2gcj(lastCenter.lat,lastCenter.lon);
+tencentJsMap.setCenter(new TMap.LatLng(c[0],c[1]));
+if(lastCenter.zoom)tencentJsMap.setZoom(lastCenter.zoom);
+var geo=[{id:'center',position:new TMap.LatLng(c[0],c[1]),properties:{title:lastCenter.label||''}}];
+if(tencentJsMarker)tencentJsMarker.setGeometries(geo);
+else tencentJsMarker=new TMap.MultiMarker({map:tencentJsMap,geometries:geo});
+var fgeo=lastFlights.map(function(f,i){var g=wgs2gcj(f.lat,f.lon);
+return{id:'f'+i,position:new TMap.LatLng(g[0],g[1]),properties:{title:(f.call||f.id)}}});
+if(tencentJsFlights)tencentJsFlights.setGeometries(fgeo);
+else if(fgeo.length)tencentJsFlights=new TMap.MultiMarker({map:tencentJsMap,geometries:fgeo});
+var tgeo=(typeof trackPts!=='undefined'&&trackPts.length>1)?[{id:'track',styleId:'track',
+paths:trackPts.map(function(pt){var g=wgs2gcj(pt[0],pt[1]);return new TMap.LatLng(g[0],g[1])})}]:[];
+if(tencentJsTrack)tencentJsTrack.setGeometries(tgeo);
+else if(tgeo.length)tencentJsTrack=new TMap.MultiPolyline({map:tencentJsMap,
+styles:{track:new TMap.PolylineStyle({color:'#18c8d8',width:4})},geometries:tgeo});
+}catch(e){}}
+/* 百度地图 JS API（用户自备 AK，本地保存） */
+var baiduJsActive=false,baiduJsMap=null,baiduJsLoading=false;
+function baiduKeySaved(){try{return localStorage.getItem('kangshuai-baidu-ak')||''}catch(e){return''}}
+function activateBaiduJs(){if(baiduJsActive){syncBaiduJs();return}
+var ak=baiduKeySaved();if(!ak||baiduJsLoading)return;
+if(window.BMap){showBaiduJs();return}
+baiduJsLoading=true;$('baiduKeyStatus').textContent='正在加载百度地图 JS API…';
+window.__kangshuaiBaiduReady=function(){baiduJsLoading=false;
+if(window.BMap)showBaiduJs();
+else $('baiduKeyStatus').innerHTML='<span class="err">百度地图 JS API 加载失败：请检查 AK 与 Referer 白名单。已回退到百度瓦片地图。</span>'};
+var sc=document.createElement('script');
+sc.src='https://api.map.baidu.com/api?v=3.0&ak='+encodeURIComponent(ak)+'&callback=__kangshuaiBaiduReady';
+sc.onerror=function(){baiduJsLoading=false;
+$('baiduKeyStatus').innerHTML='<span class="err">百度地图 JS API 脚本加载失败（网络或 AK 问题）。已回退到百度瓦片地图，航班与轨迹不受影响。</span>'};
+document.head.appendChild(sc)}
+function baiduPt(lat,lon){if(outOfChina(lat,lon))return new BMap.Point(lon,lat);
+var g=wgs2gcj(lat,lon),bd=gcj2bd(g[0],g[1]);return new BMap.Point(bd[1],bd[0])}
+function showBaiduJs(){try{
+$('satMap').hidden=true;$('amapBox').hidden=true;$('tencentBox').hidden=true;$('baiduBox').hidden=false;
+baiduJsActive=true;
+if(!baiduJsMap){baiduJsMap=new BMap.Map('baiduBox');baiduJsMap.enableScrollWheelZoom(true)}
+syncBaiduJs();applyBaseLayer();
+$('baiduKeyStatus').textContent='百度地图 JS API 已启用（AK 只保存在本机浏览器）。点其他地图源可切回瓦片地图。';
+}catch(e){baiduJsActive=false;$('baiduBox').hidden=true;$('satMap').hidden=false;
+$('baiduKeyStatus').innerHTML='<span class="err">百度地图 JS API 初始化失败（'+esc(e.message)+'），请检查 AK。已回退到百度瓦片地图。</span>';
+initSatMap();applyBaseLayer()}}
+function deactivateBaiduJs(){if(!baiduJsActive)return;baiduJsActive=false;
+$('baiduBox').hidden=true;$('satMap').hidden=false;initSatMap();
+if(satMap)setTimeout(function(){satMap.invalidateSize()},80)}
+function syncBaiduJs(){if(!baiduJsActive||!baiduJsMap||!window.BMap)return;
+try{baiduJsMap.centerAndZoom(baiduPt(lastCenter.lat,lastCenter.lon),lastCenter.zoom||11);
+baiduJsMap.clearOverlays();
+var m=new BMap.Marker(baiduPt(lastCenter.lat,lastCenter.lon));
+m.setTitle(lastCenter.label||'');baiduJsMap.addOverlay(m);
+lastFlights.forEach(function(f){var fm=new BMap.Marker(baiduPt(f.lat,f.lon));
+fm.setTitle((f.call||f.id)+' 高度 '+(f.altM!=null?Math.round(f.altM)+' 米':'—'));
+baiduJsMap.addOverlay(fm)});
+if(typeof trackPts!=='undefined'&&trackPts.length>1){
+baiduJsMap.addOverlay(new BMap.Polyline(trackPts.map(function(pt){return baiduPt(pt[0],pt[1])}),
+{strokeColor:'#18c8d8',strokeWeight:4,strokeOpacity:.9}))}
+}catch(e){}}
 /* 航班：多数据源自动切换（adsb.lol → adsb.fi → OpenSky → 代理重试） */
 var flightQueried=false,flightLoading=false,flightMarkers=[],flightTrailLines={},flightTrails={},lastFlights=[];
 function fetchTimeout(url,ms){return new Promise(function(resolve,reject){
@@ -1074,7 +1264,7 @@ el.innerHTML='外部实时航班地图：<a href="https://globe.adsb.lol/?lat='+
 +'" target="_blank" rel="noopener">adsb.lol 全球航班图 ↗</a> · <a href="https://www.flightradar24.com/'
 +lat.toFixed(2)+','+lon.toFixed(2)+'/'+zoom+'" target="_blank" rel="noopener">Flightradar24 ↗</a>'
 +'（在新窗口打开，中心为当前定位点）'}
-function drawFlightMarkers(){if(amapJsActive)syncAmapJs();
+function drawFlightMarkers(){if(amapJsActive)syncAmapJs();if(tencentJsActive)syncTencentJs();if(baiduJsActive)syncBaiduJs();
 if(!satMap||!window.L)return;
 flightMarkers.forEach(function(m){satMap.removeLayer(m)});flightMarkers=[];
 Object.keys(flightTrailLines).forEach(function(id){satMap.removeLayer(flightTrailLines[id])});flightTrailLines={};
@@ -1101,11 +1291,11 @@ var spd=pos&&pos.coords.speed!=null&&isFinite(pos.coords.speed)?pos.coords.speed
 if(spd==null&&last&&now>last[2])spd=haversineKm(last[0],last[1],lat,lon)/((now-last[2])/3600000);
 trackPts.push([lat,lon,now,spd]);drawTrackLines();renderTrackStats(spd)}
 function drawTrackLines(){trackLines.forEach(function(l){try{l.remove()}catch(e){}});trackLines=[];
+if(amapJsActive)syncAmapJs();if(tencentJsActive)syncTencentJs();if(baiduJsActive)syncBaiduJs();
 if(trackPts.length<2||!window.L)return;
 var latlngs=trackPts.map(function(p){return[p[0],p[1]]});
 if(typeof mapObj!=='undefined'&&mapObj)trackLines.push(L.polyline(latlngs,{color:'#18c8d8',weight:4,opacity:.9}).addTo(mapObj));
-if(satMap)trackLines.push(L.polyline(latlngs.map(function(pt){return dispPt(pt[0],pt[1])}),{color:'#18c8d8',weight:4,opacity:.9}).addTo(satMap));
-if(amapJsActive)syncAmapJs()}
+if(satMap)trackLines.push(L.polyline(latlngs.map(function(pt){return dispPt(pt[0],pt[1])}),{color:'#18c8d8',weight:4,opacity:.9}).addTo(satMap))}
 function renderTrackStats(curSpd){var dur=trackStart&&trackPts.length?(trackPts[trackPts.length-1][2]-trackStart)/60000:0;
 var avg=dur>0?trackDist/(dur/60):0;
 $('trackMetrics').innerHTML=metric(trackPts.length,'轨迹点')+metric(trackDist.toFixed(2)+' km','累计距离')
@@ -1143,6 +1333,8 @@ $('refreshStatus').textContent='自动刷新开：每 '+sec+' 秒更新，上次
 $('refreshSel').onchange=restartRefresh;
 $('magRefreshBtn').onclick=function(){loadMag(true)};
 $('mapAmapBtn').onclick=function(){setMapSource('amap')};
+$('mapTencentBtn').onclick=function(){setMapSource('tencent')};
+$('mapBaiduBtn').onclick=function(){setMapSource('baidu')};
 $('mapSatBtn').onclick=function(){setMapSource('sat')};
 $('mapOsmBtn').onclick=function(){setMapSource('osm')};
 (function(){var k=amapKeySaved();if(k)$('amapKeyInput').value=k;
@@ -1152,14 +1344,34 @@ $('amapKeySaveBtn').onclick=function(){var key=$('amapKeyInput').value.trim(),se
 if(!key){$('amapKeyStatus').innerHTML='<span class="err">先填入高德 JS API key。没有 key 时可用上方「高德地图」瓦片与跳转链接。</span>';return}
 try{localStorage.setItem('kangshuai-amap-key',key);
 if(sec)localStorage.setItem('kangshuai-amap-sec',sec);else localStorage.removeItem('kangshuai-amap-sec')}catch(e){}
-if(mapSource==='osm')mapSource='amap';
-activateAmapJs();applyBaseLayer()};
+if(mapSource==='osm'||mapSource==='tencent'||mapSource==='baidu')mapSource='amap';
+deactivateTencentJs();deactivateBaiduJs();activateAmapJs();applyBaseLayer()};
 $('amapKeyClearBtn').onclick=function(){try{localStorage.removeItem('kangshuai-amap-key');
 localStorage.removeItem('kangshuai-amap-sec')}catch(e){}
 $('amapKeyInput').value='';$('amapSecInput').value='';deactivateAmapJs();
 $('amapKeyStatus').textContent='key 已清除，恢复高德瓦片 / 卫星 / OSM 地图。';setMapSource(mapSource)};
-updateAmapLink();
-if(k&&mapSource!=='osm')activateAmapJs()})();
+var tk=tencentKeySaved();if(tk){$('tencentKeyInput').value=tk;
+$('tencentKeyStatus').textContent='已保存腾讯 key（本机浏览器）。点「腾讯地图（微信）」即用腾讯 JS API 完整地图。'}
+$('tencentKeySaveBtn').onclick=function(){var key=$('tencentKeyInput').value.trim();
+if(!key){$('tencentKeyStatus').innerHTML='<span class="err">先填入腾讯地图 JS API key。没有 key 时可用上方「腾讯地图（微信）」瓦片与跳转链接。</span>';return}
+try{localStorage.setItem('kangshuai-tencent-key',key)}catch(e){}
+setMapSource('tencent')};
+$('tencentKeyClearBtn').onclick=function(){try{localStorage.removeItem('kangshuai-tencent-key')}catch(e){}
+$('tencentKeyInput').value='';deactivateTencentJs();
+$('tencentKeyStatus').textContent='key 已清除，恢复腾讯瓦片地图。';setMapSource(mapSource)};
+var bk=baiduKeySaved();if(bk){$('baiduKeyInput').value=bk;
+$('baiduKeyStatus').textContent='已保存百度 AK（本机浏览器）。点「百度地图」即用百度 JS API 完整地图。'}
+$('baiduKeySaveBtn').onclick=function(){var ak=$('baiduKeyInput').value.trim();
+if(!ak){$('baiduKeyStatus').innerHTML='<span class="err">先填入百度地图 JS API AK。没有 AK 时可用上方「百度地图」瓦片与跳转链接。</span>';return}
+try{localStorage.setItem('kangshuai-baidu-ak',ak)}catch(e){}
+setMapSource('baidu')};
+$('baiduKeyClearBtn').onclick=function(){try{localStorage.removeItem('kangshuai-baidu-ak')}catch(e){}
+$('baiduKeyInput').value='';deactivateBaiduJs();
+$('baiduKeyStatus').textContent='AK 已清除，恢复百度瓦片地图。';setMapSource(mapSource)};
+updateAmapLink();applyBaseLayer();
+if(mapSource==='tencent'&&tk)activateTencentJs();
+else if(mapSource==='baidu'&&bk)activateBaiduJs();
+else if(k&&(mapSource==='amap'||mapSource==='sat'))activateAmapJs()})();
 $('centerBtn').onclick=function(){if(lastGPS)centerSat(lastGPS.lat,lastGPS.lon,15,'GPS 定位点');
 else centerSat(curCityObj.lat,curCityObj.lon,11,curCityObj.name)};
 $('flightBtn').onclick=queryFlights;
@@ -1170,6 +1382,217 @@ setTimeout(queryFlights,1500);
 if(window.IntersectionObserver){var satObs=new IntersectionObserver(function(es){
 es.forEach(function(e){if(e.isIntersecting){initSatMap();satObs.disconnect()}})},{rootMargin:'300px'});
 satObs.observe($('satMap'))}else initSatMap();
+/* 宇宙运行变化：太阳活动（NOAA 真实）+ 月相推算 + 行星/地球/银河模拟动画 + 天人相应 */
+var solarData=null,solarLoading=false;
+function flareWord(cls){if(!cls)return'—';var c=cls.charAt(0);
+return cls+' 级（'+({A:'极弱',B:'弱',C:'中等',M:'强',X:'极强'}[c]||'')+'）'}
+function loadSolar(manual){if(solarLoading)return;solarLoading=true;
+if(manual)$('solarStatus').textContent='正在刷新太阳活动数据…';
+var jobs=[
+fetchTimeout('https://services.swpc.noaa.gov/json/solar-cycle/swpc_observed_ssn.json',20000).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}),
+fetchTimeout('https://services.swpc.noaa.gov/json/goes/primary/xray-flares-latest.json',15000).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}),
+fetchTimeout('https://services.swpc.noaa.gov/json/f107_cm_flux.json',15000).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})];
+Promise.all(jobs.map(function(j){return j.catch(function(){return null})})).then(function(res){
+solarLoading=false;var ssn=res[0],flare=res[1],f107=res[2];
+if(!ssn&&!flare&&!f107){$('solarMetrics').innerHTML=metric('—','太阳活动获取失败');
+$('solarStatus').innerHTML='<span class="err">NOAA 太阳活动数据获取失败，请检查网络后点「立即刷新」重试；下方月相与模拟动画不受影响。</span>';
+renderUniTip();return}
+var lastSsn=ssn&&ssn.length?ssn[ssn.length-1]:null;
+var fl=flare&&flare.length?flare[0]:null;
+var f1=f107&&f107.length?f107[0]:null;
+solarData={ssn:lastSsn?lastSsn.swpc_ssn:null,ssnDate:lastSsn?String(lastSsn.Obsdate).slice(0,10):'',
+series:ssn?ssn.slice(-90):[],curClass:fl?fl.current_class:null,
+maxClass:fl?fl.max_class:null,maxTime:fl?fl.max_time:null,flareTime:fl?fl.time_tag:null,
+f107:f1?f1.flux:null};
+$('solarMetrics').innerHTML=
+metric(solarData.ssn!=null?solarData.ssn:'—','太阳黑子数 SSN（'+esc(solarData.ssnDate)+'）')
++metric(flareWord(solarData.curClass),'当前耀斑等级（GOES 近实时）')
++metric(flareWord(solarData.maxClass),'最近一次耀斑峰值'+(solarData.maxTime?'（'+esc(String(solarData.maxTime).slice(5,16).replace('T',' '))+' UTC）':''))
++metric(solarData.f107!=null?Math.round(solarData.f107)+' sfu':'—','F10.7 射电流量（太阳活动指标）')
++metric(magData?magData.kp.toFixed(1):'—','地磁 Kp（与上方磁场模块同步）');
+drawSsn();
+$('solarStatus').textContent='已更新 '+(solarData.flareTime?String(solarData.flareTime).slice(0,16).replace('T',' ')+' UTC':'')
++'。数据源：NOAA SWPC，黑子数每日更新、耀斑近实时，每 10 分钟自动刷新。';
+renderUniTip()})}
+function drawSsn(){var cv=$('ssnCanvas');if(!cv||!solarData||!solarData.series.length)return;
+var c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
+var pts=solarData.series.map(function(d){return d.swpc_ssn||0});
+var mx=Math.max.apply(null,pts.concat([10]))*1.15;
+c.strokeStyle='#16465e';for(var i=1;i<4;i++){c.beginPath();c.moveTo(0,Hh*i/4);c.lineTo(W,Hh*i/4);c.stroke()}
+c.strokeStyle='#2ee6a8';c.lineWidth=3;c.beginPath();
+pts.forEach(function(v,i){var x=i/(pts.length-1)*W,y=Hh-24-v/mx*(Hh-56);i===0?c.moveTo(x,y):c.lineTo(x,y)});c.stroke();
+c.fillStyle='#2ee6a8';c.font='20px sans-serif';
+c.fillText('近 90 天太阳黑子数（NOAA 实测，最新 '+pts[pts.length-1]+'）',14,28);
+c.fillStyle='#ffc46b';var lx=W-8,ly=Hh-24-pts[pts.length-1]/mx*(Hh-56);
+c.beginPath();c.arc(lx,ly,6,0,7);c.fill()}
+/* 月相 */
+function moonInfo(now){var syn=29.530588853;
+var age=((now-Date.UTC(2000,0,6,18,14))/864e5)%syn;if(age<0)age+=syn;
+var illum=(1-Math.cos(2*Math.PI*age/syn))/2;
+var names=['新月（朔）','眉月','上弦月','盈凸月','满月（望）','亏凸月','下弦月','残月'];
+var idx=Math.floor(((age/syn)*8+0.5))%8;
+return{age:age,illum:illum,name:names[idx],syn:syn,
+toFull:age<syn/2?syn/2-age:syn/2-age+syn,toNew:syn-age}}
+function drawMoon(){var cv=$('moonCanvas');if(!cv)return;var m=moonInfo(Date.now());
+var c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
+for(var i=0;i<70;i++){c.fillStyle='rgba(190,233,226,'+(0.25+((i*37)%10)/18)+')';
+c.beginPath();c.arc((i*173)%W,(i*269)%Hh,1.6,0,7);c.fill()}
+var cx=W/2,cy=Hh/2-26,R=Math.min(W,Hh)*0.34;
+c.fillStyle='#12283d';c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
+c.strokeStyle='#2a5a72';c.lineWidth=2;c.stroke();
+var ph=2*Math.PI*m.age/m.syn,k=Math.cos(ph);
+c.fillStyle='#f4ecd2';c.beginPath();
+if(m.age<m.syn/2){c.arc(cx,cy,R,-Math.PI/2,Math.PI/2,false);
+c.ellipse(cx,cy,Math.abs(k)*R,R,0,Math.PI/2,Math.PI*1.5,k>0)}
+else{c.arc(cx,cy,R,Math.PI/2,Math.PI*1.5,false);
+c.ellipse(cx,cy,Math.abs(k)*R,R,0,-Math.PI/2,Math.PI/2,k<0)}
+c.closePath();c.fill();
+c.fillStyle='#e6f4f1';c.font='bold 30px sans-serif';c.textAlign='center';
+c.fillText(m.name,cx,cy+R+52);c.textAlign='left';
+$('moonMetrics').innerHTML=metric(m.age.toFixed(1)+' 天','月龄（朔后天数）')
++metric(Math.round(m.illum*100)+'%','月面照亮比例')
++metric(m.toFull<1?'今晚前后':Math.ceil(m.toFull)+' 天后','下一次满月（望）')
++metric(m.toNew<1?'今晚前后':Math.ceil(m.toNew)+' 天后','下一次新月（朔）')}
+/* 地球公转季节 */
+function earthInfo(now){var y=now.getFullYear();
+var doy=Math.floor((now-new Date(y,0,0))/864e5);
+var decl=-23.44*Math.cos(2*Math.PI*(doy+10)/365.24);
+var dist=1-0.0167*Math.cos(2*Math.PI*(doy-3)/365.24);
+var marks=[['春分',3,20],['夏至',6,21],['秋分',9,23],['冬至',12,21]];
+var next=null;marks.forEach(function(mk){var d=new Date(y,mk[1]-1,mk[2]);
+if(d<new Date(y,now.getMonth(),now.getDate()))d=new Date(y+1,mk[1]-1,mk[2]);
+if(!next||d<next[1])next=[mk[0],d]});
+return{doy:doy,decl:decl,dist:dist,nextName:next[0],
+nextDays:Math.round((next[1]-new Date(y,now.getMonth(),now.getDate()))/864e5)}}
+function drawEarth(tDays){var cv=$('earthCanvas');if(!cv)return;
+var now=new Date(),e=earthInfo(now);
+var c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
+var cx=W/2,cy=Hh/2,rx=W*0.40,ry=Hh*0.36;
+c.strokeStyle='#1c5a72';c.lineWidth=2;c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,7);c.stroke();
+var sunX=cx-rx*0.08;
+var g=c.createRadialGradient(sunX,cy,2,sunX,cy,44);
+g.addColorStop(0,'#ffe9a8');g.addColorStop(0.45,'#ffc46b');g.addColorStop(1,'rgba(255,196,107,0)');
+c.fillStyle=g;c.beginPath();c.arc(sunX,cy,44,0,7);c.fill();
+c.fillStyle='#ffd97a';c.beginPath();c.arc(sunX,cy,17,0,7);c.fill();
+c.fillStyle='#ffc46b';c.font='19px sans-serif';c.fillText('太阳',sunX-19,cy+40);
+[['春分',0],['夏至',-Math.PI/2],['秋分',Math.PI],['冬至',Math.PI/2]].forEach(function(mk){
+var x=cx+rx*Math.cos(mk[1]),y=cy+ry*Math.sin(mk[1]);
+c.fillStyle='#5b7d8c';c.beginPath();c.arc(x,y,4,0,7);c.fill();
+c.fillStyle='#8fb6bc';c.font='18px sans-serif';
+c.fillText(mk[0],x-18,y+(mk[1]===-Math.PI/2?-12:26))});
+var ang=-2*Math.PI*((e.doy-80)/365.24);
+var ex=cx+rx*Math.cos(ang),ey=cy+ry*Math.sin(ang);
+c.strokeStyle='rgba(255,217,122,.45)';c.setLineDash([5,6]);c.beginPath();
+c.moveTo(sunX,cy);c.lineTo(ex,ey);c.stroke();c.setLineDash([]);
+var rot=(tDays||0)*2*Math.PI;
+c.fillStyle='#2a7fd4';c.beginPath();c.arc(ex,ey,19,0,7);c.fill();
+c.fillStyle='#2ee6a8';c.beginPath();
+c.ellipse(ex+6*Math.cos(rot),ey+3*Math.sin(rot),8,5,0.6,0,7);c.fill();
+c.strokeStyle='#e6f4f1';c.lineWidth=2.5;c.beginPath();
+var tilt=23.44*Math.PI/180;
+c.moveTo(ex-26*Math.sin(tilt),ey+26*Math.cos(tilt));
+c.lineTo(ex+26*Math.sin(tilt),ey-26*Math.cos(tilt));c.stroke();
+c.fillStyle='#e6f4f1';c.font='bold 19px sans-serif';c.fillText('地球（地轴倾角 23.44°）',ex-70,ey-32);
+var p=cityParts(curCityObj.tz),term=termOf(+p.year,+p.month,+p.day);
+$('earthMetrics').innerHTML=metric(term.name,'当前节气（'+esc(curCityObj.name)+'）')
++metric(e.decl.toFixed(1)+'°','太阳赤纬（正=直射北半球）')
++metric(e.dist.toFixed(3)+' AU','日地距离（约 '+(e.dist*1.496).toFixed(2)+' 亿公里）')
++metric(e.nextDays===0?'今天':e.nextDays+' 天后','下一分至：'+e.nextName)}
+/* 行星运行 */
+var PLANETS=[
+['水星','#c9b8a3',87.97,0.387,252.25,4],['金星','#e8c97a',224.7,0.723,181.98,6],
+['地球','#4da3ff',365.25,1,100.46,6],['火星','#ff8a5c',686.98,1.524,355.45,5],
+['木星','#e0b48c',4332.6,5.203,34.40,11],['土星','#ecd9a0',10759,9.537,49.94,10],
+['天王星','#8fe3e0',30687,19.19,313.23,8],['海王星','#6f8dff',60190,30.07,304.88,8]];
+var uniDays=0,uniPlaying=true,uniVisible=false,uniLastTs=0,galaxyStars=[];
+(function(){for(var i=0;i<950;i++){var arm=i%2,r=Math.pow(Math.random(),0.62);
+var a=arm*Math.PI+r*4.6+(Math.random()-0.5)*0.55*(1.1-r);
+galaxyStars.push({r:r,a:a,s:0.7+Math.random()*1.7,
+c:Math.random()<0.16?'#ffd97a':Math.random()<0.5?'#bfe9e2':'#7aa8ff'})}})();
+function uniSpeedDays(){var v=+$('uniSpeed').value;
+return Math.pow(10,-0.3+v/100*2.85)}
+function drawPlanets(){var cv=$('planetCanvas');if(!cv)return;
+var c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
+for(var i=0;i<80;i++){c.fillStyle='rgba(190,233,226,'+(0.2+((i*41)%10)/20)+')';
+c.beginPath();c.arc((i*197)%W,(i*283)%Hh,1.4,0,7);c.fill()}
+var cx=W/2,cy=Hh/2,maxR=Math.min(W,Hh)/2-34;
+var g=c.createRadialGradient(cx,cy,2,cx,cy,40);
+g.addColorStop(0,'#ffe9a8');g.addColorStop(0.5,'#ffc46b');g.addColorStop(1,'rgba(255,196,107,0)');
+c.fillStyle=g;c.beginPath();c.arc(cx,cy,40,0,7);c.fill();
+c.fillStyle='#ffd97a';c.beginPath();c.arc(cx,cy,15,0,7);c.fill();
+var daysJ2000=(Date.now()-Date.UTC(2000,0,1,12))/864e5+uniDays;
+PLANETS.forEach(function(pl){var r=34+(Math.log10(pl[3])+0.42)/(Math.log10(30.07)+0.42)*(maxR-34);
+c.strokeStyle=pl[0]==='地球'?'rgba(46,230,168,.55)':'rgba(28,90,114,.8)';
+c.lineWidth=pl[0]==='地球'?2:1.2;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();
+var ang=(pl[4]+360*daysJ2000/pl[2])*Math.PI/180;
+var x=cx+r*Math.cos(ang),y=cy-r*Math.sin(ang);
+c.fillStyle=pl[1];c.beginPath();c.arc(x,y,pl[5],0,7);c.fill();
+if(pl[0]==='土星'){c.strokeStyle='#ecd9a0';c.lineWidth=2.5;c.beginPath();
+c.ellipse(x,y,pl[5]+7,4.5,-0.35,0,7);c.stroke()}
+c.fillStyle='#d9fff2';c.font=(pl[0]==='地球'?'bold ':'')+'17px sans-serif';
+c.fillText(pl[0],x+pl[5]+4,y+6)});
+var sim=new Date(Date.now()+uniDays*864e5);
+$('uniSimDate').textContent='模拟日期：'+sim.getFullYear()+'-'+String(sim.getMonth()+1).padStart(2,'0')
++'-'+String(sim.getDate()).padStart(2,'0')+(uniDays>=1?'（已快进 '+Math.round(uniDays)+' 天）':'（当前）')}
+function drawGalaxy(){var cv=$('galaxyCanvas');if(!cv)return;
+var c=cv.getContext('2d'),W=cv.width,Hh=cv.height;c.clearRect(0,0,W,Hh);
+var cx=W/2,cy=Hh/2,maxR=Math.min(W,Hh)*0.46,rot=uniDays*0.00004;
+var g=c.createRadialGradient(cx,cy,2,cx,cy,maxR*0.42);
+g.addColorStop(0,'rgba(255,233,168,.95)');g.addColorStop(0.35,'rgba(255,196,107,.35)');
+g.addColorStop(1,'rgba(255,196,107,0)');
+c.fillStyle=g;c.beginPath();c.arc(cx,cy,maxR*0.42,0,7);c.fill();
+galaxyStars.forEach(function(st){var a=st.a+rot*(1.25-st.r*0.75);
+var x=cx+maxR*st.r*Math.cos(a),y=cy+maxR*0.62*st.r*Math.sin(a);
+c.globalAlpha=0.35+0.65*(1-st.r);c.fillStyle=st.c;
+c.beginPath();c.arc(x,y,st.s,0,7);c.fill()});
+c.globalAlpha=1;
+var sunA=2.4+rot*0.72,sx=cx+maxR*0.62*Math.cos(sunA),sy=cy+maxR*0.62*0.62*Math.sin(sunA);
+c.strokeStyle='#2ee6a8';c.lineWidth=2;c.beginPath();c.arc(sx,sy,10,0,7);c.stroke();
+c.fillStyle='#2ee6a8';c.font='bold 18px sans-serif';c.fillText('太阳系（猎户臂）',sx+14,sy+6);
+c.fillStyle='#ffc46b';c.font='18px sans-serif';c.fillText('银心',cx+12,cy-10);
+$('scaleMetrics').innerHTML=metric('38 万公里','地月距离')
++metric('1.5 亿公里','日地距离（1 AU）')
++metric('4.24 光年','最近恒星比邻星')
++metric('约 10 万光年','银河系直径')
++metric('约 930 亿光年','可观测宇宙直径')}
+function renderUniTip(){var el=$('uniTip');if(!el)return;
+var p=cityParts(curCityObj.tz),term=termOf(+p.year,+p.month,+p.day);
+var wy=wuyunOf(+p.year),zi=ziOf(+p.hour),m=moonInfo(Date.now()),e=earthInfo(new Date());
+var solarTxt=solarData&&solarData.curClass?
+'太阳活动：黑子数 '+(solarData.ssn!=null?solarData.ssn:'—')+'，当前耀斑 '+flareWord(solarData.curClass)
++(magData?'，地磁 Kp '+magData.kp.toFixed(1)+'（'+kpWord(magData.kp)+'）':'')+'。':
+'太阳活动数据加载中。';
+var moonTxt=m.illum>0.92?'今近满月，夜光明亮，古人讲究「望月而息」，睡前遮光、减少晚间强光刺激。':
+m.illum<0.08?'今近新月，夜色最暗，宜早睡养精，顺应「朔月藏精」的传统说法。':
+'月龄 '+m.age.toFixed(0)+' 天，'+m.name+'，月光渐'+(m.age<m.syn/2?'盈':'亏')+'，作息保持规律即可。';
+el.innerHTML='<b>天人相应 · 今日提示</b><br>'+solarTxt
++'<br>天时：'+term.name+'（'+(term.days===0?'今日交节':'交节后第 '+(term.days+1)+' 天')+'），太阳赤纬 '+e.decl.toFixed(1)
++'°，'+e.nextName+(e.nextDays===0?'就在今天':'在 '+e.nextDays+' 天后')+'；'+wy.ganzi+'年'+wy.yun+'运'+(wy.tai?'太过':'不及')
++'，司天'+wy.sitian+'、在泉'+wy.zaiquan+'，重在养'+wy.zang+'。'
++'<br>月相：'+moonTxt
++'<br>当令：'+esc(curCityObj.name)+'当地 '+zi[0]+' '+zi[2]+'，'+zi[3]+'。'
++'<br><span class="note">太阳与地磁为真实观测，月相与节气为天文/历法推算，五运六气与子午流注为传统理论参考；日常太阳活动对绝大多数人无可感知影响，不把睡眠情绪问题归因于天象，持续不适请就医。</span>'}
+function uniFrame(ts){requestAnimationFrame(uniFrame);
+if(!uniVisible)return;
+var dt=uniLastTs?Math.min(0.1,(ts-uniLastTs)/1000):0;uniLastTs=ts;
+if(uniPlaying)uniDays+=dt*uniSpeedDays();
+drawPlanets();drawGalaxy();drawEarth(uniDays)}
+(function(){var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced){uniPlaying=false;$('uniPlayBtn').textContent='▶ 播放动画';$('uniPlayBtn').classList.remove('on')}
+function speedLabel(){var d=uniSpeedDays();
+$('uniSpeedOut').textContent=d<2?d.toFixed(1)+' 天/秒':d<60?Math.round(d)+' 天/秒':(d/365.25).toFixed(1)+' 年/秒'}
+$('uniSpeed').addEventListener('input',speedLabel);speedLabel();
+$('uniPlayBtn').onclick=function(){uniPlaying=!uniPlaying;
+this.textContent=uniPlaying?'⏸ 暂停动画':'▶ 播放动画';this.classList.toggle('on',uniPlaying)};
+$('solarRefreshBtn').onclick=function(){loadSolar(true)};
+drawMoon();drawEarth(0);drawPlanets();drawGalaxy();renderUniTip();loadSolar(false);
+setInterval(function(){loadSolar(false)},600000);
+setInterval(function(){drawMoon();renderUniTip()},3600000);
+if(window.IntersectionObserver){var obs=new IntersectionObserver(function(es){
+es.forEach(function(en){if(en.isIntersecting)uniVisible=true;
+else if(en.target.id==='universe')uniVisible=false})},{rootMargin:'200px'});
+obs.observe($('universe'))}else uniVisible=true;
+requestAnimationFrame(uniFrame)})();
 /* 04 cell */
 function renderCell(){var age=+$('cAge').value,ex=+$('cEx').value,sl=+$('cSl').value,fast=+$('cFast').value,inf=+$('cInf').value;
 function atp(a){return Math.max(28,100-(a-20)*0.8+ex*2.2+(sl-50)*0.12+(12-fast)*1.1-inf*0.14)}
