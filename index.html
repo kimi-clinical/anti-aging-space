@@ -166,8 +166,8 @@ footer{color:#6f969c;font-size:13px;line-height:1.8;padding:0 18px 34px;max-widt
 #bodySvg .acupoint .hit{fill:transparent;stroke:none}
 #bodySvg .acupoint.sel circle.core{fill:#fff;stroke:#ffc46b;stroke-width:2.6}
 #bodySvg .acupoint .halo{fill:#ffc46b22;stroke:#ffc46b55;stroke-width:1}
-#organLabels text{fill:#eafff8;font-size:12.5px;font-weight:700;paint-order:stroke;stroke:#04182b;stroke-width:3.5px}
-#organLabels path{stroke:#7ef0c999;stroke-width:1.2;fill:none}
+#organLabels text{fill:#eafff8;font-size:13.5px;font-weight:700;paint-order:stroke;stroke:#04182b;stroke-width:4px}
+#organLabels path{stroke:#7ef0c9cc;stroke-width:1.3;fill:none}
 .zoomseg{margin-top:8px}
 .zoomseg button{min-height:40px;padding:7px 14px;font-size:14px}
 .bodyctl h3{margin:14px 0 8px;font-size:16px;color:#7ef0c9}
@@ -472,7 +472,7 @@ button,a{touch-action:manipulation}
 <div class="detail" id="uniTip" style="margin-top:12px">天人相应提示生成中…</div>
 </section>
 
-<section id="body"><h2><i>人体</i> 人体模型 · 器官系统与经络</h2><p class="sub">可交互教学模型：正面 / 背面切换，骨骼、肌肉、内脏、血管、神经、经络穴位六层可叠加；点任意器官或穴位看功能与抗衰要点；金色光圈为子午流注当令脏腑（按上方所选城市当地时间）；拖动精气神滑杆，人体热力图与气血运行速度随之变化；可开器官标注，并按头颈 / 胸腹 / 下肢局部放大查看。位置与比例为教学示意，非诊断、非医疗建议。<span class="badge sim">教学示意（模拟）</span> <span class="badge sim">经络穴位为传统理论参考</span></p>
+<section id="body"><h2><i>人体</i> 人体模型 · 器官系统与经络</h2><p class="sub">可交互教学模型：正面 / 背面切换，骨骼、肌肉、内脏、血管、神经、经络穴位六层可叠加；点任意器官或穴位看功能与抗衰要点；金色光圈为子午流注当令脏腑（按上方所选城市当地时间）；拖动精气神滑杆，人体热力图与气血运行速度随之变化；器官名称已直接标注在图上（可关），并可按头颈 / 胸腹 / 下肢局部放大查看。位置与比例为教学示意，非诊断、非医疗建议。<span class="badge sim">教学示意（模拟）</span> <span class="badge sim">经络穴位为传统理论参考</span></p>
 <div class="bodywrap">
 <div class="bodystage">
 <svg id="bodySvg" viewBox="0 0 360 660" data-view="front" role="img" aria-label="可交互人体模型图">
@@ -678,7 +678,7 @@ button,a{touch-action:manipulation}
 <circle class="flowdot" r="4" fill="#7aa8ff"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite"><mpath href="#flowLoop"/></animateMotion></circle>
 </g>
 <circle id="ziwuRing" class="pulse-ring" cx="180" cy="210" r="34" style="display:none"/>
-<g id="organLabels" style="display:none" pointer-events="none">
+<g id="organLabels" pointer-events="none">
 <g class="only-front">
 <path d="M206,46 L238,38"/><text x="242" y="42">大脑</text>
 <path d="M232,196 L258,186"/><text x="262" y="190">肺</text>
@@ -692,8 +692,10 @@ button,a{touch-action:manipulation}
 <path d="M200,408 L238,414"/><text x="242" y="418">膀胱</text>
 </g>
 <g class="only-back">
-<path d="M166,322 L116,322"/><text x="80" y="326">肾</text>
+<path d="M206,46 L238,38"/><text x="242" y="42">大脑</text>
 <path d="M228,196 L258,186"/><text x="262" y="190">肺</text>
+<path d="M226,264 L256,260"/><text x="260" y="264">肝</text>
+<path d="M166,322 L116,322"/><text x="80" y="326">肾</text>
 </g>
 </g>
 <g class="only-front" fill="none" stroke="#bfe9e2" stroke-width="2" opacity=".9" pointer-events="none">
@@ -718,7 +720,7 @@ button,a{touch-action:manipulation}
 <div class="seg"><button type="button" id="viewFrontBtn" class="on">正面</button><button type="button" id="viewBackBtn">背面</button>
 <button type="button" id="flowBtn" class="on" aria-pressed="true">气血运行：开</button>
 <button type="button" id="heatBtn" class="on" aria-pressed="true">精气神热力图：开</button>
-<button type="button" id="labelBtn" aria-pressed="false">器官标注：关</button></div>
+<button type="button" id="labelBtn" class="on" aria-pressed="true">器官标注：开</button></div>
 <div class="seg zoomseg" role="group" aria-label="人体图局部放大">
 <button type="button" data-zoom="full" class="on">全身</button>
 <button type="button" data-zoom="head">头颈</button>
@@ -2911,7 +2913,7 @@ $('viewFrontBtn').onclick=function(){setView('front')};
 $('viewBackBtn').onclick=function(){setView('back')};
 document.querySelectorAll('.layerchips button').forEach(function(b){b.onclick=function(){
 var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
-$('layer-'+b.dataset.layer).style.display=on?'':'none';note()}});
+$('layer-'+b.dataset.layer).style.display=on?'':'none';if(b.dataset.layer==='organ')syncLabels();note()}});
 function setLayer(name,on){var b=document.querySelector('.layerchips button[data-layer="'+name+'"]');
 if(b&&b.classList.contains('on')!==on)b.click()}
 var flowOn=true,heatOn=true;
@@ -2939,11 +2941,14 @@ document.querySelectorAll('#bodySvg .acupoint').forEach(function(s){s.addEventLi
 document.querySelectorAll('#bodySvg .organ,#bodySvg .acupoint').forEach(function(s){
 s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();
 if(s.dataset.organ)selectOrgan(s.dataset.organ);else selectPoint(s.dataset.point)}})});
-/* 器官标注 + 局部放大（viewBox 平滑过渡，减动效时直接切换） */
-$('labelBtn').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';
-this.setAttribute('aria-pressed',on);this.classList.toggle('on',on);
-this.textContent='器官标注：'+(on?'开':'关');
-$('organLabels').style.display=on?'':'none';if(on)setLayer('organ',true)};
+/* 器官标注默认开 + 局部放大（viewBox 平滑过渡，减动效时直接切换） */
+var labelOn=true;
+function syncLabels(){var organOn=document.querySelector('.layerchips button[data-layer="organ"]').classList.contains('on');
+$('organLabels').style.display=(labelOn&&organOn)?'':'none'}
+$('labelBtn').onclick=function(){labelOn=!labelOn;
+this.setAttribute('aria-pressed',labelOn);this.classList.toggle('on',labelOn);
+this.textContent='器官标注：'+(labelOn?'开':'关');
+if(labelOn)setLayer('organ',true);syncLabels()};
 var ZOOMS={full:[0,0,360,660],head:[92,-4,176,196],torso:[58,104,244,348],legs:[58,356,244,304]},zoomRaf=0;
 function setZoom(name){var to=ZOOMS[name];if(!to)return;
 document.querySelectorAll('[data-zoom]').forEach(function(b){b.classList.toggle('on',b.dataset.zoom===name)});
