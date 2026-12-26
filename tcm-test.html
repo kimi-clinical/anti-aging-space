@@ -167,6 +167,63 @@ h1 .g{color:var(--cyan)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:#081827;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px}
 .chip b{color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums}
+button.chip{color:var(--ink);padding:7px 13px;min-height:40px;transition:border-color .16s,background .16s}
+button.chip:hover,button.chip:focus-visible{border-color:var(--cyan);background:rgba(34,211,238,.1)}
+.chip .chip-go{color:var(--mint);font-size:12px;font-weight:700;margin-left:5px}
+.chip-hint{color:var(--dim);font-size:12.5px;margin:-2px 0 8px}
+.chip-hint b{color:var(--mint);font-weight:700}
+
+/* 肠道菌群模拟 */
+.gut-box{background:#071521;border:1px solid var(--line);border-radius:13px;padding:14px}
+.gut-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.gut-head p{margin:0;color:var(--mut);font-size:13.5px}
+.gut-chart{width:100%;height:auto;display:block}
+.gut-legend{display:grid;gap:6px;margin-top:10px}
+@media(min-width:760px){.gut-legend{grid-template-columns:1fr 1fr}}
+.gut-leg{display:flex;align-items:center;gap:9px;background:#081827;border:1px solid rgba(43,90,118,.65);border-radius:10px;padding:7px 11px;font-size:13.5px}
+.gut-leg i{flex:0 0 22px;height:4px;border-radius:99px}
+.gut-leg .gname{flex:1;min-width:0}
+.gut-leg .gname small{display:block;color:var(--dim);font-size:11.5px}
+.gut-leg .gval{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.gut-leg .gval b{color:var(--ink);font-size:16px}
+.gut-note{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+.gut-contrib{margin-top:12px}
+.gut-contrib h4{margin:0 0 7px;font-size:13.5px;color:var(--mut)}
+
+/* 药材功效弹窗 */
+.herb-modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(2,8,14,.72);backdrop-filter:blur(4px)}
+.herb-modal.on{display:flex}
+.herb-sheet{
+  width:min(640px,100%);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#0c2233,#071521);
+  border:1px solid var(--line2);border-bottom:0;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:0 -18px 60px rgba(0,0,0,.5);
+}
+@media(min-width:680px){
+  .herb-modal{align-items:center;padding:22px}
+  .herb-sheet{border-bottom:1px solid var(--line2);border-radius:20px;padding-bottom:20px}
+}
+.herb-sheet-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.herb-sheet h2{margin:0;font-size:27px;line-height:1.2}
+.herb-sheet .sheet-cat{display:inline-block;margin-top:7px;color:#a5f3fc;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.08);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
+.sheet-close{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#081827;border:1px solid var(--line2);color:var(--ink);font-size:20px;line-height:1}
+.sheet-close:hover{border-color:var(--cyan)}
+.sheet-effect{
+  margin:15px 0 0;background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(52,211,153,.07));
+  border:1px solid rgba(34,211,238,.4);border-radius:13px;padding:13px 15px;font-size:16px;line-height:1.65;
+}
+.sheet-effect small{display:block;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:3px}
+.sheet-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.sheet-meta div{background:#071521;border:1px solid rgba(43,90,118,.65);border-radius:11px;padding:9px 12px}
+.sheet-meta small{display:block;color:var(--dim);font-size:11.5px}
+.sheet-meta b{font-size:14.5px;font-weight:600}
+.sheet-meta b.over{color:var(--org)}
+.sheet h3,.herb-sheet h3{margin:16px 0 8px;font-size:15px}
+.dim-strength{display:grid;grid-template-columns:82px 1fr 52px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.dim-strength .bar{margin:0}
+.dim-strength .sv{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.sheet-warn{border-radius:11px;padding:10px 13px;margin:7px 0;font-size:14px;background:#081827;border:1px solid rgba(251,191,36,.55);color:#fde68a}
+.sheet-warn.danger{border-color:rgba(251,113,133,.7);color:#fecdd3}
+.sheet-note{color:var(--dim);font-size:12.5px;margin:13px 0 0}
 .cols3{display:grid;gap:10px}
 @media(min-width:760px){.cols3{grid-template-columns:1fr 1fr 1fr}}
 .profile-box{background:#071521;border:1px solid var(--line);border-radius:13px;padding:12px 14px}
@@ -325,7 +382,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:17px;color:v
     <div>
       <div class="console-label"><i></i>中药结构测试台</div>
       <h1>中药测试 <span class="g">· 网页版</span></h1>
-      <p class="sub">先按调理方向分类找方，再看方歌、组成、主治与适合 / 不适合人群；也可以粘贴任意方剂，立刻跑十二维结构分。</p>
+      <p class="sub">先按调理方向分类找方，点开看方歌、组成、肠道菌群模拟与适合 / 不适合人群，点药名看单味药功效；也可以粘贴任意方剂，立刻跑十二维结构分。</p>
     </div>
     <div class="hero-side">
       <span class="badge">测试数据（模拟）· 非处方</span>
@@ -444,6 +501,8 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:17px;color:v
         <li><b>120方榜单分</b><br>每日模拟快照（人体 / 小白鼠 / 风险三项），与组成的模型结构分口径不同；载入测试台可按组成重算。</li>
         <li><b>主治 / 适合 / 不适合</b><br>由组成结构推导（主导维度 + 寒热 + 毒性 / 过敏 / 流通强度），是模型概括，不是临床结论。</li>
         <li><b>分类口径</b><br>方剂按生成主题归类，药材按功效归类；分类只用于查找与对比，不代表疗效排序。</li>
+        <li><b>肠道菌群模拟</b><br>每方点开有双歧杆菌、Akkermansia、产丁酸菌、SCFA 与肠屏障五条 30 天曲线，基线指数 50。双歧 / 丁酸 / SCFA / 屏障由模型菌群友好度映射，Akkermansia 由养菌、化湿、健脾、滋阴维度合成，清热 / 流通偏强与风险会扣分。全部为测试数据（模拟），不是实测菌群结果。</li>
+        <li><b>单味药功效</b><br>点配方里的药名可看功效概述、作用维度、性味归经与常用量；功效由药材分类与十二维权重概括，性味归经为中药学通行记载的概括。</li>
       </ul>
     </div>
   </section>
@@ -451,6 +510,9 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:17px;color:v
   <footer>
     <p>全部方剂与分数均为数学模型<b>测试数据（模拟）</b>，不是真实人体 / 动物试验结果，不是处方，<b>不可照方服用</b>；用药请咨询中医师。药材性味归经与常用量为中药学通行记载的概括。</p>
   </footer>
+</div>
+<div class="herb-modal" id="herbModal" aria-hidden="true">
+  <div class="herb-sheet" role="dialog" aria-modal="true" aria-labelledby="herbSheetTitle" id="herbSheet"></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -483,15 +545,204 @@ $("stats").innerHTML=
 
 function riskCls(r){return r>=0.5?"risk-h":r>=0.2?"risk-m":"risk-l"}
 function riskTxt(r){return (r>=0.5?"高风险":r>=0.2?"中风险":"低风险")}
-function chips(items){return '<div class="chips">'+items.map(function(i){return '<span class="chip">'+esc(i.name)+' <b>'+i.dose+'g</b></span>'}).join("")+"</div>"}
+function chips(items){
+  return '<div class="chips">'+items.map(function(i){
+    return '<button type="button" class="chip" data-herb-detail="'+esc(i.name)+'" data-dose="'+i.dose+'" aria-haspopup="dialog" title="点开看'+esc(i.name)+'的功效">'+esc(i.name)+' <b>'+i.dose+'g</b><span class="chip-go">功效 ›</span></button>';
+  }).join("")+"</div>";
+}
+
+/* ---------- 单味药功效弹窗 ---------- */
+var HERB_BY_NAME={};
+T.HERBS.forEach(function(h){
+  HERB_BY_NAME[h.name]=h;
+  (h.alias||[]).forEach(function(al){if(!HERB_BY_NAME[al])HERB_BY_NAME[al]=h});
+});
+var DIM_PHRASE={
+  jianpi:"健脾助运化",buqi:"补气益气",ganshen:"补益肝肾精血",anshen:"养心安神",
+  ziyin:"滋阴润养",wenyang:"温阳助阳",huashi:"化湿祛湿",qingre:"清解热象",
+  yangjun:"菌群友好",huoxue:"活血化瘀",xingqi:"行气理气",jiebiao:"发散解表"
+};
+function dimLabel(key){
+  var d=T.DIMS.filter(function(x){return x.key===key})[0];
+  return d?d.label:key;
+}
+function herbEffectText(h){
+  var keys=Object.keys(h.s).sort(function(a,b){return h.s[b]-h.s[a]});
+  var main=keys.filter(function(k){return h.s[k]>=1.5}).map(function(k){return DIM_PHRASE[k]||dimLabel(k)});
+  var sub=keys.filter(function(k){return h.s[k]<1.5}).map(function(k){return DIM_PHRASE[k]||dimLabel(k)});
+  if(!main.length&&keys.length)main=[DIM_PHRASE[keys[0]]||dimLabel(keys[0])];
+  var txt="以"+main.join("、")+"为主";
+  if(sub.length)txt+="，兼"+sub.join("、");
+  return txt+"；属「"+h.cat+"」类。";
+}
+var lastHerbTrigger=null;
+function openHerb(name,dose){
+  var h=HERB_BY_NAME[name],sheet=$("herbSheet"),modal=$("herbModal");
+  var head='<div class="herb-sheet-top"><div><h2 id="herbSheetTitle">'+esc(name)+'</h2>'+
+    (h?'<span class="sheet-cat">'+esc(h.cat)+'</span>':'<span class="sheet-cat">名录药</span>')+
+    '</div><button type="button" class="sheet-close" data-herb-close aria-label="关闭功效详情">×</button></div>';
+  if(!h){
+    sheet.innerHTML=head+
+      '<div class="sheet-effect"><small>功效</small>这味药在 11,495 种名录中可被识别，但暂无详细参数（性味、归经、维度权重未收录），因此不计入十二维结构分，也不编造功效说明。</div>'+
+      (dose?'<div class="sheet-meta"><div><small>本方用量</small><b>'+esc(dose)+'g</b></div></div>':"")+
+      '<p class="sheet-note">测试数据（模拟）· 非处方，不可照方服用。</p>'+
+      '<div class="actions"><button type="button" class="btn ghost" data-herb-close>关闭</button></div>';
+  }else{
+    var doseNote="",doseCls="";
+    if(dose){
+      var dnum=Number(dose);
+      if(dnum>h.dose[1]){doseNote=" · 高于常用量上限";doseCls=" over"}
+      else if(dnum<h.dose[0])doseNote=" · 低于常用量下限";
+      else doseNote=" · 在常用量内";
+    }
+    var strengths=Object.keys(h.s).sort(function(a,b){return h.s[b]-h.s[a]}).map(function(k){
+      var v=h.s[k],lv=v>=2.5?"强":v>=1.5?"中":"轻";
+      return '<div class="dim-strength"><span>'+esc(dimLabel(k))+'</span><span class="bar"><i style="width:'+Math.round(v/3*100)+'%"></i></span><span class="sv">'+lv+' · '+v+'</span></div>';
+    }).join("");
+    var warns="";
+    if(h.citrus)warns+='<div class="sheet-warn danger">柑橘类药材：陈皮 / 柑橘过敏者慎用，模型已单独标红提示。</div>';
+    if(h.toxic)warns+='<div class="sheet-warn danger">毒性标记：须炮制或医师指导，不可自行使用。</div>';
+    if(h.warn)warns+='<div class="sheet-warn">'+esc(h.warn)+'</div>';
+    if(h.xing>=2)warns+='<div class="sheet-warn">行气 / 破气力强（强度 '+h.xing+'），模型只标记提示。</div>';
+    sheet.innerHTML=head+
+      '<div class="sheet-effect"><small>功效概述</small>'+esc(herbEffectText(h))+'</div>'+
+      '<div class="sheet-meta">'+
+      '<div><small>性味</small><b>性'+T.tempLabel(h.temp)+' · 味'+esc(h.flavor)+'</b></div>'+
+      '<div><small>归经</small><b>'+esc(h.meridian)+'经</b></div>'+
+      '<div><small>常用量</small><b>'+h.dose[0]+"–"+h.dose[1]+'g</b></div>'+
+      (dose?'<div><small>本方用量</small><b class="'+doseCls.trim()+'">'+esc(dose)+'g'+doseNote+'</b></div>'
+           :'<div><small>分类</small><b>'+esc(h.cat)+'</b></div>')+
+      (h.alias&&h.alias.length?'<div><small>别名 / 炮制品</small><b>'+esc(h.alias.join("、"))+'</b></div>':"")+
+      '</div>'+
+      '<h3>作用维度（模型权重 0–3）</h3>'+strengths+
+      (warns?'<h3>提醒</h3>'+warns:"")+
+      '<p class="sheet-note">功效由药材分类与十二维权重概括，性味归经与常用量为中药学通行记载的概括；测试数据（模拟）· 非处方，不可照方服用。</p>'+
+      '<div class="actions"><button type="button" class="btn" data-herb-add="'+esc(h.name)+'" data-dose="'+Math.round((h.dose[0]+h.dose[1])/2)+'">+ 加入测试台</button>'+
+      '<button type="button" class="btn ghost" data-herb-close>关闭</button></div>';
+  }
+  modal.classList.add("on");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  sheet.scrollTop=0;
+  var closeBtn=sheet.querySelector(".sheet-close");
+  if(closeBtn)closeBtn.focus();
+}
+function closeHerb(){
+  var modal=$("herbModal");
+  modal.classList.remove("on");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  if(lastHerbTrigger&&lastHerbTrigger.focus)lastHerbTrigger.focus();
+}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var detailBtn=t.closest?t.closest("[data-herb-detail]"):null;
+  if(detailBtn){
+    lastHerbTrigger=detailBtn;
+    openHerb(detailBtn.dataset.herbDetail,detailBtn.dataset.dose||"");
+    return;
+  }
+  if(t.closest&&t.closest("[data-herb-close]")){closeHerb();return}
+  var addBtn=t.closest?t.closest("[data-herb-add]"):null;
+  if(addBtn){
+    var cur=$("ftext").value.trim();
+    $("ftext").value=(cur?cur.replace(/，?$/,"，"):"")+addBtn.dataset.herbAdd+addBtn.dataset.dose+"g";
+    toast(addBtn.dataset.herbAdd+" 已加入测试台");
+    closeHerb();
+    return;
+  }
+  if(t===$("herbModal"))closeHerb();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("herbModal").classList.contains("on"))closeHerb();
+});
+
+/* ---------- 肠道菌群模拟（测试数据） ---------- */
+function akkScore(a){
+  var d=a.dims;
+  var v=0.45*d.yangjun+0.22*d.huashi+0.20*d.jianpi+0.13*d.ziyin;
+  if(d.qingre>60)v-=(d.qingre-60)*0.25;
+  if(a.flow>45)v-=(a.flow-45)*0.22;
+  v-=a.risk*8;
+  return Math.max(3,Math.min(95,Math.round(v)));
+}
+function gutSeries(a){
+  var defs=[
+    {key:"bifido",label:"双歧杆菌",sub:"Bifidobacterium",color:"#34d399",score:a.gut.bifido,tau:9},
+    {key:"akk",label:"Akkermansia",sub:"嗜黏蛋白阿克曼菌",color:"#22d3ee",score:akkScore(a),tau:12},
+    {key:"butyrate",label:"产丁酸菌",sub:"丁酸盐生成菌群",color:"#f5c451",score:a.gut.butyrate,tau:10},
+    {key:"scfa",label:"SCFA",sub:"短链脂肪酸",color:"#38bdf8",score:a.gut.scfa,tau:6},
+    {key:"barrier",label:"肠屏障",sub:"屏障完整度",color:"#fb7185",score:a.gut.barrier,tau:14}
+  ];
+  var days=[0,3,7,14,21,30];
+  defs.forEach(function(s){
+    s.end=Math.round(32+s.score*0.62);
+    s.points=days.map(function(day){
+      var f=(1-Math.exp(-day/s.tau))/(1-Math.exp(-30/s.tau));
+      return {day:day,value:50+(s.end-50)*f};
+    });
+  });
+  return defs;
+}
+function gutHtml(items,a){
+  var series=gutSeries(a);
+  var W=640,H=320,L=38,R=14,Tp=14,B=32,iw=W-L-R,ih=H-Tp-B;
+  var ends=series.map(function(s){return s.end}).concat([50]);
+  var lo0=Math.min.apply(null,ends),hi0=Math.max.apply(null,ends);
+  var pad=Math.max(7,(hi0-lo0)*0.3);
+  var lo=Math.max(0,Math.floor(lo0-pad)),hi=Math.min(100,Math.ceil(hi0+pad));
+  if(hi-lo<32){lo=Math.max(0,lo-Math.ceil((32-(hi-lo))/2));hi=Math.min(100,lo+32)}
+  function X(day){return L+iw*day/30}
+  function Y(v){return Tp+ih*(1-(v-lo)/(hi-lo))}
+  var ticks=[lo,Math.round(lo+(hi-lo)/3),Math.round(lo+(hi-lo)*2/3),hi];
+  var grid=ticks.map(function(v){
+    return '<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="#1d3d52" stroke-width="1"/>'+
+      '<text x="'+(L-6)+'" y="'+(Y(v)+4)+'" fill="#75909e" font-size="11" text-anchor="end">'+v+'</text>';
+  }).join("")+
+  '<line x1="'+L+'" y1="'+Y(50)+'" x2="'+(W-R)+'" y2="'+Y(50)+'" stroke="#2b5a76" stroke-width="1" stroke-dasharray="5 4"/>'+
+  '<text x="'+(W-R)+'" y="'+(Y(50)-6)+'" fill="#75909e" font-size="11" text-anchor="end">基线 50</text>';
+  var xlab=[0,7,14,21,30].map(function(day){
+    return '<text x="'+X(day)+'" y="'+(H-10)+'" fill="#75909e" font-size="11" text-anchor="middle">'+(day===0?"基线":"第"+day+"天")+'</text>';
+  }).join("");
+  var lines=series.map(function(s){
+    var pts=s.points.map(function(p){return X(p.day).toFixed(1)+","+Y(p.value).toFixed(1)}).join(" ");
+    var last=s.points[s.points.length-1];
+    return '<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'+
+      '<circle cx="'+X(last.day)+'" cy="'+Y(last.value)+'" r="4" fill="'+s.color+'"/>';
+  }).join("");
+  var legend=series.map(function(s){
+    var delta=s.end-50;
+    return '<div class="gut-leg"><i style="background:'+s.color+'"></i><span class="gname">'+esc(s.label)+
+      '<small>'+esc(s.sub)+' · 友好度分 '+s.score+'</small></span>'+
+      '<span class="gval">50 → <b>'+s.end+'</b> <span class="'+(delta>=0?"up":"dn")+'">'+(delta>=0?"▲ +":"▼ ")+delta+'</span></span></div>';
+  }).join("");
+  var contrib=items.map(function(i){
+    var h=HERB_BY_NAME[i.name];
+    return h&&h.s.yangjun?{name:i.name,dose:i.dose,w:h.s.yangjun*Math.min(i.dose,15)}:null;
+  }).filter(Boolean).sort(function(x,y){return y.w-x.w}).slice(0,6);
+  var factors=[];
+  if(a.dims.qingre>60)factors.push("清热偏强，Akkermansia 模拟已扣分");
+  if(a.flow>45)factors.push("活血 / 行气 / 发散流通偏强，菌群模拟已扣分");
+  if(a.risk>=0.5)factors.push("本方风险偏高，菌群模拟已扣分");
+  if(!contrib.length)factors.push("本方没有养菌维度药味，曲线以回落为主");
+  return '<div class="gut-box">'+
+    '<div class="gut-head"><p>五条曲线 = 30 天菌群指数（基线 50），由本方组成结构推导。</p><span class="badge">测试数据（模拟）</span></div>'+
+    '<svg class="gut-chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="肠道菌群模拟曲线：双歧杆菌、Akkermansia、产丁酸菌、SCFA 与肠屏障的 30 天指数变化">'+grid+xlab+lines+'</svg>'+
+    '<div class="gut-legend">'+legend+'</div>'+
+    (contrib.length?'<div class="gut-contrib"><h4>养菌贡献药味（点开看功效）</h4>'+chips(contrib)+'</div>':"")+
+    (factors.length?'<p class="gut-note">'+esc(factors.join("；"))+'。</p>':"")+
+    '<p class="gut-note">指数由模型菌群友好度映射（Akkermansia 由养菌 / 化湿 / 健脾 / 滋阴维度合成），是数学模拟，不是实测菌群结果，不作服用依据。</p></div>';
+}
 function profileHtml(p){
   function ul(t,arr,cls){return '<div class="profile-box '+cls+'"><h3>'+t+"</h3><ul>"+arr.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}
   return '<div class="cols3">'+ul("主治方向",p.treats,"treats")+ul("适合什么人",p.suitable,"suitable")+ul("不合适什么人",p.unsuitable,"unsuitable")+"</div>";
 }
-function detailHtml(name,theme,items,p,fangge,risk){
+function detailHtml(name,theme,items,p,fangge,risk,a){
   return '<div class="detail"><h3><span class="step">01</span>方歌 · '+esc(name)+'</h3><p class="fangge">'+fangge.map(esc).join("<br>")+"</p>"+
-   '<h3><span class="step">02</span>配方组成（'+items.length+" 味 · 共 "+items.reduce(function(s,i){return s+i.dose},0).toFixed(0)+"g）</h3>"+chips(items)+
-   '<h3><span class="step">03</span>结构画像</h3>'+profileHtml(p)+
+   '<h3><span class="step">02</span>配方组成（'+items.length+" 味 · 共 "+items.reduce(function(s,i){return s+i.dose},0).toFixed(0)+"g）</h3>"+
+   '<p class="chip-hint">点任意<b>药名</b>，看这味药的功效、性味归经与提醒。</p>'+chips(items)+
+   (a?'<h3><span class="step">03</span>肠道菌群模拟 · 30 天</h3>'+gutHtml(items,a):"")+
+   '<h3><span class="step">'+(a?"04":"03")+'</span>结构画像</h3>'+profileHtml(p)+
    '<div class="actions"><button class="btn" data-load="'+esc(name)+'" data-text="'+esc(items.map(function(i){return i.name+i.dose+"g"}).join("，"))+'">载入测试台跑分</button>'+
    '<button class="btn ghost" data-copy="'+esc(name+"："+items.map(function(i){return i.name+i.dose+"g"}).join("，"))+'">复制组成</button></div></div>';
 }
@@ -507,7 +758,7 @@ $("pinToggle").onclick=function(){
   var d=$("pinDetail");
   if(d.innerHTML){d.innerHTML="";this.textContent="展开方歌与组成";return}
   var names=T.SHENRONG.display.map(function(x){return x[0].replace(/（后下）/,"")});
-  d.innerHTML=detailHtml("参茸大补汤","",sr.items,srP,T.fangGe(names,"脾肾两虚精血亏","脾肾双补填精血",srA.risk),srA.risk);
+  d.innerHTML=detailHtml("参茸大补汤","",sr.items,srP,T.fangGe(names,"脾肾两虚精血亏","脾肾双补填精血",srA.risk),srA.risk,srA);
   this.textContent="收起";bindDetail(d);
 };
 
@@ -562,7 +813,7 @@ function renderRank(){
     eff:function(x){return -(x.r.score/(0.15+x.r.risk))}}[sort];
   list.sort(function(a,b){return key(a)-key(b)});
   var shown=list.slice(0,rankLimit);
-  $("rankCount").innerHTML="当前分类 <b>"+esc(activeTheme||"全部方剂")+"</b> · 显示 "+shown.length+" / "+list.length+" 方（全榜 120 方）· 点开看方歌、组成与适合人群";
+  $("rankCount").innerHTML="当前分类 <b>"+esc(activeTheme||"全部方剂")+"</b> · 显示 "+shown.length+" / "+list.length+" 方（全榜 120 方）· 点开看方歌、组成、菌群模拟，点药名看功效";
   $("rankMore").style.display=list.length>shown.length?"":"none";
   $("rankMore").textContent="继续显示（还剩 "+(list.length-shown.length)+" 方）";
   $("rankAll").style.display=list.length>shown.length?"":"none";
@@ -588,7 +839,7 @@ function renderRank(){
       if(!open){slot.innerHTML="";return}
       var x=rows.filter(function(y){return y.r.id===Number(el.dataset.id)})[0];
       slot.innerHTML=detailHtml(x.name,x.f.theme,x.f.items,x.p,
-        T.fangGeForSim(x.f.theme,x.f.items.map(function(i){return i.name}),x.r.risk),x.r.risk);
+        T.fangGeForSim(x.f.theme,x.f.items.map(function(i){return i.name}),x.r.risk),x.r.risk,x.a);
       bindDetail(slot);
     };
   });
@@ -693,15 +944,13 @@ function runBench(){
    '<div class="big"><b class="'+riskCls(a.risk)+'">'+a.risk.toFixed(2)+"</b><span>风险分 · "+riskTxt(a.risk)+"</span></div>"+
    '<div class="big"><b>'+a.count+" 味</b><span>共 "+a.totalDose.toFixed(0)+"g</span></div>"+
    '<div class="big"><b style="font-size:22px;padding-top:6px">'+tempTxt(a.tempIndex)+"</b><span>寒热指数 "+a.tempIndex.toFixed(2)+"</span></div></div>"+
-   '<div class="card"><h3>组成与人群画像</h3>'+chips(items)+
+   '<div class="card"><h3>组成与人群画像</h3><p class="chip-hint">点任意<b>药名</b>，看这味药的功效。</p>'+chips(items)+
    (parsed.unknown.length?'<p class="note">未识别药味（未计入）：'+esc(parsed.unknown.join("、"))+"</p>":"")+
    "<h3 style='margin-top:16px'>主治 / 适合 / 不合适</h3>"+profileHtml(p)+"</div>"+
    '<div class="card"><h3>十二维结构分 · 按强度排序</h3>'+dims.map(function(d,i){
      return '<div class="dimrow"><span class="dim-no">'+String(i+1).padStart(2,"0")+'</span><span>'+d.label+'</span><span class="bar"><i style="width:'+a.dims[d.key]+'%"></i></span><span class="v">'+a.dims[d.key].toFixed(0)+"</span></div>"}).join("")+
    '<p class="note">流通分（活血 / 行气 / 发散均值，不进综合分）：'+a.flow.toFixed(1)+"</p></div>"+
-   '<div class="card"><h3>菌群友好度（模拟）</h3><div class="gut">'+
-   [["短链脂肪酸",a.gut.scfa],["肠屏障",a.gut.barrier],["丁酸盐",a.gut.butyrate],["双歧杆菌友好",a.gut.bifido]].map(function(g){
-     return '<div class="big"><b>'+g[1]+"</b><span>"+g[0]+"</span></div>"}).join("")+"</div></div>"+
+   '<div class="card"><h3>肠道菌群模拟 · 30 天</h3>'+gutHtml(items,a)+"</div>"+
    '<div class="card"><h3>精气神 30 天模拟（起点 55）</h3><p class="note">精 '+last["精"].toFixed(0)+" · 气 "+last["气"].toFixed(0)+" · 神 "+last["神"].toFixed(0)+"（结构推演，不是疗效承诺）</p></div>"+
    '<div class="card"><h3>风险与提醒</h3>'+a.warnings.map(function(w){
      return '<div class="warn '+w.level+'">'+esc(w.text)+"</div>"}).join("")+"</div>";
@@ -780,6 +1029,7 @@ function renderHerbs(){
      '<div><small>分类</small><b>'+esc(h.cat)+'</b></div></div>'+
      (herbDimTags(h)?'<div class="tags">'+herbDimTags(h)+"</div>":"")+
      (h.warn?'<p class="risk-h">'+esc(h.warn)+"</p>":"")+
+     '<button class="add" data-herb-detail="'+esc(h.name)+'" aria-haspopup="dialog">查看功效 ›</button> '+
      '<button class="add" data-herb="'+esc(h.name)+'" data-dose="'+Math.round((h.dose[0]+h.dose[1])/2)+'">+ 加入测试台</button></article>';
   }).join("")||'<p class="empty">没找到这味药，换个分类或关键词试试。</p>';
   $("herbMore").style.display=list.length>herbLimit?"":"none";
