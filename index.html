@@ -225,12 +225,6 @@ nav{align-items:flex-start}
 .catbox a small{color:#8fb6bc;text-align:right}
 .catbox a:hover,.catbox a:focus-visible{border-color:#2ee6a8}
 /* 经络 */
-.appcard{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:linear-gradient(150deg,#1d1830,#07332f);border:1px solid #8a6fd6;border-radius:16px;padding:16px}
-@media(max-width:640px){.appcard{grid-template-columns:1fr}}
-.appcard h3{margin:0 0 6px;font-size:19px;color:#e3d7ff}
-.applinks{display:flex;flex-wrap:wrap;gap:9px}
-.applinks a{display:inline-flex;align-items:center;min-height:48px;padding:10px 17px;border-radius:12px;text-decoration:none;font-weight:800;background:linear-gradient(90deg,#8a6fd6,#2ee6a8);color:#10102a}
-.applinks a.alt{background:#04182b;color:#c9a7ff;border:1px solid #8a6fd6}
 .mergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:12px}
 .mergrid .card.now{border-color:#ffc46b;box-shadow:0 0 0 1px #ffc46b88}
 .merwrap{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:16px;align-items:start;margin-top:14px}
@@ -249,7 +243,7 @@ nav{align-items:flex-start}
 #glBox canvas{display:block;width:100%;height:100%}
 #glHint{position:absolute;left:10px;bottom:10px;right:10px;pointer-events:none;font-size:12.5px;color:#bfe9e2;background:#04182bcc;border:1px solid #16465e;border-radius:10px;padding:7px 10px;line-height:1.55}
 @media(max-width:640px){#glBox{height:400px}}
-#errToast{position:fixed;left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;max-width:min(340px,calc(100vw - 100px));background:#2c2410f2;border:1px solid #ffc46b;color:#ffe1a8;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.6;box-shadow:0 8px 24px #000a}
+#errToast{pointer-events:none;position:fixed;left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;max-width:min(340px,calc(100vw - 100px));background:#2c2410f2;border:1px solid #ffc46b;color:#ffe1a8;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.6;box-shadow:0 8px 24px #000a}
 section{scroll-margin-top:118px}
 @media(max-width:640px){section{scroll-margin-top:150px}}
 /* 五大分类 / 搜索置顶 / 底部导航 / 睡眠 */
@@ -641,16 +635,7 @@ button,a{touch-action:manipulation}
 </section>
 
 
-<section id="meridian"><h2><i>经络</i> 知源经络 · 十二经络与 361 穴位</h2><p class="sub">接入知源经络穴位 APP（原中济经络穴位）：本页提供十二经络循行示意、361 个经穴名录速查与子午流注当令经络，并与人体模型、中药医书互联；3D 精细取穴请打开 APP。经络穴位为传统理论与教学参考，非诊断、非医疗建议，针灸艾灸请由专业人员操作。<span class="badge sim">传统理论参考</span></p>
-<div class="appcard">
-<div><h3>📱 知源经络穴位 APP</h3>
-<p class="note" style="margin:0">3D 人体经络穴位与解剖模型、十二正经与奇经八脉、取穴视频等（开发者：重庆知源健康管理有限公司）。未检索到官方网页版，网页端用下方经络模块，精细 3D 请装 APP；免费下载、含内购会员，以应用商店页面为准。</p></div>
-<div class="applinks">
-<a href="https://apps.apple.com/cn/app/%E7%9F%A5%E6%BA%90%E7%BB%8F%E7%BB%9C%E7%A9%B4%E4%BD%8D-3d%E4%BA%BA%E4%BD%93%E8%A7%A3%E5%89%96%E4%B8%8E%E4%B8%AD%E5%8C%BB%E9%92%88%E7%81%B8%E6%8E%A8%E6%8B%BF%E8%88%8C%E8%AF%8A%E7%9C%9F%E4%BA%BA%E8%A7%86%E9%A2%91%E5%9B%BE%E8%B0%B1%E5%A4%A7%E5%85%A8/id1554030035?platform=mac" target="_blank" rel="noopener">🍎 App Store 下载（iPhone / iPad / Mac）</a>
-<a class="alt" href="https://r.app.xiaomi.com/details?id=com.mc.acupoint_3d" target="_blank" rel="noopener">🤖 安卓下载（小米应用商店）</a>
-</div>
-<p class="note" style="margin:0;grid-column:1/-1">其他安卓机型：在手机自带应用商店（华为 / 应用宝 / OPPO / vivo 等）搜索「知源经络穴位」安装认准开发者「重庆知源健康管理有限公司」，勿下第三方改包。</p>
-</div>
+<section id="meridian"><h2><i>经络</i> 知源经络 · 十二经络与 361 穴位</h2><p class="sub">本页直接提供十二经络循行示意、361 个经穴名录速查与子午流注当令经络，并与人体模型、中药医书互联，无需下载任何 APP。经络穴位为传统理论与教学参考，非诊断、非医疗建议，针灸艾灸请由专业人员操作。<span class="badge sim">传统理论参考</span></p>
 <div id="merNow"><span id="merNowText">按所选城市当地时间计算当令经络…</span><button type="button" id="merNowBtn">查看当令经络</button></div>
 <h3 style="margin:20px 0 4px">十二经络 · 循行与主治</h3>
 <p class="note" style="margin:0">金框为子午流注当令经络（随上方城市当地时间变化）。点任意经络看循行图、主治方向与重点穴位。</p>
@@ -662,7 +647,7 @@ button,a{touch-action:manipulation}
 <div class="linkchips" id="merLinks"></div></div>
 </div>
 <h3 style="margin:24px 0 4px">361 经穴名录 · 重点穴定位主治速查</h3>
-<p class="note" style="margin:0">十二经 309 穴 + 任脉 24 穴 + 督脉 28 穴 = 361 穴。重点穴位附定位与主治参考；其余穴位列归经与该经主治方向，精确体表定位请在知源经络 APP 的 3D 模型上核对。名录滚动到此处才渲染，搜索即时过滤。</p>
+<p class="note" style="margin:0">十二经 309 穴 + 任脉 24 穴 + 督脉 28 穴 = 361 穴。重点穴位附定位与主治参考；其余穴位列归经与该经主治方向，精确体表定位请以专业经络图谱核对。名录滚动到此处才渲染，搜索即时过滤。</p>
 <input class="tcmsearch" id="pointSearch" type="search" placeholder="搜索穴位：穴名 / 经络 / 主治，如 足三里、胃经、失眠" autocomplete="off" aria-label="搜索穴位">
 <div class="chips" id="pointChips" aria-label="按经络筛选穴位"></div>
 <p class="note" id="pointCount" style="margin:10px 0 0">穴位名录待加载…</p>
@@ -915,7 +900,7 @@ button,a{touch-action:manipulation}
 <a href="#catalog" data-open-music data-sec="music"><b>🎵</b>音乐</a>
 </nav>
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。知源经络穴位 APP 为第三方应用（重庆知源健康管理有限公司），本页仅提供公开应用商店入口，未检索到官方网页版；十二经络、361 穴名录与三维模型为教学示意。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。十二经络、361 穴名录与三维模型为教学示意。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="window.dispatchEvent(new Event('leaflet-ready'))"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -3406,7 +3391,7 @@ var p=ALL_POINTS.filter(function(x){return x.code===code})[0];if(!p)return;
 var d=$('pointDetail');d.hidden=false;
 d.innerHTML='<b style="font-size:17px">'+esc(p.name)+'</b> <span class="badge sim">'+esc(p.mer.name)+' · '+p.code+'</span><br>'+
 (p.key?('<b>定位：</b>'+esc(p.key.split('|')[0])+'<br><b>主治参考：</b>'+esc(p.key.split('|')[1])+'。')
-:('<b>归经主治方向：</b>'+esc(p.mer.use)+'<br>本穴精确体表定位请在知源经络 APP 的 3D 模型或专业图谱上核对，本页不作取穴依据。'))+
+:('<b>归经主治方向：</b>'+esc(p.mer.use)+'<br>本穴精确体表定位请在专业经络图谱上核对，本页不作取穴依据。'))+
 '<br><span style="color:#93b8bd">穴位调理为传统理论参考，按压以舒适为度；针灸艾灸请由专业人员操作，持续不适请就医。</span>'+
 '<div class="linkchips"><button type="button" id="pointGoMer">🧭 看'+esc(p.mer.name)+'循行</button></div>';
 var b=$('pointGoMer');if(b)b.onclick=function(){selectMer(p.mer.id,false);
@@ -3429,7 +3414,7 @@ io.observe($('pointGrid'));
 window.__meridianCount=ALL_POINTS.length;
 }catch(e){
 var d=document.getElementById('merDetail');
-if(d)d.textContent='经络模块加载异常，已隔离不影响其他模块；可刷新页面重试，或打开知源经络 APP 查看。';
+if(d)d.textContent='经络模块加载异常，已隔离不影响其他模块；可刷新页面重试。';
 }}
 )();
 </script>
@@ -3714,7 +3699,7 @@ var CATS=[
 ['人体模型','#body','器官系统','人体 器官 精气神 热力图'],
 ['指标 · 生活 · 补剂','#fullver','完整版互联','指标 生活 补剂 模拟 维生素']]},
 {name:'🧭 中医经络',items:[
-['知源经络 · 361 穴','#meridian','APP入口','经络 穴位 知源 APP 下载 十二经络'],
+['知源经络 · 361 穴','#meridian','经络模块','经络 穴位 知源 十二经络'],
 ['中药医书互联','#tcm','218 部医书','中医 中药 医书 方剂 黄帝内经'],
 ['人体经络层','#body','穴位图层','经络穴位 人体模型 子午流注'],
 ['五运六气 · 子午流注','#wuyun','传统理论','运气 流注 时辰 养生']]},
