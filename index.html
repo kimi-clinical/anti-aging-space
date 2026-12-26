@@ -258,6 +258,17 @@ nav{align-items:flex-start}
 section{scroll-margin-top:118px}
 @media(max-width:640px){section{scroll-margin-top:150px}}
 /* 五大分类 / 搜索置顶 / 底部导航 / 睡眠 */
+.livrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #12384a;color:inherit;padding:11px 2px;cursor:pointer}
+.livrow .rank{width:30px;flex:none;color:#2ee6a8;font-weight:800;text-align:center}
+.livrow .main{flex:1;min-width:0}.livrow .main b{font-size:16px}
+.livrow small{color:#8fb6bc;line-height:1.55;display:block}
+.livrow .energy{flex:none;text-align:right}.livrow .energy b{font-size:22px;color:#ffc46b;display:block;line-height:1.1}
+.livrow .energy span{font-size:11px;color:#8fb6bc}
+.livrow.on{background:#07332f;border-radius:12px}
+.livtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px}
+.livtools input[type=search]{flex:1 1 200px;min-height:46px;background:#04182b;color:#e6f4f1;border:1px solid #1c5a72;border-radius:12px;padding:10px 13px}
+.livtools select{min-height:46px}
+#livMoreBtn{width:100%;min-height:48px;margin-top:12px;border-radius:12px;border:1px solid #1c5a72;background:#08233c;color:#7ef0c9;font-weight:700;cursor:pointer}
 .catitem{display:flex;gap:6px;margin-top:7px}
 .catitem a{flex:1;margin-top:0!important}
 .pinbtn{flex:none;width:44px;min-height:44px;border-radius:10px;border:1px solid #16465e;background:#04182b;color:#8fb6bc;cursor:pointer;font-size:17px}
@@ -887,13 +898,32 @@ button,a{touch-action:manipulation}
 </div>
 </section>
 
-<section id="livable"><h2><i>07</i> 全球宜居</h2><p class="sub">按你的权重重新排名：气候、医疗、生活成本、自然环境四维评分（参考性模拟评分）。<span class="badge sim">测试数据（模拟）</span></p>
+<section id="livable"><h2><i>07</i> 全球宜居 · 精力饮食测试</h2><p class="sub">自动跑测试结果：<b style="color:#ffc46b">里斯本精力 80 最高</b>，巴塞罗那 79、悉尼 78，洛杉矶 72、广州 68。现加入中国大陆直辖市、省会与重点城市 80+ 座，每城都有饮食建议与精力模拟分；点任意城市看一日精力餐盘。地中海清淡 + 高纤维发酵饮食精力最足。<span class="badge sim">测试数据（模拟）</span></p>
+<div class="metrics">
+<div class="metric"><b>80</b><span>全球最高 · 里斯本（模拟）</span></div>
+<div class="metric"><b>78</b><span>中国大陆最高 · 大理（模拟）</span></div>
+<div class="metric"><b id="livCountMetric">—</b><span>覆盖城市（全球 + 中国大陆）</span></div>
+<div class="metric"><b>72 / 68</b><span>洛杉矶 / 广州精力分（模拟）</span></div>
+</div>
+<div class="detail"><b>精力饮食公式（模拟结论）</b><br>清淡烹调 + 高纤维（全谷物、豆类、蔬菜）+ 发酵食物（酸奶、纳豆、泡菜、味噌、发酵豆制品）+ 优质蛋白与深海鱼 + 橄榄油/坚果，少精制糖、少油炸、晚餐不过饱。湿热城市重祛湿清淡，干冷城市重温润补水，高原城市重易消化与补水；具体到每座城市见下方点开详情。日常饮食参考，非医疗建议。</div>
+<div class="chips" id="livFilters" aria-label="城市范围">
+<button type="button" class="chip on" data-livfilter="all">全部城市</button>
+<button type="button" class="chip" data-livfilter="global">🌍 全球宜居</button>
+<button type="button" class="chip" data-livfilter="cn">🇨🇳 中国大陆 80+</button>
+</div>
+<div class="livtools">
+<input type="search" id="livSearch" placeholder="🔍 搜索城市，如：昆明 / 深圳 / 里斯本" autocomplete="off" aria-label="搜索宜居城市">
+<label style="font-size:14px;color:#bfe9e2">排序 <select id="livSort" aria-label="宜居排序"><option value="energy" selected>精力分</option><option value="livable">宜居综合（权重）</option><option value="clim">气候</option><option value="cost">成本友好</option></select></label>
+</div>
 <div class="ctrl">
 <label>气候权重 <output id="wClimOut"></output><input type="range" id="wClim" min="0" max="10" value="6"></label>
 <label>医疗权重 <output id="wMedOut"></output><input type="range" id="wMed" min="0" max="10" value="7"></label>
 <label>成本权重（越便宜越好）<output id="wCostOut"></output><input type="range" id="wCost" min="0" max="10" value="5"></label>
 <label>自然权重 <output id="wNatOut"></output><input type="range" id="wNat" min="0" max="10" value="5"></label></div>
-<div id="livableList"></div></section>
+<p class="note" id="livCount" style="margin:4px 0 0"></p>
+<div id="livableList"></div>
+<button type="button" id="livMoreBtn" hidden>显示全部城市</button>
+<div class="detail" id="livDetail" hidden></div></section>
 
 <section id="wuyun"><h2><i>08</i> 五运六气</h2><p class="sub">按干支推算岁运、司天在泉（传统运气学说参考，非医疗建议）。<span class="badge sim">传统理论参考</span></p>
 <div class="ctrl"><label>年份 <output id="yOut"></output><input type="range" id="year" min="2020" max="2035" value="2026"></label></div>
@@ -1021,7 +1051,7 @@ button,a{touch-action:manipulation}
 <a href="#catalog" data-open-music data-sec="music"><b>🎵</b>音乐</a>
 </nav>
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。十二经络、361 穴名录与三维模型为教学示意。身体不适请咨询医生。<br>访问统计说明：本页会向匿名计数服务发送计数请求，统计访问量与日期、来源渠道（微信/抖音/搜索/直接等粗分类）、设备与浏览器类别、你在本页所选的城市类别、点击的模块和停留时长区间，并记录访问 IP 用于安全统计；不记录姓名、账号、完整来源网址、设备指纹或 GPS 定位，计数请求参数中不附带定位。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。十二经络、361 穴名录与三维模型为教学示意。身体不适请咨询医生。</footer>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="window.dispatchEvent(new Event('leaflet-ready'))"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -2392,11 +2422,114 @@ bind('sCaf','sCafOut',function(v){return v+' 小时前'},renderSleep);
 bind('sLight','sLightOut',function(v){return v},renderSleep);
 bind('sReg','sRegOut',function(v){return v},renderSleep);
 if($('sNap'))bind('sNap','sNapOut',function(v){return v+' 分钟'},renderSleep);
-/* 07 livable */
-var CITIES=[["洛杉矶 · 美国",88,92,38,72],["昆明 · 中国",92,74,78,85],["三亚 · 中国",85,68,66,90],["成都 · 中国",76,80,82,74],["里斯本 · 葡萄牙",90,84,62,80],["冲绳 · 日本",84,88,58,92],["撒丁岛 · 意大利",89,80,64,94],["温哥华 · 加拿大",72,90,42,95],["墨尔本 · 澳大利亚",82,91,45,84],["清迈 · 泰国",80,70,88,82]];
-function renderLiv(){var w=[+$('wClim').value,+$('wMed').value,+$('wCost').value,+$('wNat').value],sum=w.reduce(function(a,b){return a+b},0)||1;
-var rows=CITIES.map(function(c){var s=Math.round((c[1]*w[0]+c[2]*w[1]+c[3]*w[2]+c[4]*w[3])/sum);return[c[0],s,c]}).sort(function(a,b){return b[1]-a[1]});
-$('livableList').innerHTML=rows.map(function(r,i){return '<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #12384a"><b style="width:26px;color:#2ee6a8">'+(i+1)+'</b><div style="flex:1;min-width:0">'+r[0]+'<div class="bar"><i style="width:'+r[1]+'%"></i></div><small style="color:#8fb6bc">气候 '+r[2][1]+' · 医疗 '+r[2][2]+' · 成本友好 '+r[2][3]+' · 自然 '+r[2][4]+'</small></div><b>'+r[1]+'</b></div>'}).join('')}
+/* 07 livable 全球宜居+中国大陆80+ 精力饮食（测试数据模拟） */
+var LIV_DIETS={
+med:['地中海清淡 · 高纤维发酵','橄榄油、全谷物、豆类、深海鱼、酸奶与发酵蔬菜为主，少红肉少精制糖；午餐吃饱、晚餐清淡，饭后散步晒太阳。'],
+coastal:['海滨清淡 · 优质蛋白','深海鱼虾贝、藻类、全谷物与时蔬轮换，发酵食物每天一份；海风大时注意保暖补水，少油炸海鲜。'],
+mild:['四季温和 · 均衡养菌','全谷物+豆制品+时蔬+发酵食物打底，蛋白鱼禽蛋奶轮换；顺季节吃当地菜，七八分饱。'],
+jiangnan:['江南清润 · 少油少甜','清蒸水产、豆制品、笋菇时蔬与杂粮饭，控糖控油；梅雨季多吃薏米赤小豆、冬瓜等清淡祛湿食材。'],
+humid:['湿热清淡 · 祛湿养脾','少油少辣少冰饮，多冬瓜、薏米、赤小豆、山药、清蒸鱼与绿叶菜；发酵食物小份常吃，晚餐提前不过饱。'],
+basin:['盆地祛湿 · 控辣控油','火锅烧烤偶尔解馋，日常清汤、杂粮、豆制品与时蔬；花椒辣椒减量，配酸奶/发酵豆制品护肠胃。'],
+north:['北方温润 · 补水防燥','杂粮面食配豆制品、炖菜与发酵酸菜，优质蛋白足量；干燥季多喝水、多吃梨银耳等润燥食物，少盐少腌制。'],
+dryCold:['干冷温补 · 防燥保暖','温热汤羹、羊牛肉适量配根茎菜与全谷物，发酵乳制品常吃；补水润燥，少烈酒少油炸。'],
+plateau:['高原易消化 · 补水慢食','少量多餐、细嚼慢咽，青稞/杂粮、牦牛肉与奶制品适量，多喝水；初到高原先清淡，忌暴饮暴食与饮酒。'],
+tropical:['热带清凉 · 补水补钾','椰子水、热带水果适量，鱼虾、豆制品与凉拌时蔬；少冰饮少甜饮，出汗多时补水补电解质。'],
+mountain:['山地清鲜 · 菌菇豆蔬','菌菇、豆制品、山野菜与杂粮为主，发酵食物常备；清淡烹调，蛋白鱼禽蛋轮换。']};
+var LIV_TYPE={med:[90,82],coastal:[86,88],mild:[82,80],jiangnan:[80,78],humid:[72,76],basin:[70,72],north:[68,70],dryCold:[64,72],plateau:[70,92],tropical:[78,86],mountain:[84,92]};
+/* [城市, 精力分, 气候饮食类型, 当地精力食材, 医疗, 成本友好] 全部为测试数据（模拟） */
+var LIV_GLOBAL=[
+['里斯本 · 葡萄牙',80,'med','沙丁鱼、橄榄油、豆子汤、酸面包、酸奶',84,62],
+['巴塞罗那 · 西班牙',79,'med','海鲜饭（少油版）、番茄、橄榄油、鹰嘴豆、酸奶',86,58],
+['悉尼 · 澳大利亚',78,'coastal','三文鱼、牛油果、全麦面包、酸奶、莓果',90,42],
+['撒丁岛卡利亚里 · 意大利',77,'med','羊奶酪、豆类、番茄、全谷物、橄榄油',80,64],
+['瓦伦西亚 · 西班牙',77,'med','海鲜、柑橘、豆类、橄榄油、发酵蔬菜',85,60],
+['墨尔本 · 澳大利亚',76,'coastal','深海鱼、全谷物、酸奶、坚果、时蔬',91,45],
+['冲绳 · 日本',76,'coastal','海藻、豆腐、苦瓜、紫薯、味噌汤',88,58],
+['奥克兰 · 新西兰',76,'coastal','三文鱼、奇异果、酸奶、全谷物、绿叶菜',88,48],
+['雅典 · 希腊',76,'med','希腊酸奶、橄榄油、豆类、烤鱼、番茄黄瓜',82,60],
+['京都 · 日本',75,'mild','纳豆、味噌、豆腐、腌菜、杂粮饭',90,52],
+['圣迭戈 · 美国',75,'coastal','牛油果、深海鱼、豆类、酸奶、全谷物',90,40],
+['檀香山 · 美国',75,'tropical','金枪鱼、木瓜、芋头、豆制品、椰子水',88,38],
+['温哥华 · 加拿大',74,'coastal','三文鱼、莓果、全谷物、酸奶、坚果',90,42],
+['哥本哈根 · 丹麦',73,'coastal','黑麦面包、鲱鱼、酸奶、根茎菜、莓果',92,36],
+['洛杉矶 · 美国',72,'coastal','牛油果、藜麦、深海鱼、酸奶、沙拉时蔬',92,38],
+['清迈 · 泰国',70,'tropical','冬阴功（清淡版）、木瓜、豆制品、香草、糙米',70,88],
+['新加坡',69,'humid','清蒸鱼、豆制品、时蔬、糙米、酸奶',94,34]];
+var LIV_CN=[
+['北京',71,'north','杂粮粥、豆汁（发酵）、清炖羊肉配萝卜、时蔬',96,42],['天津',70,'north','煎饼果子（少油）、海河鱼虾、豆制品、时蔬',88,58],
+['上海',72,'jiangnan','清蒸鱼、豆制品、时蔬、杂粮饭、酸奶',96,40],['重庆',68,'basin','清汤火锅、豆花、杂粮、时蔬、酸奶',86,66],
+['石家庄 · 河北',67,'north','杂粮面、豆制品、炖菜、发酵酸菜',78,72],['太原 · 山西',68,'north','莜面、杂粮、豆制品、醋泡菜、时蔬',80,72],
+['呼和浩特 · 内蒙古',69,'dryCold','酸奶、奶豆腐、羊肉配根茎菜、全谷物',76,70],['沈阳 · 辽宁',69,'north','发酵酸菜炖粉条（少油）、豆制品、杂粮',84,68],
+['长春 · 吉林',68,'north','玉米杂粮、豆制品、发酵泡菜、炖菜',82,70],['哈尔滨 · 黑龙江',67,'dryCold','红肠少吃、酸菜、豆制品、杂粮粥、酸奶',82,70],
+['南京 · 江苏',72,'jiangnan','鸭血粉丝（清淡）、豆制品、时蔬、杂粮饭',90,56],['杭州 · 浙江',74,'jiangnan','清蒸鱼、龙井茶、豆制品、笋菇时蔬',92,50],
+['合肥 · 安徽',70,'mild','豆制品、时蔬、杂粮、清炖鸡汤',84,66],['福州 · 福建',72,'coastal','鱼丸清汤、海鲜、豆制品、时蔬',86,60],
+['南昌 · 江西',69,'humid','瓦罐汤、豆制品、时蔬、杂粮饭（少辣）',82,68],['济南 · 山东',69,'north','杂粮煎饼、豆制品、时蔬、清炖汤',86,64],
+['郑州 · 河南',69,'north','胡辣汤（清淡）、杂粮面、豆制品、时蔬',86,66],['武汉 · 湖北',69,'humid','热干面少油版、豆皮、时蔬、藕汤',90,62],
+['长沙 · 湖南',70,'humid','剁椒鱼头（减辣）、豆制品、时蔬、杂粮饭',88,64],['广州 · 广东',68,'humid','清蒸鱼、白切鸡去皮、冬瓜薏米汤、时蔬',92,52],
+['南宁 · 广西',70,'humid','老友粉清淡版、豆制品、时蔬、酸嘢适量',80,72],['海口 · 海南',73,'tropical','椰子鸡清汤、海鲜、热带水果、时蔬',78,66],
+['成都 · 四川',70,'basin','清汤抄手、豆花、时蔬、杂粮、酸奶',90,62],['贵阳 · 贵州',73,'mountain','酸汤鱼、豆制品、菌菇、时蔬、杂粮',80,72],
+['昆明 · 云南',77,'mild','菌菇汤、豆制品、鲜花饼少吃、时蔬、杂粮',82,70],['拉萨 · 西藏',66,'plateau','青稞、牦牛酸奶、清炖牦牛肉、时蔬',68,58],
+['西安 · 陕西',70,'north','杂粮面、豆制品、羊肉泡馍清淡版、时蔬',88,64],['兰州 · 甘肃',68,'dryCold','牛肉面清汤、豆制品、时蔬、酸奶',80,72],
+['西宁 · 青海',69,'plateau','青稞、酸奶、清炖羊肉、时蔬',74,70],['银川 · 宁夏',69,'dryCold','清炖羊肉、枸杞、豆制品、时蔬、酸奶',78,72],
+['乌鲁木齐 · 新疆',67,'dryCold','酸奶、抓饭少油版、羊肉配胡萝卜、时蔬',80,66],
+['深圳 · 广东',71,'humid','清蒸海鲜、豆制品、时蔬、杂粮饭、酸奶',90,44],['苏州 · 江苏',74,'jiangnan','清蒸白鱼、豆制品、时蔬、杂粮饭',90,52],
+['厦门 · 福建',75,'coastal','海蛎煎少油版、海鲜、豆制品、时蔬',86,58],['青岛 · 山东',74,'coastal','清蒸海鲜、杂粮、豆制品、时蔬、酸奶',88,58],
+['大连 · 辽宁',73,'coastal','海鲜、杂粮、豆制品、发酵泡菜、时蔬',86,62],['宁波 · 浙江',73,'coastal','清蒸海鲜、年糕适量、豆制品、时蔬',88,56],
+['无锡 · 江苏',72,'jiangnan','清蒸鱼、豆制品、时蔬、杂粮饭（控甜）',88,56],['佛山 · 广东',69,'humid','清蒸鱼、豆制品、冬瓜汤、时蔬',86,58],
+['东莞 · 广东',69,'humid','清蒸鱼、豆制品、时蔬、杂粮饭',84,58],['珠海 · 广东',74,'coastal','海鲜、豆制品、时蔬、杂粮饭、酸奶',84,58],
+['中山 · 广东',71,'humid','清蒸鱼、豆制品、时蔬、杂粮饭',82,62],['汕头 · 广东',71,'coastal','牛肉火锅清汤、海鲜、豆制品、时蔬',80,66],
+['泉州 · 福建',72,'coastal','海鲜、豆制品、时蔬、杂粮饭',80,66],['温州 · 浙江',71,'coastal','海鲜、豆制品、时蔬、杂粮饭',84,58],
+['绍兴 · 浙江',72,'jiangnan','清蒸鱼、豆制品、时蔬、杂粮饭',84,60],['嘉兴 · 浙江',72,'jiangnan','清蒸鱼、豆制品、时蔬、杂粮饭',84,60],
+['徐州 · 江苏',68,'north','杂粮、豆制品、炖菜、时蔬',80,68],['常州 · 江苏',71,'jiangnan','清蒸鱼、豆制品、时蔬、杂粮饭',86,58],
+['南通 · 江苏',71,'coastal','海鲜、豆制品、时蔬、杂粮饭',84,60],['扬州 · 江苏',72,'jiangnan','清炖狮子头清淡版、豆制品、时蔬',84,62],
+['烟台 · 山东',73,'coastal','海鲜、苹果、杂粮、豆制品、酸奶',84,62],['威海 · 山东',74,'coastal','海鲜、杂粮、豆制品、发酵泡菜、时蔬',82,64],
+['日照 · 山东',73,'coastal','海鲜、杂粮、豆制品、时蔬',78,68],['洛阳 · 河南',69,'north','水席清淡版、杂粮、豆制品、时蔬',80,70],
+['秦皇岛 · 河北',72,'coastal','海鲜、杂粮、豆制品、时蔬',78,68],['包头 · 内蒙古',68,'dryCold','酸奶、羊肉配根茎菜、全谷物、时蔬',76,72],
+['鞍山 · 辽宁',67,'north','杂粮、豆制品、发酵酸菜、炖菜',78,72],['大庆 · 黑龙江',66,'dryCold','杂粮粥、豆制品、酸奶、炖菜',76,72],
+['芜湖 · 安徽',70,'jiangnan','清蒸鱼、豆制品、时蔬、杂粮饭',80,68],['襄阳 · 湖北',69,'mild','牛肉面清淡版、豆制品、时蔬、杂粮',78,70],
+['宜昌 · 湖北',71,'mountain','清蒸鱼、豆制品、菌菇、时蔬',80,70],['桂林 · 广西',73,'mountain','桂林米粉清淡版、豆制品、时蔬、酸豆角适量',78,72],
+['柳州 · 广西',69,'humid','螺蛳粉清淡版、豆制品、时蔬、酸奶',78,72],['三亚 · 海南',74,'tropical','清蒸海鲜、椰子水、热带水果、时蔬',74,60],
+['绵阳 · 四川',70,'basin','清汤米粉、豆制品、时蔬、杂粮',80,68],['遵义 · 贵州',71,'mountain','豆花面清淡版、菌菇、豆制品、时蔬',76,74],
+['大理 · 云南',78,'mild','乳扇适量、菌菇、豆制品、时蔬、杂粮、酸奶',76,68],['丽江 · 云南',76,'mountain','菌菇、豆制品、时蔬、杂粮、酸奶',72,64],
+['延安 · 陕西',68,'north','小米杂粮、豆制品、时蔬、清炖汤',74,74],['宝鸡 · 陕西',69,'north','杂粮面、豆制品、时蔬、酸奶',78,72],
+['榆林 · 陕西',67,'dryCold','小米杂粮、羊肉配根茎菜、豆制品、酸奶',74,72],['舟山 · 浙江',73,'coastal','清蒸海鲜、豆制品、时蔬、杂粮饭',80,62],
+['湛江 · 广东',70,'tropical','清蒸海鲜、豆制品、时蔬、椰子水',78,68],['惠州 · 广东',71,'humid','清蒸鱼、豆制品、时蔬、杂粮饭',82,62],
+['肇庆 · 广东',70,'humid','清蒸鱼、豆制品、时蔬、杂粮饭',78,68],['漳州 · 福建',72,'coastal','海鲜、豆制品、时蔬、杂粮饭',80,66],
+['赣州 · 江西',70,'mountain','豆制品、菌菇、时蔬、杂粮饭',76,72],['岳阳 · 湖南',70,'humid','清蒸鱼、豆制品、时蔬、杂粮饭',78,70],
+['衡阳 · 湖南',69,'humid','清蒸鱼、豆制品、时蔬、杂粮饭（减辣）',78,72],['株洲 · 湖南',69,'humid','清蒸鱼、豆制品、时蔬、杂粮饭',80,70],
+['湘潭 · 湖南',69,'humid','清蒸鱼、豆制品、时蔬、杂粮饭',78,72]];
+function livCity(c,scope){var t=LIV_TYPE[c[2]]||[80,80];
+return{name:c[0],scope:scope,energy:c[1],type:c[2],foods:c[3],med:c[4],cost:c[5],
+clim:Math.max(45,Math.min(96,t[0]+c[1]-72)),nat:Math.max(45,Math.min(97,t[1]+c[1]-72))}}
+var LIV_ALL=LIV_GLOBAL.map(function(c){return livCity(c,'global')}).concat(LIV_CN.map(function(c){return livCity(c,'cn')}));
+var livFilter='all',livShowAll=false,livSel='';
+if($('livCountMetric'))$('livCountMetric').textContent=LIV_ALL.length+' 座';
+function livScore(c){var w=[+$('wClim').value,+$('wMed').value,+$('wCost').value,+$('wNat').value],s=w[0]+w[1]+w[2]+w[3]||1;
+return Math.round((c.clim*w[0]+c.med*w[1]+c.cost*w[2]+c.nat*w[3])/s)}
+function renderLiv(){var q=($('livSearch').value||'').trim(),sort=$('livSort').value;
+var rows=LIV_ALL.filter(function(c){return (livFilter==='all'||c.scope===livFilter)&&(!q||c.name.indexOf(q)>=0||c.foods.indexOf(q)>=0)});
+rows.sort(function(a,b){return sort==='energy'?b.energy-a.energy:sort==='clim'?b.clim-a.clim:sort==='cost'?b.cost-a.cost:livScore(b)-livScore(a)});
+var cn=LIV_ALL.filter(function(c){return c.scope==='cn'}).length;
+$('livCount').textContent='共 '+LIV_ALL.length+' 座（全球 '+LIV_GLOBAL.length+' · 中国大陆 '+cn+'，含直辖市、省会与重点城市），当前显示 '+(livShowAll?rows.length:Math.min(30,rows.length))+' / '+rows.length+' 座 · 全部为测试数据（模拟），点城市看饮食建议。';
+var show=livShowAll?rows:rows.slice(0,30);
+$('livableList').innerHTML=show.length?show.map(function(c,i){var d=LIV_DIETS[c.type];
+return '<button type="button" class="livrow'+(livSel===c.name?' on':'')+'" data-livcity="'+c.name+'"><span class="rank">'+(i+1)+'</span><span class="main"><b>'+c.name+'</b> <small style="display:inline">'+(c.scope==='cn'?'中国大陆':'全球')+' · 宜居综合 '+livScore(c)+'</small><span class="bar"><i style="width:'+c.energy+'%"></i></span><small>气候 '+c.clim+' · 医疗 '+c.med+' · 成本友好 '+c.cost+' · 自然 '+c.nat+'</small><small>🍽 '+d[0]+'：'+c.foods+'</small></span><span class="energy"><b>'+c.energy+'</b><span>精力分·模拟</span></span></button>'}).join(''):'<p class="note">没有匹配的城市，换个关键词试试。</p>';
+var more=$('livMoreBtn');more.hidden=rows.length<=30;more.textContent=livShowAll?'收起，只看前 30 座':'显示全部 '+rows.length+' 座城市';
+Array.prototype.forEach.call($('livableList').querySelectorAll('[data-livcity]'),function(b){b.onclick=function(){showLivDetail(b.getAttribute('data-livcity'))}})}
+function showLivDetail(name){var c=null;LIV_ALL.forEach(function(x){if(x.name===name)c=x});if(!c)return;livSel=name;var d=LIV_DIETS[c.type];
+var box=$('livDetail');box.hidden=false;
+box.innerHTML='<b style="font-size:18px">'+c.name+'</b> <span class="badge sim">测试数据（模拟）</span><br>'+
+'精力模拟分 <b style="color:#ffc46b;font-size:22px">'+c.energy+'</b> · 宜居综合 '+livScore(c)+'（气候 '+c.clim+' · 医疗 '+c.med+' · 成本友好 '+c.cost+' · 自然 '+c.nat+'）<br>'+
+'<b>饮食建议 · '+d[0]+'</b><br>'+d[1]+'<br><b>当地精力食材：</b>'+c.foods+'。<br>'+
+'<b>一日精力餐盘（模拟示例）：</b>早餐 全谷物/杂粮 + 蛋或豆浆 + 发酵食物一份；午餐 '+c.foods.split('、')[0]+' + 时蔬 + 杂粮主食，七八分饱；下午 坚果一小把或水果 + 散步见光；晚餐 清淡蛋白 + 时蔬，少主食、不过饱，睡前 3 小时吃完。<br>'+
+'<span style="color:#93b8bd">精力分为气候、光照、饮食结构与生活节奏的模拟综合，不是实测结果；饮食为日常参考，非医疗建议。</span>';
+renderLiv();box.scrollIntoView({behavior:'smooth',block:'nearest'})}
+Array.prototype.forEach.call($('livFilters').querySelectorAll('[data-livfilter]'),function(b){b.onclick=function(){
+livFilter=b.getAttribute('data-livfilter');livShowAll=false;
+Array.prototype.forEach.call($('livFilters').querySelectorAll('[data-livfilter]'),function(x){x.classList.toggle('on',x===b)});renderLiv()}});
+$('livSearch').addEventListener('input',function(){livShowAll=false;renderLiv()});
+$('livSort').addEventListener('change',renderLiv);
+$('livMoreBtn').onclick=function(){livShowAll=!livShowAll;renderLiv()};
 bind('wClim','wClimOut',function(v){return v},renderLiv);bind('wMed','wMedOut',function(v){return v},renderLiv);
 bind('wCost','wCostOut',function(v){return v},renderLiv);bind('wNat','wNatOut',function(v){return v},renderLiv);
 /* 08 wuyun */
@@ -2792,84 +2925,7 @@ $('spSearch').addEventListener('keydown',function(e){if(e.key==='Enter')spSearch
 $('spLink').addEventListener('keydown',function(e){if(e.key==='Enter')spLoad()});
 })();
 
-/* 抗衰老空间 · 访客埋点 v2（匿名计数，后台在私有空间读取同一 namespace） */
-(function () {
-  var NS = "anti-aging-space-kimi";
-  var REPORT_URL = ""; // IP 上报地址：留空则不上报 IP；填入自有服务器地址后才上报
-  function hit(key) {
-    fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" + key, {keepalive:true}).catch(function () {});
-  }
-  var now = new Date();
-  var day = now.getFullYear() +
-    String(now.getMonth() + 1).padStart(2, "0") +
-    String(now.getDate()).padStart(2, "0");
-  hit("visits");
-  hit("day-" + day);
-
-  // 来源渠道（按 referrer 粗分，不记录完整网址）
-  var ref = document.referrer || "";
-  var ua = navigator.userAgent;
-  var src = /MicroMessenger/i.test(ua) ? "src-wechat"
-    : /douyin|aweme/i.test(ref + ua) ? "src-douyin"
-    : /google|bing|baidu|sogou/i.test(ref) ? "src-search"
-    : ref ? "src-other" : "src-direct";
-  hit(src);
-
-  // 设备与浏览器（只记类别，不记指纹）
-  hit(/iPad|Tablet/i.test(ua) ? "dev-tablet"
-    : /Mobi|Android|iPhone/i.test(ua) ? "dev-mobile" : "dev-desktop");
-  hit(/MicroMessenger/i.test(ua) ? "br-wechat"
-    : /Edg\//i.test(ua) ? "br-edge"
-    : /Chrome/i.test(ua) ? "br-chrome"
-    : /Safari/i.test(ua) ? "br-safari" : "br-other");
-
-  // 城市：用页面里用户所选城市（不采集 IP 定位）
-  var cityMap = { "洛杉矶": "luoshanji", "北京": "beijing", "上海": "shanghai",
-    "广州": "guangzhou", "深圳": "shenzhen", "成都": "chengdu", "杭州": "hangzhou",
-    "武汉": "wuhan", "西安": "xian", "南京": "nanjing", "重庆": "chongqing" };
-  var city = "";
-  try {
-    var savedCity = JSON.parse(localStorage.getItem("kangshuai-city") || "null");
-    city = (savedCity && savedCity.name) || localStorage.getItem("city") || "";
-  } catch (e) {}
-  hit("city-" + (cityMap[city] || "other"));
-
-  // 热门模块：导航锚点点击
-  document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
-    a.addEventListener("click", function () {
-      hit("mod-" + a.getAttribute("href").slice(1));
-    });
-  });
-
-  // 停留时长分桶（离开页面时打一次）
-  var start = Date.now(), sent = false;
-  function dwell() {
-    if (sent) return; sent = true;
-    var s = (Date.now() - start) / 1000;
-    hit(s < 30 ? "dwell-0-30" : s < 120 ? "dwell-30-120"
-      : s < 300 ? "dwell-120-300" : "dwell-300p");
-  }
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") dwell();
-  });
-  window.addEventListener("pagehide", dwell);
-
-  // IP 上报：REPORT_URL 留空时不执行、不上报；填入自有服务器地址后，
-  // 将访问 IP 与时间、来源类别一并上报，用于安全统计（见页脚说明）。
-  if (REPORT_URL) {
-    fetch("https://api.ipify.org?format=json")
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        return fetch(REPORT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ip: d.ip, ts: Date.now(), src: src, day: day }),
-          keepalive: true
-        });
-      })
-      .catch(function () {});
-  }
-})();
+/* 访客计数已移除：静态公开页不暴露计数命名空间，私密统计需自有服务器后端鉴权后接入 */
 </script>
 <script>
 /* 人体模型：图层 / 器官 / 穴位 / 子午流注当令 / 精气神热力图（教学示意） */
@@ -3921,7 +3977,7 @@ var CATS=[
 ['当天饮食起居','#daily','天时地利人和','饮食 起居 三餐 打卡 生活'],
 ['磁场 · 地图 · 航班','#magsat','实时数据','磁场 地图 高德 腾讯 百度 航班 卫星 GPS'],
 ['五运六气','#wuyun','传统理论','五运六气 干支 节气'],
-['全球宜居','#livable','参考评分','宜居 城市 排名'],
+['全球宜居 · 精力饮食','#livable','全球+中国80+','宜居 城市 排名 精力 饮食 里斯本 昆明 深圳'],
 ['GPS · 网络状态','#gpsnet','需授权','定位 网络 地址']]},
 {name:'🧍 人体健康',items:[
 ['十二衰老标志','#hallmarks','衰老模拟','衰老 标志 hallmarks 指标'],
@@ -3944,7 +4000,7 @@ var CATS=[
 ['音乐播放器','#music','圣诞+治愈+流行','音乐 圣诞节 铃儿响叮当 平安夜 圣诞快乐歌 治愈 流行 播放'],
 ['五大音乐平台','#music','网易云 QQ 酷狗 汽水 Spotify','网易云 QQ音乐 酷狗 汽水 Spotify 歌曲 明天你好 听原唱'],
 ['当天饮食起居','#daily','生活清单','生活 饮食 起居 泡脚'],
-['全球宜居','#livable','生活参考','宜居 生活 城市']]}];
+['全球宜居 · 精力饮食','#livable','生活参考','宜居 生活 城市 精力 饮食']]}];
 var pins=['睡眠医学','知源经络 · 361 穴','天气 · 子午流注','三维空间','音乐播放器'];
 var grid=document.getElementById('catGrid');if(!grid)return;
 function itemHTML(it){
