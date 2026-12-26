@@ -313,12 +313,35 @@ button,a{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.signcard.shaking{animation:none}}
 .dreamhit{padding:10px 0;border-bottom:1px solid #16465e}
 .dreamhit:last-child{border-bottom:0}
+
+/* AI 对话框架 */
+.aicats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.aicats button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #1c5a72;background:#08233c;color:#bfe9e2;cursor:pointer;font-weight:700;font-size:15px}
+.aicats button.on{background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;border-color:transparent}
+.aiqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px;margin:12px 0 4px}
+@media(max-width:560px){.aiqs{grid-template-columns:1fr 1fr}.aiqs button{font-size:13.5px;padding:10px}}
+.aiqs button{min-height:48px;text-align:left;border-radius:13px;border:1px solid #16465e;background:#04182b;color:#d9fff2;padding:11px 13px;cursor:pointer;line-height:1.55}
+.aiqs button:hover,.aiqs button:focus-visible{border-color:#2ee6a8}
+.aiqs button small{display:block;color:#8fb6bc;font-size:12px;margin-top:2px}
+#aiLog{margin-top:16px;background:#04182b;border:1px solid #16465e;border-radius:16px;padding:14px;max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.aimsg{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.75;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.aimsg.me{align-self:flex-end;background:linear-gradient(120deg,#18c8d8,#2ee6a8);color:#03251f;border-bottom-right-radius:5px;font-weight:600}
+.aimsg.bot{align-self:flex-start;background:#08233c;border:1px solid #16465e;border-bottom-left-radius:5px}
+.aimsg.bot b{color:#7ef0c9}
+.aimsg .ailink{display:inline-flex;align-items:center;min-height:36px;margin-top:9px;padding:5px 13px;border-radius:999px;border:1px solid #2ee6a888;color:#7ef0c9;text-decoration:none;font-size:13.5px;font-weight:700}
+.aimsg.typing{color:#8fb6bc}
+.aiform{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.aiform input{flex:1 1 220px;min-width:0;min-height:52px;background:#04182b;color:#e6f4f1;border:1px solid #2ee6a888;border-radius:14px;padding:12px 15px;font-size:16px}
+.aiform button{min-height:52px;padding:10px 22px;border-radius:14px;border:0;background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;font-weight:800;cursor:pointer}
+.aiform button.ghost{background:#04182b;color:#bfe9e2;border:1px solid #1c5a72;font-weight:700}
+#aiFab{position:fixed;left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;min-height:56px;padding:0 18px;border-radius:999px;border:1px solid #2ee6a888;background:linear-gradient(145deg,#07332f,#08233c);color:#7ef0c9;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px #000a}
+@media(max-width:760px){#pinRow .chip{min-height:36px;padding:6px 11px;font-size:14px}}
 </style></head><body>
 <header class="hero"><h1>抗衰老<span>空间</span></h1>
 <p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气 · 宇宙运行变化 · 可交互人体模型 · 知源经络（十二经络 / 361 穴） · 三维空间（人体 / 太阳系 / 经络） · 中药医书互联 · 周公解梦互联（查梦 / 摇一摇好签 / 述梦解析）。五大分类整理，一个页面全部可调。</p>
 <div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
 <nav aria-label="分类导航">
-<div class="navgroup"><span>总览</span><a href="#catalog">目录</a><a href="#fullver">指标·生活·补剂</a></div>
+<div class="navgroup"><span>总览</span><a href="#catalog">目录</a><a href="#aichat">✦ AI对话</a><a href="#fullver">指标·生活·补剂</a></div>
 <div class="navgroup"><span>天时地理</span><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·地图·航班</a><a href="#wuyun">五运六气</a><a href="#livable">全球宜居</a><a href="#gpsnet">GPS·网络</a></div>
 <div class="navgroup"><span>人体健康</span><a href="#hallmarks">衰老标志</a><a href="#circadian">24小时</a><a href="#cell">细胞</a><a href="#gene">基因</a><a href="#sleep">睡眠</a><a href="#body">人体模型</a></div>
 <div class="navgroup"><span>中医经络</span><a href="#meridian">知源经络·361穴名录</a><a href="#tcm">中药医书</a><a href="#dream">🌙 周公解梦</a></div>
@@ -333,6 +356,15 @@ button,a{touch-action:manipulation}
 <div class="chips" id="pinRow" style="margin-top:0"></div>
 <div class="catgrid" id="catGrid" style="margin-top:16px"></div>
 <p class="note" id="stableNote" style="margin:12px 0 0">运行状态：页面已加载，模块隔离运行中。</p>
+</section>
+
+
+<section id="aichat"><h2><i>AI</i> AI 对话 · 分类问答</h2><p class="sub">单独的对话框架：先选类目，再点快捷提问，或直接在下方输入框随便问。睡眠 / 饮食 / 运动 / 中医 / 解梦 / 天气 / 抗衰老都能聊，回答会附上对应模块入口，点开继续看。页内智能问答，本地知识库即时回答（非联网大模型）；健康内容为参考信息，不开方、不给剂量，非医疗建议。</p>
+<div class="aicats" id="aiCats" role="tablist" aria-label="AI 对话分类"></div>
+<div class="aiqs" id="aiQs" aria-label="快捷提问"></div>
+<div id="aiLog" aria-live="polite"></div>
+<form class="aiform" id="aiForm"><input id="aiInput" type="text" placeholder="随便问问…如：睡不好怎么办 / 现在什么时辰 / 梦见蛇" autocomplete="off" aria-label="向 AI 提问"><button type="submit">发送 ↑</button><button type="button" class="ghost" id="aiClear">清空对话</button></form>
+<p class="note" style="margin:10px 0 0">小提示：可以接着追问「那具体怎么做？」「为什么？」，我会顺着上一个话题继续答。身体明显不适、症状持续或加重，请及时就医，不要只靠问答判断。</p>
 </section>
 
 <section id="hallmarks"><h2><i>01</i> 十二衰老标志</h2><p class="sub">López-Otín 等《Cell》2023 框架。拖动年龄，看各标志模拟负荷；点任意一张卡看干预杠杆。<span class="badge sim">测试数据（模拟）</span></p>
@@ -1078,6 +1110,7 @@ button,a{touch-action:manipulation}
 </div>
 <nav id="bottomNav" aria-label="手机底部导航">
 <a href="#catalog" data-sec="catalog" class="on"><b>⌂</b>总览</a>
+<a href="#aichat" data-sec="aichat"><b>✦</b>AI对话</a>
 <a href="#weather" data-sec="weather daily magsat"><b>🌏</b>天时</a>
 <a href="#sleep" data-sec="sleep dream hallmarks circadian cell gene"><b>😴</b>健康</a>
 <a href="#meridian" data-sec="meridian tcm"><b>🧭</b>经络</a>
@@ -4006,6 +4039,8 @@ if(st)st.textContent='三维模块加载异常，已隔离不影响其他模块�
 (function(){
 try{
 var CATS=[
+{name:'✦ AI 对话',items:[
+['AI 对话 · 分类问答','#aichat','睡眠/饮食/运动/中医/解梦/天气','AI 对话 问答 聊天 智能 快捷提问 睡眠 饮食 运动 中医 解梦 天气']]},
 {name:'🌏 天时地理',items:[
 ['天气 · 子午流注','#weather','真实预报','天气 子午流注 城市 气温'],
 ['当天饮食起居','#daily','天时地利人和','饮食 起居 三餐 打卡 生活'],
@@ -4236,6 +4271,123 @@ var head=ji>=Math.ceil(hits.length/2)?'整体偏吉，梦书说这是心气回�
 box.innerHTML='<b>述梦解析 · 对上 '+hits.length+' 个意象</b><br>'+head+
 hits.slice(0,5).map(hitHTML).join('')+
 '<span style="color:#93b8bd">传统梦占仅供文化参考与娱乐；若常做噩梦、睡不沉，去看<a href="#sleep">睡眠医学</a>与 <a href="#circadian">24 小时节律</a>，把作息先稳住。</span>'});
+}catch(e){}}
+)();
+</script>
+
+
+<script>
+/* AI 对话框架：分类快捷提问 + 页内知识库问答（本地即时回答，非联网大模型） */
+(function(){
+try{
+var CATS=[
+{name:'😴 睡眠',qs:[['睡不好、容易醒怎么办？','深睡与作息'],['什么是睡眠分期？深睡和 REM 有什么区别？','睡眠医学'],['午休睡多久合适？','起居节律'],['睡前做什么能睡得沉？','睡前仪式'],['打鼾、呼吸暂停要注意什么？','健康提醒'],['做噩梦、梦很多是怎么回事？','梦与睡眠']]},
+{name:'🥗 饮食',qs:[['抗衰老饮食先抓哪几件事？','精力饮食'],['健脾养菌怎么吃？','肠道菌群'],['晚餐怎么吃不影响睡眠？','三餐安排'],['每天喝多少水合适？','饮水'],['发酵食物有哪些？对菌群有什么用？','发酵食物'],['湿热天气饮食注意什么？','天时饮食']]},
+{name:'🏃 运动',qs:[['一周运动多少量合适？','运动量'],['力量训练对衰老有什么用？','肌肉与骨骼'],['久坐怎么补救？','日常活动'],['精力差、容易累还能运动吗？','疲劳与运动'],['走路多少步比较好？','步数'],['运动后怎么恢复？','恢复']]},
+{name:'🧭 中医',qs:[['什么是精气神？','中医基础'],['脾胃虚弱有什么表现？','脾胃'],['现在是什么时辰？子午流注讲什么？','子午流注'],['耳鸣在中医里怎么看？','耳鸣'],['阴虚、阳虚怎么区分？','阴阳'],['足三里、涌泉穴有什么用？','穴位']]},
+{name:'🌙 解梦',qs:[['梦见牙齿松动是什么意思？','梦书条目'],['梦见蛇是吉是凶？','梦书条目'],['梦见飞翔代表什么？','梦书条目'],['梦见水、游泳怎么解？','梦书条目'],['怎么摇一摇抽好签？','好签'],['述梦解析怎么用？','述梦']]},
+{name:'🌏 天气',qs:[['今天天气怎么样？穿什么？','实时预报'],['怎么切换城市看天气？','城市选择'],['五运六气是什么？','传统理论'],['磁场 Kp 指数对人有影响吗？','地磁'],['哪个城市最宜居、精力分最高？','全球宜居'],['GPS 定位怎么用？','定位']]},
+{name:'⏳ 抗衰老',qs:[['抗衰老先做什么最划算？','优先级'],['十二衰老标志是什么？','衰老框架'],['线粒体为什么重要？','细胞'],['补剂怎么选？要不要吃 NMN？','补剂参考'],['皮肤、胶原蛋白怎么养护？','皮肤'],['头发白、掉发怎么回事？','头发']]}];
+/* 知识库：[关键词, 标题, 回答, 模块链接, 链接名, 追问补充] */
+var KB=[
+['睡不好 失眠 容易醒 睡不着 夜醒 入睡难 早醒','睡不好，先稳节律','先抓三件事：① 固定起床时间（比固定入睡更重要），起床后尽快见光；② 白天活动量够，午休控制在 20–30 分钟、下午 3 点前结束；③ 睡前 1 小时降刺激：调暗灯光、少刷手机、温水泡脚或淋浴。半夜醒来超过约 20 分钟睡不着，就起身到昏暗处坐一会儿，困了再回床，别在床上翻来覆去硬躺。\n若失眠持续数周、影响白天精力情绪，或伴打鼾憋醒，建议就医评估，睡眠模块里有 CBT-I（失眠认知行为疗法）与 ISI 自评可先了解。','#sleep','去看睡眠医学','具体排一天：起床见光 10 分钟 → 白天走动+一次中等强度活动 → 午餐后小憩≤30 分钟 → 晚餐不过饱、睡前 3 小时不进食 → 22 点后调暗灯光、放下手机 → 泡脚/淋浴 → 固定时间上床。连续坚持 1–2 周，节律通常先于睡眠质量改善。'],
+['睡眠分期 深睡 rem 快速眼动 浅睡','睡眠分期','一夜睡眠由多个约 90 分钟的周期组成：浅睡（N1/N2）→ 深睡（N3，前半夜多，负责身体修复、生长激素分泌）→ REM 快速眼动（后半夜多，做梦主要发生在这期，与记忆整合、情绪处理有关）。\n深睡不足常表现为睡了还累；REM 被频繁打断则梦多、情绪易波动。酒精会压制 REM、后半夜反弹易醒，所以「喝点酒助眠」其实睡得更碎。','#sleep','去看睡眠医学','想增加深睡：白天运动量够、卧室凉爽（约 18–20℃）、睡前不饮酒、作息规律。想减少梦多易醒：固定起床时间、睡前少看刺激内容、处理好焦虑源。'],
+['午休 午睡 小憩','午休','午休 20–30 分钟最划算：补精力又不进深睡，醒来不迷糊。超过 1 小时容易进入深睡被叫醒后头昏（睡眠惯性），还会偷走晚上的困意。时间放在午餐后、下午 3 点前；实在睡不着，闭目养神 15 分钟也有用。','#daily','去看当天饮食起居','午休前别喝咖啡想「睡醒正好提神」——咖啡因半衰期约 5–6 小时，下午喝可能影响夜间深睡，敏感的人中午后就停。'],
+['睡前 泡脚 助眠 睡得沉','睡前仪式','睡前 1 小时做「降档」：调暗灯光（褪黑素怕光）、放下手机或开夜览、温水淋浴或泡脚 10–15 分钟（体温先升后降的落差会催困）、把明天的事写在纸上清空大脑。卧室保持凉、暗、静。\n亥时（21–23 点）三焦经当令，传统说法宜静养、少操劳，正好对应现代睡眠卫生。','#circadian','去看 24 小时节律','泡脚水温以温热不烫为准，约 40℃ 上下；糖尿病足、静脉曲张、皮肤破损者先咨询医生。泡到微微出汗即可，别泡到大汗淋漓反而耗气。'],
+['打鼾 呼吸暂停 憋醒','打鼾与呼吸暂停','偶尔打鼾常见，但若鼾声大且有停顿、夜间憋醒、晨起头痛口干、白天嗜睡，要警惕阻塞性睡眠呼吸暂停——它会拉低血氧、增加心血管负担，值得做睡眠监测评估。\n先做能做的：侧睡、减重（如超重）、睡前不饮酒、治疗鼻塞。确诊后 CPAP 等治疗需医生指导。','#sleep','去看睡眠医学',''],
+['噩梦 梦多 梦很多 做梦多','梦多、噩梦','做梦本身正常，REM 期人人做梦，只是醒在 REM 期才记得清。梦多梦乱常见原因：睡眠碎片化（频繁微醒）、压力焦虑、睡前刺激内容、酒精/药物影响、作息紊乱。\n先稳作息、减睡前刺激；反复噩梦影响情绪睡眠时，可了解意象排练疗法（IRT）并寻求专业帮助。梦书怎么说，去解梦模块查意象。','#dream','去看周公解梦',''],
+['抗衰老饮食 饮食先抓 吃什么抗衰 老得慢','抗衰老饮食的优先级','证据最扎实的顺序：① 总量不过剩、晚餐不过饱；② 蛋白质够（保肌肉，老人更要够）；③ 高纤维：全谷物、豆类、蔬菜，喂肠道菌群；④ 发酵食物常吃；⑤ 好脂肪：橄榄油、坚果、深海鱼；⑥ 少精制糖、少油炸、少加工肉、限酒。\n地中海式吃法是目前证据最强的长寿饮食模式，本页宜居模块的精力餐盘就是这个思路。','#livable','去看全球宜居·精力饮食','一日示范：早餐燕麦+酸奶+坚果+蛋；午餐杂粮饭+鱼/豆制品+两份蔬菜；晚餐清淡、七分饱，睡前 3 小时吃完。食材按城市气候微调，见当天饮食起居模块。'],
+['健脾养菌 菌群 肠道 益生菌','健脾养菌','肠道菌群靠「喂」不靠「补」：纤维多样性是关键——每周吃够多种植物性食物（蔬菜、水果、全谷、豆类、坚果轮换），菌群多样性随之上升。发酵食物（酸奶、纳豆、泡菜、味噌、发酵豆制品）提供活菌与代谢产物。\n中医讲脾主运化：吃得规律、细嚼慢咽、少冰冷油腻，就是给脾胃和菌群减负。益生菌补充剂证据因菌株而异，先把饮食打底。','#daily','去看当天饮食起居','腹胀、排便不规律时，先排查：进食太快、纤维骤增、乳糖/麸质不耐、压力与睡眠。持续腹痛、便血、体重下降要就医，不要只调菌群。'],
+['晚餐 晚饭 夜宵','晚餐怎么吃','晚餐原则：早一点（睡前 3 小时吃完）、轻一点（七分饱）、结构完整（蛋白+蔬菜+少量主食）。太饱太油会让胃食管反流、体温降不下来，深睡被打折；完全不吃又可能半夜饿醒。夜宵尽量免，实在饿选少量酸奶/坚果，别吃甜食面食拉血糖过山车。','#daily','去看当天饮食起居',''],
+['喝水 饮水 喝多少水','饮水','一般成人每天总水摄入约 1.5–1.7 升饮水量可作参考（食物里还有水分），看尿色最简单：淡黄为宜，深黄要补。晨起一杯温水、餐前少量、运动出汗后补电解质。\n中医讲「少量频饮」，脾胃弱的人一次牛饮反而不适；心肾功能异常者饮水量遵医嘱。','#daily','去看当天饮食起居',''],
+['发酵食物 酸奶 纳豆 泡菜 味噌','发酵食物','常见发酵食物：酸奶、开菲尔、纳豆、泡菜、味噌、豆豉、腐乳、康普茶。它们提供活菌和发酵代谢产物，研究显示常吃发酵食物与菌群多样性、炎症指标改善相关。\n注意钠含量（泡菜、味噌、腐乳别过量），肠胃敏感者从少量开始。','#livable','去看精力饮食',''],
+['湿热 祛湿 潮湿天','湿热天气饮食','湿热天重清淡祛湿：绿豆、薏米（脾胃虚寒者慎）、冬瓜、丝瓜、荷叶茶等日常食材可轮换；少油腻甜腻、少冰饮，越冰越伤脾阳、湿越排不出去。\n出汗后及时补水，空调别直吹，衣物保持干爽。当天饮食起居模块会按你城市的真实天气生成当日建议。','#daily','去看当天饮食起居',''],
+['运动量 一周运动 锻炼多少','一周运动量','通用参考（WHO）：成人每周 150–300 分钟中等强度有氧（快走、骑行、游泳）或 75–150 分钟高强度，外加每周 2 次力量训练。达不到先别放弃：从每天多走 10 分钟开始，收益曲线在「从零到有一点」时最陡。\n精力差时降强度不降频率，散步、拉伸也算数。','#fullver','去看指标·生活·补剂','排一周示范：快走/骑行 30 分钟×4 天 + 力量（深蹲、俯卧撑、弹力带划船）×2 天 + 每天拉伸 5 分钟。关节不适选游泳、骑行等低冲击。'],
+['力量训练 肌肉 骨骼 骨质疏松','力量训练','肌肉是衰老的「储蓄账户」：30 岁后肌量逐年流失，力量训练是目前最有效的保肌、护骨、稳血糖手段，还改善睡眠与情绪。不必去健身房：自重深蹲、靠墙俯卧撑、弹力带、提踵，循序渐进到「最后两下有点吃力」。\n配合足够蛋白质（每餐有优质蛋白），效果才立得住。','#body','去看人体模型',''],
+['久坐 坐太久','久坐补救','久坐的危害不只靠一次锻炼抵消：每坐 30–60 分钟起身活动 2–5 分钟（走动、深蹲、伸展），全天步数尽量过 7000。站立办公、饭后散步 10 分钟对餐后血糖尤其友好。\n中医讲「久坐伤肉」，脾主肌肉，久坐不动脾胃也跟着懒。','#circadian','去看 24 小时节律',''],
+['容易累 疲劳 没精力 精力差 乏力','疲劳与精力','先分清：睡不够的累、动太少的累、压力耗的累、身体出问题的累。通用打底：固定作息+晨光、白天活动量、蛋白质与铁/B12/维生素D 不缺、少用咖啡因透支。\n若疲劳持续、伴体重变化、心慌、情绪低落、打鼾憋醒等，建议就医排查甲状腺、贫血、睡眠呼吸暂停等，别硬扛。','#sleep','去看睡眠医学','精力差的日子运动降档：散步、拉伸、八段锦类缓和活动往往比躺平更能回血；完全力竭时休息优先。'],
+['走路 步数 多少步','步数','研究里步数收益在约 7000–9000 步/天后逐渐平台，8000 步上下是性价比很好的目标；走得快一点（微喘能说话）收益更高。达不到别焦虑：从现有基础上每天多 1000 步就有意义。膝踝不适者选平路、好鞋、分段走。','#daily','去看当天饮食起居',''],
+['运动后恢复 拉伸 肌肉酸痛','运动恢复','恢复三件套：睡眠（深睡是修复主战场）、蛋白质（运动后一餐有优质蛋白即可，不必卡分钟）、活动性恢复（轻走、拉伸、热敷）。酸痛 24–72 小时属正常延迟性酸痛；关节锐痛、肿胀要停练就医。\n同一肌群力量训练间隔至少一天。','#sleep','去看睡眠医学',''],
+['精气神 精 气 神','什么是精气神','中医讲：精是物质储备（先天之精藏于肾，后天之精靠脾胃化生），气是动力与功能（推动、温煦、防御），神是精神意识与整体状态。三者互生：精足则气旺，气旺则神清；熬夜、过劳、思虑过度最耗精气神。\n养护顺序：先睡好（养神）、吃好消化好（生精气）、适度运动（行气），再谈其他。本页人体模型有精气神热力图可调着看。','#body','去看人体模型·精气神','日常自查：晨起是否清爽、食欲与排便是否规律、注意力能否集中、情绪是否平稳——四项都稳，精气神大体在线。'],
+['脾胃虚 脾胃虚弱 脾虚 胃不好 消化不好','脾胃虚弱','常见表现：食欲差、吃一点就胀、饭后困倦、大便溏软不成形、面色萎黄、容易累、舌边有齿痕。调理思路是「健脾」打底：饮食规律、细嚼慢咽、少冰冷油腻甜腻，七分饱；适度运动助运化；思虑过度伤脾，情绪也要管。\n具体方药需辨证，本页不开方不给剂量；症状持续或伴消瘦、黑便、呕吐请就医。','#tcm','去看中药医书','健脾日常食材参考：山药、莲子、芡实、小米、南瓜、白扁豆等轮换入膳；茶饮以温和为先。陈皮等行气之品并非人人适合，过敏或不适就停。'],
+['时辰 子午流注 现在几点 几点','子午流注','子午流注是传统时间医学：一天十二时辰对应十二经络轮流当令，如子时（23–1 点）胆经、丑时肝经、寅时肺经、卯时大肠经、辰时胃经、巳时脾经、午时心经、未时小肠经、申时膀胱经、酉时肾经、戌时心包经、亥时三焦经。\n它可作作息参考：亥时静养、子时前入睡、卯时排便、辰时吃好早餐、午时小憩。当前时辰与城市时间在天气模块实时显示。','#weather','去看天气·子午流注',''],
+['耳鸣 耳朵响','耳鸣','中医多从肾（肾开窍于耳）、肝火、脾胃痰湿等角度辨证看耳鸣，常见于熬夜、压力大、听力疲劳之后。现代医学提醒：单侧耳鸣、突发听力下降、伴眩晕要尽快就医排查；长期耳鸣先查听力与血压、颈椎、睡眠。\n日常：少熬夜、控制耳机音量、减咖啡因与酒精、稳情绪。方药需辨证，本页不给方剂剂量。','#meridian','去看知源经络',''],
+['阴虚 阳虚 阴阳','阴虚与阳虚','粗分：阴虚偏「热而干」——口干、手足心热、盗汗、失眠多梦、舌红少苔；阳虚偏「寒而弱」——怕冷、手脚凉、精神不振、大便溏、夜尿多、舌淡胖。两者也可并存（阴阳两虚），且常与脾胃、肾相关。\n这是粗线条自查，真辨证要望闻问切；别自行大补大泻，先把睡眠饮食打底。','#tcm','去看中药医书',''],
+['足三里 涌泉 穴位 按摩','常用穴位','足三里（膝下三寸、胫骨外侧）：健脾和胃、扶正培元的经典保健穴，饭后按揉或艾灸（注意防烫）。涌泉（足底前部凹陷）：引火归元，睡前搓热脚心有助于安神。内关（腕横纹上两寸）：宁心安神、和胃止呕，晕车心慌可按。\n361 穴名录与经络图在经络模块可查。','#meridian','去看知源经络·361穴',''],
+['梦见牙齿 牙齿松动 掉牙','梦见牙齿','传统梦书：梦见牙齿松动多主牵挂与损耗之忧，掉牙常与亲人健康、自身状态的担忧相关；牙齿洁白整齐则主健康顺遂。心理角度，牙齿梦是焦虑梦常客，常与压力、怕说错话、怕失控有关。\n去解梦模块搜「牙齿」看完整条目；梦多睡不沉时，先看睡眠模块稳作息。','#dream','去周公解梦查',''],
+['梦见蛇 蛇是吉','梦见蛇','传统说法多主财运与贵人，蛇大而温顺为吉，被蛇咬有「得财」之说，毒蛇追人则提醒防小人。心理角度，蛇象征蜕变与潜意识力量，梦蛇常出现在转变期。\n完整条目去解梦模块搜「蛇」。','#dream','去周公解梦查',''],
+['梦见飞 飞翔','梦见飞翔','梦书主志向高远、摆脱束缚，飞得稳为吉，飞坠提醒脚踏实地。心理上是自由感与状态上扬的直接表达，多出现在顺境或想突破现状时。','#dream','去周公解梦查',''],
+['梦见水 游泳 河 海','梦见水','水清则吉：清澈江河湖海主财运与心境开阔，游泳顺畅主游刃有余；洪水浑水提醒情绪泛滥、提前做预案。水在心理上对应情绪，梦里的水质常是心境的镜子。','#dream','去周公解梦查',''],
+['摇一摇 好签 抽签 今日一签','摇一摇好签','在解梦模块点「摇一摇抽好签」即可抽一条吉梦签，手机上点过一次并授权后，晃动手机也能抽；「今日一签」按日期固定一条，当天不变。好签图个好心情，理性看待。','#dream','去摇一摇好签',''],
+['述梦 解析梦 怎么解梦','述梦解析','在解梦模块的「述梦解析」把梦写下来（一句话也行），页内梦书会逐个对上意象给综合解析；也可以在上方搜索框查单个意象（牙齿/蛇/水/飞翔…）。完整 9786 条在周公解梦空间，本页是精简互联版。','#dream','去述梦解析',''],
+['天气 穿什么 气温 下雨吗','天气与穿衣','本页天气是真实预报：天气模块顶部选城市（下拉、搜索、区域、GPS 定位任选），实时温度、逐时与多日预报、当地时间与子午流注会一起切换。当天饮食起居模块还会按当天寒热燥湿给穿衣与饮食建议。\n你先告诉我想看哪个城市，或直接点下方入口去选。','#weather','去看天气·子午流注',''],
+['切换城市 选城市 换城市','切换城市','四种方式：① 天气模块下拉选城市；② 搜索框输入任意城市名；③ 按区域点选；④ 点「GPS自动定位」定位到具体地址。切换后天气、时区、子午流注、当天饮食起居全部同步更新，选择会被记住。','#weather','去选城市',''],
+['五运六气 运气 干支','五运六气','五运六气是传统气候医学框架：以干支推演年份的五运（木火土金水）与六气（风寒暑湿燥火）格局，预判当年气候倾向与易发问题，作养生参考。\n本页五运六气模块可看当年格局；它与真实天气预报互补着看，决策以实测预报为准。','#wuyun','去看五运六气',''],
+['磁场 kp 地磁 太阳风','地磁 Kp 指数','Kp 是全球地磁活动指数（0–9），本页磁场模块是 NOAA SWPC 真实数据。日常 Kp 0–4 对绝大多数人没有可感知的健康影响；Kp≥5 地磁暴主要影响电网、卫星、极光与指南针。\n部分研究报道地磁活动与睡眠情绪的小幅相关，但证据弱、非因果，别把失眠归因于磁场。','#magsat','去看磁场·地图·航班',''],
+['宜居 哪个城市 精力分 里斯本','全球宜居','本页模拟测试里里斯本精力分 80 最高，巴塞罗那 79、悉尼 78；中国大陆大理 78 居前，洛杉矶 72、广州 68。覆盖全球+中国大陆 80+ 城市，可按精力分/宜居/气候/成本排序，点城市看一日精力餐盘。\n这是测试数据（模拟），作生活参考。','#livable','去看全球宜居',''],
+['gps 定位 地址','GPS 定位','天气模块里点「GPS自动定位」或 GPS 面板「获取GPS定位」，授权后显示纬度经度、精度、具体地址与地图，天气时区自动切换；打开「持续追踪」还能画移动轨迹。坐标会发送至地址反查与天气服务，详细地址只在本页显示。','#weather','去 GPS 定位',''],
+['抗衰老先做 先做什么 老得慢 长寿','抗衰老优先级','按证据性价比排序：① 睡眠与节律（固定作息+晨光）；② 运动（有氧+力量+少久坐）；③ 饮食（蛋白够、纤维多、发酵食物、少糖油）；④ 不吸烟、限酒、防晒；⑤ 血压血糖血脂定期监测；⑥ 情绪与社交。\n补剂与前沿干预排在这些之后——地基不稳，装修再贵也白搭。','#hallmarks','去看十二衰老标志',''],
+['衰老标志 十二标志 hallmarks','十二衰老标志','López-Otín 等《Cell》2023 框架的十二个衰老标志包括：基因组不稳定、端粒损耗、表观遗传改变、蛋白质稳态丧失、自噬失能、营养感应失调、线粒体功能障碍、细胞衰老、干细胞耗竭、细胞间通讯改变、慢性炎症、菌群失调。\n本页衰老标志模块可拖年龄看模拟负荷，点卡片看干预杠杆。','#hallmarks','去看十二衰老标志',''],
+['线粒体 细胞 atp 端粒','线粒体与细胞','线粒体是细胞的能量工厂，产 ATP，也参与衰老信号：功能下降与肌少、疲劳、代谢问题相关。护线粒体的实证手段很朴素：有氧运动（促线粒体新生）、睡眠、不过食、控制血糖波动。\n端粒是染色体末端保护帽，随细胞分裂缩短，压力、吸烟、睡眠差与缩短加速相关。细胞模块有模拟可调。','#cell','去看细胞·线粒体',''],
+['补剂 nmn 维生素 保健品 吃什么补','补剂怎么选','原则：先查缺再补，别把补剂当饮食替身。证据相对明确的是纠正缺乏（如维生素 D、 B12、铁，查血后补）；NMN、白藜芦醇等长寿补剂人体证据仍有限，属个人选择，注意来源与相互作用。\n正在服药、肝肾功能异常、孕期哺乳期，任何补剂先问医生。本页不给剂量。','#fullver','去看指标·生活·补剂',''],
+['皮肤 胶原 蛋白 皱纹 防晒','皮肤养护','皮肤老化最大外因是光老化：防晒（遮挡+防晒霜）性价比最高，其次保湿、睡眠、戒烟、少糖（糖化伤胶原）。胶原蛋白肽口服有部分研究支持皮肤弹性改善，属可选；维 A 酸类外用证据较强但刺激性大，敏感肌先咨询皮肤科。\n蛋白质摄入够，皮肤修复才有原料。','#fullver','去看指标·生活·补剂',''],
+['头发 白发 掉发 脱发','头发','白发主因是毛囊黑色素细胞衰减，遗传占大头，压力、熬夜、营养缺乏（铁、B12、铜、蛋白不足）会加速。掉发先分型：雄激素性、休止期（压力/产后/大病后）、斑秃等处理完全不同。\n中医讲发为血之余、肾其华在发，养发先养气血与睡眠；掉发明显或斑片脱发请看皮肤科。','#body','去看人体模型',''],
+['基因 表观遗传 长寿基因','基因与表观遗传','基因决定底牌，生活方式决定出牌：表观遗传（甲基化等）会随年龄、睡眠、运动、饮食改变，也是「表观遗传时钟」的原理。长寿人群研究提示，遗传占比约两到三成，其余在环境与习惯。\n本页基因模块可做模拟演示（测试数据）。','#gene','去看基因模拟',''],
+['音乐 听歌 播放','音乐','点右下角 🎵 打开音乐播放器：有治愈、流行、圣诞等内置曲目，也可粘贴网易云/QQ/酷狗/汽水/Spotify 链接嵌入播放原唱。','#catalog','去目录找音乐',''],
+['三维 3d 太阳系','三维空间','三维模块可拖动旋转看人体、太阳系、经络穴位三个场景，手机上单指旋转、双指缩放。','#space3d','去看三维空间',''],
+['中药 方剂 方子 开方 剂量 抓药','中药方剂','本页中药医书模块有 218 部医书目录、方剂与中药速查（只列名、无剂量，教学参考）。方药必须辨证后由医生开具，我不能替你开方或给剂量；想了解某味药、某首方的出处与思路，可以问我概念，或去医书模块查。','#tcm','去看中药医书',''],
+['你好 嗨 hello hi 在吗','你好','你好，我是抗衰老空间的 AI 对话。可以按上面分类点快捷提问，也可以直接问：睡眠、饮食、运动、中医、解梦、天气、抗衰老都行。','#aichat','看分类提问',''],
+['你是谁 什么模型','关于我','我是页内智能问答，靠本地知识库即时回答本页相关话题（睡眠/饮食/运动/中医/解梦/天气/抗衰老），不是联网大模型。答不上来的问题，我会指你去对应模块，或建议就医/查专业资料。','#aichat','看分类提问',''],
+['谢谢 感谢','不客气','不客气。把睡眠和三餐先稳住，就是最划算的抗衰老。还有想问的，接着问就行。','#aichat','继续提问','']];
+var log=document.getElementById('aiLog'),input=document.getElementById('aiInput'),form=document.getElementById('aiForm');
+if(!log||!input||!form)return;
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var last=null;
+function addMsg(cls,html){var d=document.createElement('div');d.className='aimsg '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function greet(){var h=new Date().getHours();var g=h<5?'夜深了':h<9?'早上好':h<12?'上午好':h<14?'中午好':h<18?'下午好':'晚上好';
+addMsg('bot','<b>'+g+'，我是 AI 对话。</b>\n先选上面的类目点快捷提问，或直接输入问题。睡眠、饮食、运动、中医、解梦、天气、抗衰老都能聊。')}
+function cityNow(){var c=document.getElementById('curCity');return c?c.textContent:''}
+function answer(q){
+var t=q.toLowerCase().replace(/\s+/g,'');
+if(/现在.*(时辰|几点)|什么时辰/.test(q)){var h=new Date().getHours();
+var sc=['子时·胆经','丑时·肝经','寅时·肺经','卯时·大肠经','辰时·胃经','巳时·脾经','午时·心经','未时·小肠经','申时·膀胱经','酉时·肾经','戌时·心包经','亥时·三焦经'];
+var idx=Math.floor(((h+1)%24)/2);var city=cityNow();
+return{title:'现在是'+sc[idx],body:'按你设备时间 '+h+' 点推算，现在是'+sc[idx]+'当令'+(city?('（本页当前城市：'+city+'，当地时辰以天气模块为准）'):'')+'。\n亥时宜静养、子时前入睡、卯时排便、辰时吃好早餐、午时小憩——子午流注作作息参考，天气模块有十二时辰全表。',href:'#weather',label:'去看天气·子午流注'}}
+if(/天气|气温|穿什么|下雨/.test(q)&&cityNow()){var kb=null;KB.forEach(function(k){if(k[1]==='天气与穿衣')kb=k});
+if(kb)return{title:kb[1]+' · 当前城市 '+cityNow(),body:kb[2],href:kb[3],label:kb[4]}}
+var best=null,bestScore=0;
+KB.forEach(function(k){var score=0;k[0].split(' ').forEach(function(w){if(w&&t.indexOf(w)>=0)score+=w.length});
+if(score>bestScore){bestScore=score;best=k}});
+var follow=/怎么办|怎么做|具体|为什么|然后|呢$|展开|详细/.test(q);
+if((!best||bestScore<3)&&follow&&last&&last[5])return{title:last[1]+' · 接着说',body:last[5],href:last[3],label:last[4]};
+if(!best||bestScore<2)return{title:'这个问题我还没学到',body:'我目前能答睡眠 / 饮食 / 运动 / 中医 / 解梦 / 天气 / 抗衰老这几类，换个说法或点上面的分类快捷提问试试。\n涉及具体病情、方药剂量，请咨询医生；本页各模块也有详细内容可查。',href:'#catalog',label:'去目录找模块'};
+last=best;
+return{title:best[1],body:best[2],href:best[3],label:best[4]}}
+function ask(q){q=(q||'').trim();if(!q)return;
+addMsg('me',esc(q));
+var typing=addMsg('bot typing','正在思考…');
+setTimeout(function(){var a=answer(q);
+typing.classList.remove('typing');
+typing.innerHTML='<b>'+esc(a.title)+'</b>\n'+esc(a.body)+'\n<a class="ailink" href="'+a.href+'">'+esc(a.label)+' →</a>';
+log.scrollTop=log.scrollHeight},420)}
+/* 分类页签 + 快捷提问 */
+var catsBox=document.getElementById('aiCats'),qsBox=document.getElementById('aiQs'),curCat=0;
+function renderQs(){qsBox.innerHTML=CATS[curCat].qs.map(function(it){
+return '<button type="button" data-q="'+esc(it[0])+'">'+esc(it[0])+'<small>'+esc(it[1])+'</small></button>'}).join('');
+Array.prototype.forEach.call(qsBox.querySelectorAll('button'),function(b){
+b.addEventListener('click',function(){ask(b.getAttribute('data-q'))})})}
+function renderCats(){catsBox.innerHTML=CATS.map(function(c,i){
+return '<button type="button" role="tab" aria-selected="'+(i===curCat)+'" class="'+(i===curCat?'on':'')+'" data-i="'+i+'">'+esc(c.name)+'</button>'}).join('');
+Array.prototype.forEach.call(catsBox.querySelectorAll('button'),function(b){
+b.addEventListener('click',function(){curCat=+b.getAttribute('data-i');renderCats();renderQs()})})}
+renderCats();renderQs();greet();
+form.addEventListener('submit',function(e){e.preventDefault();var v=input.value;input.value='';ask(v)});
+var clear=document.getElementById('aiClear');
+if(clear)clear.addEventListener('click',function(){log.innerHTML='';last=null;greet()});
+var fab=document.getElementById('aiFab');
+if(fab)fab.addEventListener('click',function(){
+document.getElementById('aichat').scrollIntoView({behavior:'smooth'});
+setTimeout(function(){input.focus({preventScroll:true})},650)});
 }catch(e){}}
 )();
 </script>
