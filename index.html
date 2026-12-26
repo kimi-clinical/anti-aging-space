@@ -301,21 +301,33 @@ main>section:not(#magsat):not(#space3d){content-visibility:auto;contain-intrinsi
 @media(pointer:coarse){html{scroll-behavior:auto}}
 *{-webkit-tap-highlight-color:transparent}
 button,a{touch-action:manipulation}
+.dreamrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dreamrow input,.dreamrow textarea{flex:1 1 220px;min-width:0;background:#04182b;color:#e6f4f1;border:1px solid #2ee6a888;border-radius:12px;padding:12px;font:inherit}
+.dreamrow textarea{min-height:76px;resize:vertical}
+.dreambtn{min-height:48px;padding:10px 20px;border-radius:12px;border:0;background:linear-gradient(90deg,#18c8d8,#2ee6a8);color:#03251f;font-weight:700;cursor:pointer}
+.dreambtn.ghost{background:#04182b;color:#bfe9e2;border:1px solid #1c5a72}
+.signcard{margin-top:14px;background:linear-gradient(160deg,#0a2c3f,#062a2c);border:1px solid #2ee6a866;border-radius:16px;padding:18px;text-align:center;line-height:1.8}
+.signcard .signtitle{font-size:24px;font-weight:800;color:#ffc46b}
+@keyframes signshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.4deg) translateX(-5px)}40%{transform:rotate(2.4deg) translateX(5px)}60%{transform:rotate(-1.6deg) translateX(-3px)}80%{transform:rotate(1.6deg) translateX(3px)}}
+.signcard.shaking{animation:signshake .55s ease-in-out}
+@media(prefers-reduced-motion:reduce){.signcard.shaking{animation:none}}
+.dreamhit{padding:10px 0;border-bottom:1px solid #16465e}
+.dreamhit:last-child{border-bottom:0}
 </style></head><body>
 <header class="hero"><h1>抗衰老<span>空间</span></h1>
-<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气 · 宇宙运行变化 · 可交互人体模型 · 知源经络（十二经络 / 361 穴） · 三维空间（人体 / 太阳系 / 经络） · 中药医书互联。五大分类整理，一个页面全部可调。</p>
+<p>十二衰老标志 · 24 小时节律 · 天气地理与子午流注 · 当天饮食起居（天时地利人和） · GPS 定位与网络状态 · 细胞线粒体 · 基因 · 睡眠神经认知 · 全球宜居 · 五运六气 · 宇宙运行变化 · 可交互人体模型 · 知源经络（十二经络 / 361 穴） · 三维空间（人体 / 太阳系 / 经络） · 中药医书互联 · 周公解梦互联（查梦 / 摇一摇好签 / 述梦解析）。五大分类整理，一个页面全部可调。</p>
 <div class="badges"><span class="badge sim">橙色标注 = 测试数据（模拟）</span><span class="badge">绿色标注 = 真实预报数据</span><span class="badge">传统理论仅供参考，非医疗建议</span></div></header>
 <nav aria-label="分类导航">
 <div class="navgroup"><span>总览</span><a href="#catalog">目录</a><a href="#fullver">指标·生活·补剂</a></div>
 <div class="navgroup"><span>天时地理</span><a href="#weather">天气·子午流注</a><a href="#daily">当天饮食起居</a><a href="#magsat">磁场·地图·航班</a><a href="#wuyun">五运六气</a><a href="#livable">全球宜居</a><a href="#gpsnet">GPS·网络</a></div>
 <div class="navgroup"><span>人体健康</span><a href="#hallmarks">衰老标志</a><a href="#circadian">24小时</a><a href="#cell">细胞</a><a href="#gene">基因</a><a href="#sleep">睡眠</a><a href="#body">人体模型</a></div>
-<div class="navgroup"><span>中医经络</span><a href="#meridian">知源经络·361穴名录</a><a href="#tcm">中药医书</a></div>
+<div class="navgroup"><span>中医经络</span><a href="#meridian">知源经络·361穴名录</a><a href="#tcm">中药医书</a><a href="#dream">🌙 周公解梦</a></div>
 <div class="navgroup"><span>宇宙三维</span><a href="#universe">宇宙运行</a><a href="#space3d">三维空间</a></div>
 <div class="navgroup"><span>音乐生活</span><a href="#catalog" data-open-music>🎵 音乐</a><a href="#daily">生活清单</a></div>
 </nav><main>
 
 <section id="catalog"><h2><i>总览</i> 首页总览 · 五大分类目录</h2><p class="sub">与抗衰老空间完整版互联：总览 / 24小时 / 细胞 / 基因 / 睡眠 / 衰老 / 指标 / 生活 / 补剂 / 中医 / 模拟，模块可互跳。搜索模块名直达，点 ☆ 把常用模块置顶（本次浏览内有效）。重模块懒加载，接口失败不白屏。</p>
-<input class="tcmsearch" id="modSearch" type="search" placeholder="🔍 搜索模块：睡眠 / 经络 / 天气 / 音乐 / 三维 / 补剂…" autocomplete="off" aria-label="搜索模块">
+<input class="tcmsearch" id="modSearch" type="search" placeholder="🔍 搜索模块：睡眠 / 解梦 / 经络 / 天气 / 音乐 / 三维 / 补剂…" autocomplete="off" aria-label="搜索模块">
 <p class="note" id="modSearchNote" style="margin:8px 0 0"></p>
 <h3 style="margin:16px 0 8px;color:#ffc46b">📌 常用置顶</h3>
 <div class="chips" id="pinRow" style="margin-top:0"></div>
@@ -895,6 +907,28 @@ button,a{touch-action:manipulation}
 <a class="chip" href="#daily" style="text-decoration:none;display:inline-flex;align-items:center">🌿 当天饮食起居</a>
 <a class="chip" href="#meridian" style="text-decoration:none;display:inline-flex;align-items:center">🧭 中医经络（亥时三焦经）</a>
 <a class="chip" href="#tcm" style="text-decoration:none;display:inline-flex;align-items:center">📚 中药医书</a>
+<a class="chip" href="#dream" style="text-decoration:none;display:inline-flex;align-items:center">🌙 周公解梦 · 摇一摇好签</a>
+</div>
+</section>
+
+<section id="dream"><h2><i>解梦</i> 周公解梦 · 与睡眠互联</h2><p class="sub">周公解梦已互联到本页：查梦境、摇一摇抽好签、述梦解析，与上方睡眠医学、24 小时节律、子午流注互跳——梦多梦乱时，先看睡眠分期与作息，再看梦书怎么说。内容为传统梦占文献整理，仅供文化参考与娱乐，不构成专业建议，勿作决策依据。<span class="badge sim">传统文化参考</span></p>
+<div class="dreamrow"><input id="dreamSearch" type="search" placeholder="🔍 搜梦境：牙齿 / 蛇 / 水 / 飞翔 / 做爱 / 梦交…" autocomplete="off" aria-label="搜索梦境"><button class="dreambtn" id="dreamBtn" type="button">解梦</button></div>
+<div class="chips" id="dreamChips" aria-label="热门梦境"></div>
+<div class="detail" id="dreamResult">输入梦到的东西，或点上面的热门梦境，梦书条目在这里展开。</div>
+<h3 style="margin:22px 0 6px">🎋 摇一摇好签 · 今日一签</h3>
+<p class="note" style="margin:0" id="shakeNote">点「摇一摇抽好签」抽一条吉梦签；手机上点过一次后，晃动手机也能抽。</p>
+<div class="signcard" id="signCard" aria-live="polite"></div>
+<div class="dreamrow" style="justify-content:center"><button class="dreambtn" id="shakeBtn" type="button">📱 摇一摇抽好签</button><button class="dreambtn ghost" id="todayBtn" type="button">今日一签</button></div>
+<h3 style="margin:22px 0 6px">💬 述梦解析</h3>
+<p class="note" style="margin:0">把昨晚的梦写下来，页内梦书会逐个对上梦里的意象，给一段综合解析。</p>
+<div class="dreamrow"><textarea id="dreamText" placeholder="例如：昨晚梦见牙齿松动，又梦见在水里游泳，还梦见一条蛇…" aria-label="描述你的梦"></textarea><button class="dreambtn" id="dreamParseBtn" type="button">解析这个梦</button></div>
+<div class="detail" id="dreamParseResult">解析结果会出现在这里。</div>
+<div class="linkchips" style="margin-top:14px">
+<a class="chip" href="#sleep" style="text-decoration:none;display:inline-flex;align-items:center">😴 睡眠医学</a>
+<a class="chip" href="#circadian" style="text-decoration:none;display:inline-flex;align-items:center">🕐 24小时节律</a>
+<a class="chip" href="#weather" style="text-decoration:none;display:inline-flex;align-items:center">🌏 天气 · 子午流注</a>
+<a class="chip" href="#meridian" style="text-decoration:none;display:inline-flex;align-items:center">🧭 中医经络</a>
+<a class="chip" href="#daily" style="text-decoration:none;display:inline-flex;align-items:center">🌿 当天饮食起居</a>
 </div>
 </section>
 
@@ -1045,13 +1079,13 @@ button,a{touch-action:manipulation}
 <nav id="bottomNav" aria-label="手机底部导航">
 <a href="#catalog" data-sec="catalog" class="on"><b>⌂</b>总览</a>
 <a href="#weather" data-sec="weather daily magsat"><b>🌏</b>天时</a>
-<a href="#sleep" data-sec="sleep hallmarks circadian cell gene"><b>😴</b>健康</a>
+<a href="#sleep" data-sec="sleep dream hallmarks circadian cell gene"><b>😴</b>健康</a>
 <a href="#meridian" data-sec="meridian tcm"><b>🧭</b>经络</a>
 <a href="#space3d" data-sec="space3d universe"><b>🧊</b>三维</a>
 <a href="#catalog" data-open-music data-sec="music"><b>🎵</b>音乐</a>
 </nav>
 </main>
-<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。十二经络、361 穴名录与三维模型为教学示意。身体不适请咨询医生。</footer>
+<footer>抗衰老空间网页版 · 模拟数据仅用于理解机制，不构成医疗建议；天气来自 Open-Meteo，地磁与太阳风来自 NOAA SWPC，航班来自 ADS-B 公开数据源（adsb.lol / adsb.fi / OpenSky 自动切换），地图底图为高德 / 腾讯（微信地图同源）/ 百度 / Esri 卫星 / OSM，太阳活动（黑子数、耀斑、F10.7）来自 NOAA SWPC，均为打开页面时实时获取，各源延迟见模块内标注；月相为天文推算，行星轨道、地球公转与银河动画为模拟示意（测试数据）；人体模型为教学示意，器官位置比例与精气神热力图为模拟映射，经络穴位为传统理论参考；中药医书目录、方剂与中药速查为教学参考，方药只列名无剂量，非医嘱。各地图 JS API 的 key/AK 仅保存在本机浏览器。当天饮食起居结合节气、五运六气、子午流注与你的状态生成，食材茶饮为日常参考，不开药方剂量；打卡进度只保存在本机浏览器。GPS 定位经你授权后由浏览器获取，坐标用于识别城市、加载天气与查询附近航班，轨迹只在本页内存。十二经络、361 穴名录与三维模型为教学示意。周公解梦为传统梦占文化参考，仅供娱乐，勿作决策依据。身体不适请咨询医生。</footer>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="window.dispatchEvent(new Event('leaflet-ready'))"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
@@ -3990,6 +4024,7 @@ var CATS=[
 {name:'🧭 中医经络',items:[
 ['知源经络 · 361 穴','#meridian','经络模块','经络 穴位 知源 十二经络'],
 ['中药医书互联','#tcm','218 部医书','中医 中药 医书 方剂 黄帝内经'],
+['周公解梦 · 摇一摇好签','#dream','梦书互联','周公解梦 解梦 梦见 摇一摇 好签 今日一签 述梦 梦交 做爱 牙齿 蛇'],
 ['人体经络层','#body','穴位图层','经络穴位 人体模型 子午流注'],
 ['五运六气 · 子午流注','#wuyun','传统理论','运气 流注 时辰 养生']]},
 {name:'🪐 宇宙三维',items:[
@@ -4048,7 +4083,7 @@ var io=new IntersectionObserver(function(es){
 es.forEach(function(en){if(en.isIntersecting){
 links.forEach(function(a){a.classList.toggle('on',
 a.dataset.sec.split(' ').indexOf(en.target.id)>=0)})}})},{rootMargin:'-35% 0px -55% 0px'});
-['catalog','weather','sleep','meridian','space3d'].forEach(function(id){
+['catalog','weather','sleep','dream','meridian','space3d'].forEach(function(id){
 var el=document.getElementById(id);if(el)io.observe(el)})}
 }catch(e){}}
 )();
@@ -4076,6 +4111,131 @@ $('isiResult').innerHTML='<b>ISI 总分 '+total+' / 28 · '+level+'</b><br>'+tip
 '<br><span style="color:#93b8bd">自评参考，非诊断；安眠药请遵医嘱，勿自行加减。</span>'}
 Q.forEach(function(_,i){$('isi'+i).addEventListener('input',render)});
 render();
+}catch(e){}}
+)();
+</script>
+
+<script>
+/* 周公解梦互联：查梦 / 摇一摇好签 / 今日一签 / 述梦解析（页内梦书条目匹配） */
+(function(){
+try{
+var D=[
+["牙齿","身体器官","平","牙齿 牙 掉牙 牙松","梦见牙齿整齐洁白，主健康与人缘顺遂；牙齿松动脱落，提醒说话做事留有余地，谨防口舌是非，也主家中长辈健康需多留意。","牙齿与咬合、表达相关，梦到牙多半在提醒最近的沟通状态。"],
+["蛇","动物","吉","蛇 蟒蛇 青蛇 白蛇","梦见蛇多主财运与机缘，蛇入怀、蛇盘身为吉；被蛇咬提醒防小人，蛇死主烦恼消散。","蛇是蜕变与潜意识的象征，正处在转变期的人常梦见。"],
+["水","自然天象","吉","水 河 海 湖 游泳 洪水","梦见清水主顺遂与财运，游泳主克服难关；浑水洪水提醒情绪积压，宜疏导。","水对应情绪，清水是心绪清明，浑水是心事未理。"],
+["飞翔","活动","吉","飞 飞翔 飞天 翅膀","梦见飞翔主志向高远、摆脱束缚，飞得稳主事业上升；飞不动提醒目标需拆小步。","飞翔梦多出现在想突破现状的时候。"],
+["做爱","生活","平","做爱 性爱 亲热 亲密","梦见做爱，传统梦书主情感与欲望的投射：与伴侣亲热主感情升温，与陌生人则提醒现实中渴望被理解与亲近；醒后羞怯不必介怀，此为人之常情。","这类梦多与亲密关系、压力释放有关，不必对号入座。"],
+["梦交","生活","平","梦交 交合 巫山 云雨","梦交为古籍所载之梦：梦见与人交合，主阴阳调和、情感有所寄托；若梦后神疲，多为睡眠浅、梦境活跃，宜早睡养神、睡前少刺激。","古人把梦交与精气神相连，现代看多是 REM 期梦境生动，睡个整觉更重要。"],
+["掉头发","身体器官","平","头发 掉头发 脱发 白发","梦见掉头发提醒精力透支、操心过度；白发主智慧与阅历，也提醒早休息。","头发梦常和形象焦虑、熬夜有关。"],
+["考试","活动","平","考试 考场 答题 交卷","梦见考试主近期有被评价的压力，答不出提醒准备不足，考得好主信心回升。","考试梦是成年人的经典压力梦，和真实考场无关。"],
+["钱","物品","吉","钱 钞票 捡钱 丢钱 钱包","梦见捡钱主意外之喜与机会，丢钱提醒理财谨慎，数钱主盘点收获。","钱梦多对应价值感与安全感。"],
+["怀孕","生活","吉","怀孕 孕妇 生孩子 宝宝","梦见怀孕主新计划孕育、好事将成；生孩子主成果落地、家庭喜事。","怀孕梦常是新项目、新阶段的隐喻。"],
+["结婚","生活","吉","结婚 婚礼 嫁娶 新娘 新郎","梦见结婚主关系与合作进入新阶段，未婚者主桃花与承诺，已婚者主感情升温。","结婚梦象征承诺与整合。"],
+["死人","鬼神","平","死人 死者 葬礼 棺材","梦见死人传统主长寿与转机，死者复活主旧事重提，参加葬礼主告别旧阶段。","死亡梦多是结束与新生的象征，不必恐慌。"],
+["猫","动物","平","猫 小猫 黑猫","梦见猫主直觉与独立，猫亲近主贵人，猫抓人提醒防身边口舌。","猫对应你柔软又警觉的一面。"],
+["狗","动物","吉","狗 小狗 狗咬","梦见狗主忠诚朋友与守护；狗亲近摇尾为吉，狗狂吠咬人提醒防口舌与误会。","狗是陪伴的象征，最近谁在默默陪着你？"],
+["火","自然天象","平","火 火灾 烧火 火焰","梦见火主热情与能量，灶火旺主家宅兴旺，火灾提醒情绪上头、谨防火气伤人。","火梦多与压抑的怒气或旺盛的干劲有关。"],
+["房子","建筑","吉","房子 家 搬家 新房","梦见新房主生活升级、根基稳固，房子漏雨提醒家中事务需修补，搬家主阶段转换。","房子是自我的象征，不同房间对应不同生活面。"],
+["车","物品","平","车 汽车 开车 刹车","梦见开车主人生方向感，刹车失灵提醒节奏太快需减速，坐车主借力前行。","车梦问的是：方向盘在谁手里？"],
+["下雨","自然天象","吉","雨 下雨 暴雨 雨伞","梦见下雨主滋润与财运，春雨为吉，暴雨提醒情绪宣泄后天晴。","雨是释放，哭过或淋过雨的人常做此梦。"],
+["雪","自然天象","吉","雪 下雪 雪人","梦见下雪主纯净与丰年，瑞雪兆丰年；雪中行走提醒步步谨慎。","雪梦多出现在想让生活慢下来的时候。"],
+["太阳","自然天象","吉","太阳 日出 阳光","梦见太阳主光明与贵人，日出主新开始，太阳当空主事业正旺。","太阳梦是能量回升的信号。"],
+["月亮","自然天象","吉","月亮 月圆 月光","梦见月亮主情感与思念，月圆主团圆圆满，月缺提醒耐心等待。","月亮对应情绪周期与内在节奏。"],
+["星星","自然天象","吉","星星 流星 星空","梦见星星主希望与指引，流星主许愿与机缘，星河主胸怀开阔。","星星梦多在迷茫时给你方向感。"],
+["鱼","动物","吉","鱼 钓鱼 抓鱼 鲤鱼","梦见鱼主年年有余、财运亨通，钓鱼主耐心等待收获，鱼跃主升迁喜事。","鱼是丰盛的经典象征。"],
+["龙","鬼神","吉","龙 飞龙 龙王","梦见龙主大吉，事业腾飞、贵人相助，龙入海主如鱼得水。","龙梦多出现在人生跃升前夜。"],
+["鸟","动物","吉","鸟 飞鸟 鸟叫 喜鹊","梦见鸟主消息与自由，喜鹊主喜事临门，鸟入怀主得子或得才。","鸟梦常带来远方的消息感。"],
+["花","植物","吉","花 开花 牡丹 玫瑰 桃花","梦见开花主好事绽放，桃花主桃花运，牡丹主富贵，花谢提醒珍惜当下。","花梦对应绽放与被看见的渴望。"],
+["树","植物","吉","树 大树 树林 种树","梦见大树主根基与庇护，种树主播种未来，枯树提醒休养生息。","树是成长的年轮，梦里多高，志向多远。"],
+["山","自然天象","吉","山 爬山 山顶","梦见爬山主步步高升，登顶主目标达成，山路崎岖提醒过程需耐心。","山梦问的是你愿意为目标走多远。"],
+["桥","建筑","吉","桥 过桥 断桥","梦见过桥主渡过难关、转机到来，桥断提醒重要事项留备份。","桥是过渡的象征，正处在两阶段之间。"],
+["电梯","建筑","平","电梯 上升 下降","梦见电梯上升主地位提升，下降主回归务实，电梯故障提醒计划需预案。","电梯梦和阶层感、进度感有关。"],
+["厕所","建筑","平","厕所 卫生间 找厕所","梦见找厕所多为生理信号或压力释放需求，找到主烦恼排出。","这类梦先看是不是真的想上厕所。"],
+["追赶","活动","平","追赶 被追 逃跑 怪物","梦见被追主逃避某事，追上转身面对主问题可解，跑不动提醒精力透支。","被追梦是焦虑的经典形态，面对即消解。"],
+["迟到","活动","平","迟到 赶车 赶飞机","梦见迟到主怕错过机会，赶上主虚惊一场，提醒重要事项提前量。","迟到梦多与责任感过强有关。"],
+["迷路","活动","平","迷路 找不到路 陌生","梦见迷路主方向未明，找人问路主贵人指点，走出迷宫主柳暗花明。","迷路梦出现在人生路口。"],
+["血","身体器官","平","血 流血 出血","梦见血传统主财运与生命力，流血不止提醒精力消耗过大，宜休养。","血梦多与付出感、损耗感有关。"],
+["眼睛","身体器官","吉","眼睛 眼睛亮 失明","梦见眼睛明亮主看清局势，眼睛模糊提醒别被表象迷惑。","眼睛梦问你最近看清了什么、回避了什么。"],
+["手","身体器官","吉","手 手掌 牵手","梦见手主行动力与把握，牵手主合作与陪伴，手受伤提醒量力而行。","手是掌控感的象征。"],
+["脚","身体器官","平","脚 脚步 鞋子","梦见脚主根基与步伐，鞋合脚主位置合适，赤脚主返璞归真。","脚梦对应你走的路是否踏实。"],
+["吃饭","生活","吉","吃饭 吃东西 美食 宴席","梦见吃饭主口福与团圆，宴席主喜事，吃饭不饱提醒滋养不足。","吃梦多与被照顾的渴望有关。"],
+["喝酒","生活","平","酒 喝酒 醉酒","梦见喝酒主社交与放松，醉酒提醒言行有度，与故人对饮主思念。","酒梦是情绪松绑的信号。"],
+["哭","活动","吉","哭 哭泣 眼泪","梦见哭传统主喜事将至、情绪释放，哭醒主压力排出。","哭梦是心在自我疗愈。"],
+["笑","活动","吉","笑 大笑 微笑","梦见笑主心情舒展、好运临门，与人同笑主人缘旺。","笑梦多是心结松动的信号。"],
+["鬼","鬼神","平","鬼 幽灵 鬼压床","梦见鬼多为压力与未了心事的投射，鬼压床多为睡眠瘫痪，调整作息、侧睡可缓解。","怕鬼的梦，怕的往往是现实里的某件事。"],
+["佛","鬼神","吉","佛 拜佛 菩萨 寺庙","梦见佛主内心安宁、贵人护佑，拜佛主心愿有寄托。","佛梦是心安的象征。"],
+["祖先","人物","吉","祖先 祖宗 爷爷 奶奶 去世亲人","梦见已故亲人主思念与庇护，亲人微笑主安心，亲人嘱托主记挂未了之事。","这类梦多是想念，不是预兆。"],
+["小孩","人物","吉","小孩 孩子 婴儿","梦见小孩主纯真与新希望，抱孩子主责任与喜事，孩子笑主家宅和乐。","小孩梦对应你内心柔软的部分。"],
+["老人","人物","吉","老人 老者 白胡子","梦见老人主智慧与指点，白发老者主贵人，扶老人主积德行善。","老人梦常是经验在提醒你。"],
+["警察","人物","平","警察 抓人 派出所","梦见警察主规则与自律，被查提醒行事合规，警察帮忙主化险为夷。","警察梦是内在秩序感的化身。"],
+["小偷","人物","平","小偷 偷东西 被盗","梦见小偷提醒防财物与隐私，被盗主怕失去，抓贼主掌控回升。","小偷梦多与安全感有关。"],
+["地震","自然天象","平","地震 地动","梦见地震主根基变动，提醒重要事项留备份；震后无恙主虚惊。","地震梦常出现在生活结构变化期。"],
+["彩虹","自然天象","吉","彩虹 虹","梦见彩虹主雨过天晴、好运与希望，彩虹桥主机缘相连。","彩虹梦是低谷后的曙光。"],
+["金子","物品","吉","金子 黄金 金条","梦见金子主财富与价值被认可，捡金主意外收获，藏金主低调积蓄。","金梦对应自我价值感。"],
+["钥匙","物品","吉","钥匙 开门 锁","梦见钥匙主找到解法，开门主新机会，丢钥匙提醒别把希望押在一处。","钥匙梦常在难题将解时出现。"],
+["手机","物品","平","手机 电话 打不通","梦见手机打不通主沟通焦虑，收到消息主等待回音，手机丢主怕与人失联。","手机梦是现代人的连接焦虑。"]
+];
+function escD(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function luckColor(l){return l==='吉'?'#2ee6a8':l==='凶'?'#ff8a7a':'#ffc46b'}
+function hitHTML(d){
+return '<div class="dreamhit"><b style="color:#ffc46b">梦见'+escD(d[0])+'</b> <span style="color:#93b8bd">'+escD(d[1])+'</span> <b style="color:'+luckColor(d[2])+'">'+escD(d[2])+'梦</b><br>'+escD(d[4])+'<br><span style="color:#93b8bd">心理提示：'+escD(d[5])+'</span></div>'}
+function searchDream(q){
+q=(q||'').trim().replace(/^(梦见|梦到|梦里|梦)/,'');
+var box=document.getElementById('dreamResult');if(!box)return;
+if(!q){box.innerHTML='输入梦到的东西，或点上面的热门梦境，梦书条目在这里展开。';return}
+var hits=D.filter(function(d){
+return d[0].indexOf(q)>=0||d[3].split(' ').some(function(a){return a&& (a.indexOf(q)>=0||q.indexOf(a)>=0)})});
+box.innerHTML=hits.length?hits.slice(0,6).map(hitHTML).join(''):
+'梦书里暂时没有「'+escD(q)+'」这一条。换个说法试试（如 牙齿 / 蛇 / 水 / 飞翔），或到下方「述梦解析」把整个梦写下来。'}
+var chips=['牙齿','蛇','水','飞翔','做爱','梦交','掉头发','考试','怀孕','结婚','死人','猫','狗','钱','鬼压床','被追'];
+var chipBox=document.getElementById('dreamChips');
+if(chipBox){chipBox.innerHTML=chips.map(function(c){return '<button type="button" class="chip" data-dream="'+c+'">梦见'+c+'</button>'}).join('');
+chipBox.addEventListener('click',function(ev){var b=ev.target.closest('[data-dream]');if(!b)return;
+var inp=document.getElementById('dreamSearch');inp.value=b.dataset.dream;searchDream(b.dataset.dream)})}
+var sInp=document.getElementById('dreamSearch'),sBtn=document.getElementById('dreamBtn');
+if(sBtn)sBtn.addEventListener('click',function(){searchDream(sInp.value)});
+if(sInp)sInp.addEventListener('keydown',function(ev){if(ev.key==='Enter')searchDream(sInp.value)});
+/* 好签 */
+var good=D.filter(function(d){return d[2]==='吉'});
+function showSign(d,label){
+var card=document.getElementById('signCard');if(!card)return;
+card.innerHTML='<div style="color:#93b8bd">'+escD(label)+'</div><div class="signtitle">梦见'+escD(d[0])+' · 吉签</div><div>'+escD(d[4])+'</div><div style="color:#93b8bd">心理提示：'+escD(d[5])+'</div>';
+card.classList.remove('shaking');void card.offsetWidth;card.classList.add('shaking')}
+function todaySign(){
+var now=new Date(),seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+showSign(good[seed%good.length],'今日一签 · '+(now.getMonth()+1)+'月'+now.getDate()+'日')}
+function shakeSign(){showSign(good[Math.floor(Math.random()*good.length)],'摇一摇好签')}
+var shakeBtn=document.getElementById('shakeBtn'),todayBtn=document.getElementById('todayBtn'),note=document.getElementById('shakeNote');
+var motionOn=false,lastShake=0;
+function enableMotion(){
+if(motionOn)return;motionOn=true;
+window.addEventListener('devicemotion',function(ev){
+var a=ev.accelerationIncludingGravity;if(!a)return;
+var mag=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);
+var now=Date.now();
+if(mag>42&&now-lastShake>1400){lastShake=now;shakeSign()}});
+if(note)note.textContent='摇一摇已开启：晃动手机抽好签，也可以点按钮抽。'}
+if(shakeBtn)shakeBtn.addEventListener('click',function(){
+shakeSign();
+if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){
+DeviceMotionEvent.requestPermission().then(function(r){if(r==='granted')enableMotion()}).catch(function(){})}
+else if(window.DeviceMotionEvent){enableMotion()}});
+if(todayBtn)todayBtn.addEventListener('click',todaySign);
+todaySign();
+/* 述梦解析 */
+var pBtn=document.getElementById('dreamParseBtn');
+if(pBtn)pBtn.addEventListener('click',function(){
+var t=(document.getElementById('dreamText').value||'').trim();
+var box=document.getElementById('dreamParseResult');
+if(!t){box.innerHTML='先把梦写下来：一句话也行，如「梦见牙齿松动，又梦见一条蛇」。';return}
+var hits=D.filter(function(d){
+return t.indexOf(d[0])>=0||d[3].split(' ').some(function(a){return a.length>=2&&t.indexOf(a)>=0})});
+if(!hits.length){box.innerHTML='这个梦的意象梦书还没对上。试着写出梦里最清楚的东西（人 / 动物 / 水 / 房子…），或在上方搜索框查单个意象。梦多梦乱时，也看看<a href="#sleep">睡眠医学</a>的作息建议。';return}
+var ji=hits.filter(function(d){return d[2]==='吉'}).length;
+var head=ji>=Math.ceil(hits.length/2)?'整体偏吉，梦书说这是心气回升的梦。':'吉平参半，多是心事在梦里排练，不必对号入座。';
+box.innerHTML='<b>述梦解析 · 对上 '+hits.length+' 个意象</b><br>'+head+
+hits.slice(0,5).map(hitHTML).join('')+
+'<span style="color:#93b8bd">传统梦占仅供文化参考与娱乐；若常做噩梦、睡不沉，去看<a href="#sleep">睡眠医学</a>与 <a href="#circadian">24 小时节律</a>，把作息先稳住。</span>'});
 }catch(e){}}
 )();
 </script>
