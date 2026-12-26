@@ -8,145 +8,363 @@
 <title>中药测试网页版 · 120方模拟榜与方剂测试台</title>
 <meta name="description" content="120个模拟方剂排行榜、方歌、主治方向与适合/不适合人群，粘贴方剂即可跑结构模拟分。全部为测试数据（模拟），非处方。">
 <style>
-:root{--bg:#131009;--panel:#1d170d;--panel2:#251d11;--line:#3a2f1c;--gold:#d9a441;--gold2:#f0c56a;--ink:#f2e8d5;--mut:#b3a284;--dim:#8a7c60;--grn:#7fc97f;--red:#e8736a;--org:#e8a04c;--r:14px}
+:root{
+  --bg:#050b12;--bg2:#071521;--panel:rgba(9,24,37,.92);--panel2:#0c2233;--panel3:#102d42;
+  --line:#1d3d52;--line2:#2b5a76;--cyan:#22d3ee;--mint:#34d399;--blue:#38bdf8;--gold:#f5c451;
+  --ink:#e8f5f8;--mut:#a9c0cb;--dim:#75909e;--grn:#4ade80;--red:#fb7185;--org:#fbbf24;--r:16px;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 420px at 50% -120px,#2c2110 0,var(--bg) 60%);color:var(--ink);font:16px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{
+  margin:0;color:var(--ink);
+  font:16px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px),
+    linear-gradient(180deg,#081827 0,var(--bg) 340px);
+  background-size:44px 44px,44px 44px,100% 100%;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
 button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:40px;cursor:pointer}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
-.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
-h1{font-size:26px;margin:0;letter-spacing:.02em}
-h1 .g{color:var(--gold2)}
-.sub{color:var(--mut);font-size:14px;margin:6px 0 0;max-width:720px}
-.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
-.stat b{display:block;font-size:22px;color:var(--gold2);font-variant-numeric:tabular-nums}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 44px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+/* 头部控制台 */
+.hero{
+  position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;
+  background:linear-gradient(135deg,rgba(12,38,56,.96),rgba(7,21,33,.94));
+  border:1px solid var(--line2);border-radius:20px;padding:24px 24px 22px;
+  box-shadow:0 18px 50px rgba(0,0,0,.34),inset 0 1px 0 rgba(125,211,252,.14);
+}
+.hero:before,.hero:after{content:"";position:absolute;width:34px;height:34px;border-color:var(--cyan);border-style:solid;opacity:.75;pointer-events:none}
+.hero:before{top:10px;left:10px;border-width:2px 0 0 2px;border-radius:10px 0 0 0}
+.hero:after{right:10px;bottom:10px;border-width:0 2px 2px 0;border-radius:0 0 10px 0}
+.console-label{display:flex;align-items:center;gap:9px;color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.console-label i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(52,211,153,.13),0 0 16px rgba(52,211,153,.75)}
+h1{font-size:34px;line-height:1.15;margin:0;letter-spacing:.02em}
+h1 .g{color:var(--cyan)}
+.sub{color:var(--mut);font-size:15px;margin:10px 0 0;max-width:760px}
+.hero-side{text-align:right;max-width:260px}
+.hero-side p{color:var(--dim);font-size:13px;margin:10px 0 0}
+.badge{display:inline-block;border:1px solid rgba(52,211,153,.65);color:#86efac;background:rgba(52,211,153,.09);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+
+/* KPI */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
+.stat{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;overflow:hidden}
+.stat:before{content:"";position:absolute;top:0;left:16px;width:34px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--mint));border-radius:0 0 99px 99px}
+.stat small{display:block;color:var(--cyan);font-size:12.5px;font-weight:700;letter-spacing:.08em;margin-bottom:3px}
+.stat b{display:block;font-size:25px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
 .stat span{color:var(--mut);font-size:13px}
-.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;background:rgba(19,16,9,.92);backdrop-filter:blur(8px);padding:10px 0;margin-top:10px;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;background:transparent;border:1px solid transparent;border-radius:999px;color:var(--mut);padding:8px 4px;font-size:15.5px}
-.tabs button.on{background:var(--gold);color:#241a08;font-weight:700}
-.panel{display:none;padding-top:16px}
+
+/* 主导航 */
+.tabs{
+  position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  background:rgba(5,11,18,.9);backdrop-filter:blur(14px);padding:12px 0;margin-top:8px;border-bottom:1px solid var(--line);
+}
+.tabs button{
+  display:flex;align-items:center;justify-content:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;color:var(--mut);padding:10px 8px;font-size:16px;transition:border-color .18s,color .18s,background .18s;
+}
+.tabs button:hover{border-color:var(--line2);color:var(--ink)}
+.tabs button.on{background:linear-gradient(135deg,var(--cyan),var(--mint));border-color:transparent;color:#03202b;font-weight:800;box-shadow:0 8px 26px rgba(34,211,238,.22)}
+.tabno{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;opacity:.72}
+.tabs small{font-size:12px;font-weight:400;opacity:.78}
+.panel{display:none;padding-top:18px}
 .panel.on{display:block}
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.controls input[type=search]{flex:1 1 200px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
-.controls select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
-.count{color:var(--dim);font-size:13.5px;margin:4px 0 10px}
-.pin{background:linear-gradient(160deg,#2e2210,var(--panel));border:1px solid var(--gold);border-radius:var(--r);padding:16px;margin-bottom:14px}
-.pin h2{margin:0;font-size:21px}
-.pin .src{color:var(--mut);font-size:13.5px}
+.section-head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.section-head h2{margin:0;font-size:23px}
+.section-head p{margin:4px 0 0;color:var(--mut);font-size:14px}
+
+/* 分类导航 */
+.taxo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.taxo-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.taxo-head h2{margin:0;font-size:21px}
+.taxo-head p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.cat-groups{display:grid;gap:10px}
+@media(min-width:860px){.cat-groups{grid-template-columns:1fr 1fr}}
+.cat-group{background:rgba(7,21,33,.72);border:1px solid rgba(43,90,118,.72);border-radius:14px;padding:13px}
+.cat-group-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:10px}
+.cat-group-head b{color:var(--ink);font-size:15.5px}
+.cat-group-head span{color:var(--dim);font-size:12.5px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cat-chip{
+  flex:1 1 138px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink);
+  transition:border-color .16s,background .16s,transform .16s;
+}
+.cat-chip:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.cat-chip.on{background:linear-gradient(135deg,rgba(34,211,238,.24),rgba(52,211,153,.2));border-color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(34,211,238,.25)}
+.cat-chip .cat-name{font-weight:700;font-size:15px}
+.cat-chip .cat-meta{display:block;color:var(--dim);font-size:11.5px;font-weight:400;margin-top:1px}
+.cat-chip .cat-count{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan);font-size:18px;font-weight:800}
+#themeAll,#herbAll{flex:0 1 230px}
+.cat-chip.all{width:100%;flex:0 1 230px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(52,211,153,.13));border-color:var(--line2)}
+.cat-chip.all.on{background:linear-gradient(135deg,var(--cyan),var(--mint));color:#03202b}
+.cat-chip.all.on .cat-meta,.cat-chip.all.on .cat-count{color:#064e5f}
+
+/* 工具栏 */
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.controls input[type=search]{flex:1 1 230px;background:#06131f;border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-height:44px}
+.controls select{background:#06131f;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+.controls input::placeholder,textarea::placeholder,.namein::placeholder{color:#5f7c8a}
+.count{color:var(--mut);font-size:13.5px;margin:8px 2px 12px;font-variant-numeric:tabular-nums}
+.count b{color:var(--cyan)}
+
+/* 置顶方与榜单 */
+.pin{
+  position:relative;background:linear-gradient(135deg,rgba(14,47,66,.96),rgba(8,28,42,.94));
+  border:1px solid var(--cyan);border-radius:18px;padding:18px;margin-bottom:14px;
+  box-shadow:0 14px 38px rgba(8,145,178,.16),inset 0 1px 0 rgba(165,243,252,.16);
+}
+.pin-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pin h2{margin:0;font-size:24px}
+.pin .treat{color:var(--mut);margin:12px 0 0;font-size:14.5px}
+.metric-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.metric-tag{border:1px solid var(--line2);background:rgba(6,19,31,.72);border-radius:999px;padding:4px 11px;font-size:13px;color:var(--mut)}
+.metric-tag b{color:var(--cyan);font-variant-numeric:tabular-nums}
 .list{display:grid;gap:10px}
-@media(min-width:860px){.list{grid-template-columns:1fr 1fr}.row.open{grid-column:1/-1}}
-.row{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
-.rowhead{display:flex;gap:12px;align-items:flex-start;width:100%;background:none;border:0;text-align:left;padding:0;min-height:44px}
-.rank{font-size:22px;font-weight:800;color:var(--gold);min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
-.rank.top3{color:var(--gold2);text-shadow:0 0 14px rgba(217,164,65,.45)}
+@media(min-width:900px){.list{grid-template-columns:1fr 1fr}.row.open{grid-column:1/-1}}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;transition:border-color .16s,background .16s}
+.row:hover{border-color:var(--line2)}
+.row.open{border-color:var(--cyan);background:linear-gradient(180deg,rgba(12,38,56,.96),var(--panel))}
+.rowhead{display:flex;gap:13px;align-items:flex-start;width:100%;background:none;border:0;text-align:left;padding:0;min-height:44px}
+.rank{
+  flex:0 0 42px;height:42px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:11px;
+  background:#06131f;color:var(--cyan);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:800;
+}
+.rank.top3{color:#1c1603;background:linear-gradient(135deg,var(--gold),#fde68a);border-color:transparent;box-shadow:0 6px 20px rgba(245,196,81,.2)}
 .rmain{flex:1;min-width:0}
-.rname{font-size:17.5px;font-weight:700}
-.rname .no{color:var(--dim);font-weight:400;font-size:13.5px;margin-left:6px}
-.delta{font-size:13px;margin-left:6px}
+.rname{font-size:18px;font-weight:800;line-height:1.35}
+.delta{font-size:13px;margin-left:7px;font-variant-numeric:tabular-nums}
 .up{color:var(--grn)}.dn{color:var(--red)}
-.rmeta{color:var(--mut);font-size:13.5px;margin-top:2px}
-.rtreat{color:var(--mut);font-size:14px;margin-top:4px}
-.rscore{text-align:right}
-.rscore b{font-size:24px;color:var(--gold2);font-variant-numeric:tabular-nums}
-.rscore span{display:block;color:var(--dim);font-size:12px}
-.bar{height:6px;background:#0d0a05;border-radius:99px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#a87c2a,var(--gold2));border-radius:99px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;border:1px solid var(--line);background:#081827;border-radius:999px;padding:2px 9px;color:var(--mut);font-size:12.5px;line-height:1.55}
+.tag.theme{border-color:rgba(34,211,238,.55);color:#a5f3fc;background:rgba(34,211,238,.09);font-weight:700}
+.tag.risk-h{border-color:rgba(251,113,133,.6);color:#fda4af;background:rgba(251,113,133,.09)}
+.tag.risk-m{border-color:rgba(251,191,36,.55);color:#fcd34d;background:rgba(251,191,36,.08)}
+.tag.risk-l{border-color:rgba(74,222,128,.5);color:#86efac;background:rgba(74,222,128,.08)}
+.rmeta{color:var(--mut);font-size:13.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.rtreat{color:#c3d5dd;font-size:14px;margin-top:4px}
+.rscore{text-align:right;min-width:64px}
+.rscore b{font-size:26px;line-height:1.1;color:var(--cyan);font-variant-numeric:tabular-nums}
+.rscore span{display:block;color:var(--dim);font-size:12px;margin-top:3px}
+.bar{height:7px;background:#04101a;border:1px solid rgba(43,90,118,.55);border-radius:99px;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--mint));border-radius:99px}
 .risk-h{color:var(--red)}.risk-m{color:var(--org)}.risk-l{color:var(--grn)}
-.detail{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
-.detail h3{margin:14px 0 6px;font-size:15px;color:var(--gold2)}
+
+/* 展开详情 */
+.detail{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.detail h3{margin:16px 0 8px;font-size:15.5px;color:var(--ink)}
 .detail h3:first-child{margin-top:0}
-.fangge{font-family:"Songti SC","STSong",serif;font-size:16.5px;line-height:1.9;color:#e8dcc0;background:var(--panel2);border-radius:10px;padding:12px 16px;margin:0}
+.step{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:8px;border-radius:8px;background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.45);color:var(--cyan);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;vertical-align:2px}
+.fangge{
+  font-family:"Songti SC","STSong",serif;font-size:16.5px;line-height:1.95;color:#dff6fb;
+  background:linear-gradient(135deg,rgba(34,211,238,.09),rgba(52,211,153,.05));
+  border:1px solid rgba(34,211,238,.35);border-radius:13px;padding:13px 17px;margin:0;
+}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px}
-.chip b{color:var(--gold2);font-weight:600}
-.cols3{display:grid;gap:12px}
+.chip{background:#081827;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px}
+.chip b{color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums}
+.cols3{display:grid;gap:10px}
 @media(min-width:760px){.cols3{grid-template-columns:1fr 1fr 1fr}}
+.profile-box{background:#071521;border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.profile-box h3{margin:0 0 7px;font-size:14.5px}
+.profile-box.treats h3{color:#a5f3fc}.profile-box.suitable h3{color:#86efac}.profile-box.unsuitable h3{color:#fda4af}
 .cols3 ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
 .cols3 li{margin:3px 0}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.btn{background:var(--gold);color:#241a08;border:0;border-radius:10px;padding:9px 18px;font-weight:700}
-.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.actions.center{justify-content:center}
+.btn{background:linear-gradient(135deg,var(--cyan),var(--mint));color:#03202b;border:0;border-radius:11px;padding:10px 19px;font-weight:800;box-shadow:0 8px 24px rgba(34,211,238,.18)}
+.btn.ghost{background:transparent;color:#a5f3fc;border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--cyan)}
 .btn:active{transform:translateY(1px)}
-textarea{width:100%;min-height:110px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
-.namein{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;margin-bottom:8px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.presets button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink)}
-.presets button:hover{border-color:var(--gold)}
+
+/* 测试台 */
+.console-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.preset-groups{display:grid;gap:10px;margin-bottom:16px}
+@media(min-width:860px){.preset-groups{grid-template-columns:repeat(3,1fr)}}
+.preset-group{background:#071521;border:1px solid var(--line);border-radius:14px;padding:13px}
+.preset-group h3{margin:0;font-size:16px}
+.preset-group p{margin:3px 0 11px;color:var(--dim);font-size:12.5px}
+.preset-list{display:grid;gap:7px}
+.preset-list button{
+  width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;color:var(--ink);
+}
+.preset-list button:hover{border-color:var(--cyan)}
+.preset-list b{display:block;font-size:14.5px}
+.preset-list span{display:block;color:var(--dim);font-size:12px;margin-top:1px}
+.field-label{display:block;color:var(--mut);font-size:13.5px;font-weight:700;margin:12px 0 6px}
+textarea{width:100%;min-height:118px;background:#06131f;border:1px solid var(--line);border-radius:13px;padding:13px;resize:vertical;line-height:1.65}
+.namein{width:100%;background:#06131f;border:1px solid var(--line);border-radius:11px;padding:11px 13px;min-height:46px}
 .result{margin-top:16px}
+.result-head{
+  display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;justify-content:space-between;
+  background:linear-gradient(135deg,rgba(12,38,56,.96),rgba(7,21,33,.94));border:1px solid var(--line2);
+  border-radius:16px;padding:16px 18px;margin-bottom:10px;
+}
+.result-head small{color:var(--cyan);font-weight:800;letter-spacing:.1em}
+.result-head h2{margin:2px 0 0;font-size:24px}
+.result-head p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.dom-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dom-tags span{color:var(--dim);font-size:12.5px;margin-right:2px}
 .scoregrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:760px){.scoregrid{grid-template-columns:repeat(4,1fr)}}
-.big{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:center}
-.big b{display:block;font-size:30px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.big{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px;text-align:center}
+.big b{display:block;font-size:30px;color:var(--cyan);font-variant-numeric:tabular-nums}
 .big span{color:var(--mut);font-size:13px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
-.card h3{margin:0 0 10px;font-size:16px;color:var(--gold2)}
-.dimrow{display:grid;grid-template-columns:76px 1fr 44px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-top:12px}
+.card h3{margin:0 0 11px;font-size:16.5px;color:var(--ink)}
+.dimrow{display:grid;grid-template-columns:30px 78px 1fr 44px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.dimrow .dim-no{color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 .dimrow .bar{margin:0}
 .dimrow .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
-.warn{border-radius:10px;padding:9px 12px;margin:6px 0;font-size:14px;background:var(--panel2)}
-.warn.danger{border:1px solid var(--red);color:#f3b3ad}
-.warn.warn{border:1px solid var(--org);color:#f0cd9e}
+.warn{border-radius:11px;padding:10px 13px;margin:7px 0;font-size:14px;background:#081827;border:1px solid var(--line)}
+.warn.danger{border-color:rgba(251,113,133,.65);color:#fecdd3}
+.warn.warn{border-color:rgba(251,191,36,.6);color:#fde68a}
 .warn.info{color:var(--mut)}
 .gut{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:760px){.gut{grid-template-columns:repeat(4,1fr)}}
+.runs{margin-top:12px}
+.runs button{display:flex;justify-content:space-between;gap:14px;width:100%;background:#081827;border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin:7px 0;text-align:left;color:var(--ink)}
+
+/* 药材库 */
 .herbgrid{display:grid;gap:10px}
 @media(min-width:760px){.herbgrid{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.herbgrid{grid-template-columns:1fr 1fr 1fr}}
-.herb{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.herb h3{margin:0;font-size:17px}
-.herb .cat{color:var(--gold);font-size:12.5px;margin-left:6px}
-.herb p{color:var(--mut);font-size:13.5px;margin:6px 0}
-.herb .add{margin-top:8px;background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:6px 14px;font-size:14px}
+@media(min-width:1040px){.herbgrid{grid-template-columns:1fr 1fr 1fr}}
+.herb{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.herb:hover{border-color:var(--line2)}
+.herb-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.herb h3{margin:0;font-size:18px}
+.herb .cat{flex:0 0 auto;color:#a5f3fc;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.08);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.herb-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+.herb-meta div{background:#071521;border:1px solid rgba(43,90,118,.65);border-radius:10px;padding:7px 10px}
+.herb-meta small{display:block;color:var(--dim);font-size:11.5px}
+.herb-meta b{font-size:13.5px;font-weight:600}
+.herb p{color:var(--mut);font-size:13.5px;margin:7px 0}
+.herb .add{margin-top:10px;background:transparent;border:1px solid var(--line2);color:#a5f3fc;border-radius:9px;padding:7px 14px;font-size:14px;font-weight:700}
+.herb .add:hover{border-color:var(--cyan)}
+
+/* 模式 */
 .modegrid{display:grid;gap:10px}
 @media(min-width:760px){.modegrid{grid-template-columns:1fr 1fr}}
+.mode-group-title{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px 12px;align-items:baseline;margin:8px 2px 0}
+.mode-group-title:first-child{margin-top:0}
+.mode-group-title b{font-size:17px;color:var(--cyan)}
+.mode-group-title span{color:var(--dim);font-size:13px}
 .mode{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.mode h3{margin:0 0 4px;font-size:17px}
-.mode p{color:var(--mut);margin:0;font-size:14px}
-.mode .ms{float:right;font-size:24px;color:var(--gold2);font-weight:800}
+.mode-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.mode h3{margin:0;font-size:18px}
+.mode .mode-tag{display:inline-block;margin-top:6px;color:#86efac;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.08);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.mode p{color:var(--mut);margin:9px 0 0;font-size:14px}
+.mode .ms{font-size:27px;line-height:1;color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.mode .ms small{display:block;color:var(--dim);font-size:11.5px;font-weight:400;margin-top:4px}
+.weight-list{margin-top:13px;display:grid;gap:6px}
+.weight-row{display:grid;grid-template-columns:76px 1fr 42px;gap:9px;align-items:center;font-size:13px;color:var(--mut)}
+.weight-row .bar{margin:0;height:6px}
+.weight-row .wv{text-align:right;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:14px}
-.note li{margin:5px 0}
-.runs{margin-top:12px}
-.runs button{display:flex;justify-content:space-between;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;text-align:left}
-footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--dim);font-size:13px}
-.empty{color:var(--dim);text-align:center;padding:34px 0}
-.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:var(--gold);color:#241a08;font-weight:700;border-radius:999px;padding:10px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.model-grid{list-style:none;counter-reset:model;display:grid;gap:10px;margin:0;padding:0}
+@media(min-width:760px){.model-grid{grid-template-columns:1fr 1fr}}
+.model-grid li{counter-increment:model;position:relative;background:#071521;border:1px solid var(--line);border-radius:13px;padding:14px 15px 14px 52px;color:var(--mut);font-size:14px}
+.model-grid li:before{
+  content:counter(model,decimal-leading-zero);position:absolute;left:14px;top:14px;color:var(--cyan);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:800;
+}
+.model-grid b{color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:17px;color:var(--dim);font-size:13px}
+.empty{color:var(--dim);text-align:center;padding:36px 0;grid-column:1/-1}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,var(--cyan),var(--mint));color:#03202b;
+  font-weight:800;border-radius:999px;padding:10px 21px;opacity:0;pointer-events:none;transition:.25s;z-index:50;
+  box-shadow:0 12px 34px rgba(34,211,238,.28);
+}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}.tabs button{font-size:14.5px}}
+@media(max-width:680px){
+  .wrap{padding:14px 12px 38px}
+  .hero{padding:20px 18px}
+  h1{font-size:28px}
+  .hero-side{text-align:left}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tabs{gap:6px}
+  .tabs button{font-size:14.5px;padding:9px 3px;gap:5px}
+  .tabs small{display:none}
+  .taxo,.console-card{padding:14px}
+  .cat-chip{flex-basis:calc(50% - 4px)}
+  .cat-chip.all{flex-basis:100%}
+  .controls select{flex:1 1 calc(50% - 4px)}
+  .controls .btn{flex:1 1 100%}
+  .row{padding:14px}
+  .rank{flex-basis:38px;height:38px}
+  .rscore{min-width:56px}.rscore b{font-size:23px}
+  .dimrow{grid-template-columns:24px 68px 1fr 38px;gap:7px}
+}
+@media(max-width:400px){
+  .cat-chip{padding:8px 10px;gap:6px}
+  .cat-chip .cat-name{font-size:14.5px}
+  .cat-chip .cat-meta{font-size:11px}
+  .cat-chip .cat-count{font-size:16px}
+  .tabs button{font-size:13.5px}
+  .tabno{display:none}
+  .stat{padding:13px}
+  .stat b{font-size:22px}
+  .stat span{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important}
+}
+</style>
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
+  <header class="hero">
     <div>
-      <h1>中药测试<span class="g"> · 网页版</span></h1>
-      <p class="sub">120 个模拟方剂排行榜 + 方剂结构测试台：每方有方名、方歌、组成克数、主治方向、适合与不适合什么人。粘贴任意方剂，立刻跑十二维结构分。</p>
+      <div class="console-label"><i></i>中药结构测试台</div>
+      <h1>中药测试 <span class="g">· 网页版</span></h1>
+      <p class="sub">先按调理方向分类找方，再看方歌、组成、主治与适合 / 不适合人群；也可以粘贴任意方剂，立刻跑十二维结构分。</p>
     </div>
-    <span class="badge">测试数据（模拟）· 非处方</span>
-  </div>
+    <div class="hero-side">
+      <span class="badge">测试数据（模拟）· 非处方</span>
+      <p>所有分数均为结构模拟，不作服用依据。</p>
+    </div>
+  </header>
 
   <div class="stats" id="stats"></div>
 
   <nav class="tabs" role="tablist" aria-label="板块">
-    <button role="tab" class="on" data-tab="rank">120方榜</button>
-    <button role="tab" data-tab="bench">测试台</button>
-    <button role="tab" data-tab="herbs">药材库</button>
-    <button role="tab" data-tab="modes">模式</button>
+    <button role="tab" aria-selected="true" class="on" data-tab="rank"><span class="tabno">01</span><span>120方榜</span><small>分类排行</small></button>
+    <button role="tab" aria-selected="false" data-tab="bench"><span class="tabno">02</span><span>测试台</span><small>粘贴跑分</small></button>
+    <button role="tab" aria-selected="false" data-tab="herbs"><span class="tabno">03</span><span>药材库</span><small>参数药材</small></button>
+    <button role="tab" aria-selected="false" data-tab="modes"><span class="tabno">04</span><span>模式</span><small>权重模型</small></button>
   </nav>
 
   <section class="panel on" id="panel-rank">
     <div class="pin" id="pin"></div>
+
+    <div class="taxo" aria-label="方剂分类">
+      <div class="taxo-head">
+        <div>
+          <h2>方剂分类</h2>
+          <p>120 方按调理方向分成四组，点分类只看这一类；数字为该类方数。</p>
+        </div>
+        <div id="themeAll"></div>
+      </div>
+      <div class="cat-groups" id="themeGroups"></div>
+    </div>
+
     <div class="controls">
-      <input type="search" id="q" placeholder="搜方名 / 编号 / 主题 / 药味 / 主治…" aria-label="搜索方剂">
+      <input type="search" id="q" placeholder="搜方名 / 编号 / 分类 / 药味 / 主治…" aria-label="搜索方剂">
       <select id="sort" aria-label="排序">
-        <option value="score">综合分</option>
-        <option value="human">人体模型分</option>
-        <option value="mouse">小白鼠模型分</option>
+        <option value="score">按综合分</option>
+        <option value="human">按人体模型分</option>
+        <option value="mouse">按小白鼠模型分</option>
         <option value="risk">风险低优先</option>
-        <option value="delta">今日涨幅</option>
-        <option value="eff">性价比（分/风险）</option>
+        <option value="delta">按今日涨幅</option>
+        <option value="eff">按性价比（分/风险）</option>
       </select>
       <select id="riskf" aria-label="风险筛选">
         <option value="">全部风险</option>
@@ -154,52 +372,84 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:v
         <option value="m">中风险 0.20–0.49</option>
         <option value="h">高风险 ≥0.50</option>
       </select>
+      <button class="btn ghost" id="rankClear" type="button">清除筛选</button>
     </div>
     <p class="count" id="rankCount"></p>
     <div class="list" id="rankList"></div>
+    <div class="actions center">
+      <button class="btn ghost" id="rankMore" type="button">继续显示</button>
+      <button class="btn ghost" id="rankAll" type="button">显示全部</button>
+    </div>
   </section>
 
   <section class="panel" id="panel-bench">
-    <div class="presets" id="presets"></div>
-    <input class="namein" id="fname" placeholder="方名（可选，如：我的测试方）" aria-label="方名">
-    <textarea id="ftext" placeholder="粘贴方剂，如：党参15g，白术12g，茯苓15g，山药15g，酸枣仁15g…（支持「人参片15g，砂仁5g(后下)」写法）" aria-label="方剂组成"></textarea>
-    <div class="actions">
-      <button class="btn" id="runBtn">跑分测试</button>
-      <button class="btn ghost" id="copyBtn">复制方剂文本</button>
-      <button class="btn ghost" id="clearBtn">清空</button>
+    <div class="console-card">
+      <div class="section-head">
+        <div>
+          <h2>方剂测试台</h2>
+          <p>预设方已按方向分组；点一个直接跑分，或在下方粘贴自己的方剂。</p>
+        </div>
+        <span class="badge">12 维结构模型</span>
+      </div>
+      <div class="preset-groups" id="presets"></div>
+      <label class="field-label" for="fname">方名（可选）</label>
+      <input class="namein" id="fname" placeholder="如：我的测试方">
+      <label class="field-label" for="ftext">方剂组成</label>
+      <textarea id="ftext" placeholder="粘贴方剂，如：党参15g，白术12g，茯苓15g，山药15g，酸枣仁15g…（支持「人参片15g，砂仁5g(后下)」写法）"></textarea>
+      <div class="actions">
+        <button class="btn" id="runBtn" type="button">跑分测试</button>
+        <button class="btn ghost" id="copyBtn" type="button">复制方剂文本</button>
+        <button class="btn ghost" id="clearBtn" type="button">清空</button>
+      </div>
     </div>
     <div class="result" id="result"></div>
     <div class="runs" id="runs"></div>
   </section>
 
   <section class="panel" id="panel-herbs">
+    <div class="taxo" aria-label="药材分类">
+      <div class="taxo-head">
+        <div>
+          <h2>药材分类</h2>
+          <p>详细参数药材按功效分成四组，点分类只看这一类；数字为该类味数。</p>
+        </div>
+        <div id="herbAll"></div>
+      </div>
+      <div class="cat-groups" id="herbGroups"></div>
+    </div>
     <div class="controls">
-      <input type="search" id="hq" placeholder="搜药名 / 别名 / 功效…" aria-label="搜索药材">
-      <select id="hcat" aria-label="药材分类"><option value="">全部分类</option></select>
+      <input type="search" id="hq" placeholder="搜药名 / 别名 / 功效 / 维度…" aria-label="搜索药材">
+      <button class="btn ghost" id="herbClear" type="button">清除筛选</button>
     </div>
     <p class="count" id="herbCount"></p>
     <div class="herbgrid" id="herbGrid"></div>
-    <div class="actions"><button class="btn ghost" id="herbMore">显示更多</button></div>
+    <div class="actions center"><button class="btn ghost" id="herbMore" type="button">显示更多</button></div>
   </section>
 
   <section class="panel" id="panel-modes">
-    <p class="note" id="modeNote">六种测试模式 = 六套维度权重。先在测试台跑一个方，这里会显示它在每种模式下的分。</p>
+    <div class="section-head">
+      <div>
+        <h2>测试模式</h2>
+        <p class="note" id="modeNote">六种模式 = 六套维度权重，已按打法分组。先在测试台跑一个方，这里会显示它在每种模式下的分。</p>
+      </div>
+      <span class="badge">6 套权重</span>
+    </div>
     <div class="modegrid" id="modeGrid"></div>
     <div class="card">
       <h3>模型怎么算（公开口径）</h3>
-      <ul class="note">
-        <li><b>十二维结构分</b>：健脾、补气、肝肾精血、安神、滋阴、温阳、化湿、清热、养菌、活血、行气、发散。每味药有 0–3 的维度权重，乘剂量因子后饱和映射到 0–100。</li>
-        <li><b>综合分</b>：健脾、肝肾精血、养菌权重最高，风险分直接扣分。活血/行气/发散只标记、不进综合分。</li>
-        <li><b>风险分</b>：毒性药、十八反/十九畏、超常用量、温阳过盛、滋腻碍胃、寒凉伤脾、味数过多都会加风险。</li>
-        <li><b>120方榜单分</b>：每日模拟快照（人体/小白鼠/风险三项），与组成的模型结构分口径不同；载入测试台可按组成重算。</li>
-        <li><b>主治/适合/不适合</b>：由组成结构推导（主导维度 + 寒热 + 毒性/过敏/流通强度），是模型概括，不是临床结论。</li>
+      <ul class="model-grid">
+        <li><b>十二维结构分</b><br>健脾、补气、肝肾精血、安神、滋阴、温阳、化湿、清热、养菌、活血、行气、发散。每味药有 0–3 的维度权重，乘剂量因子后饱和映射到 0–100。</li>
+        <li><b>综合分</b><br>健脾、肝肾精血、养菌权重最高，风险分直接扣分。活血 / 行气 / 发散只标记、不进综合分。</li>
+        <li><b>风险分</b><br>毒性药、十八反 / 十九畏、超常用量、温阳过盛、滋腻碍胃、寒凉伤脾、味数过多都会加风险。</li>
+        <li><b>120方榜单分</b><br>每日模拟快照（人体 / 小白鼠 / 风险三项），与组成的模型结构分口径不同；载入测试台可按组成重算。</li>
+        <li><b>主治 / 适合 / 不适合</b><br>由组成结构推导（主导维度 + 寒热 + 毒性 / 过敏 / 流通强度），是模型概括，不是临床结论。</li>
+        <li><b>分类口径</b><br>方剂按生成主题归类，药材按功效归类；分类只用于查找与对比，不代表疗效排序。</li>
       </ul>
     </div>
   </section>
 
   <footer>
-    <p>全部方剂与分数均为数学模型<b>测试数据（模拟）</b>，不是真实人体/动物试验结果，不是处方，<b>不可照方服用</b>；用药请咨询中医师。药材性味归经与常用量为中药学通行记载的概括。</p>
-    <p>访客统计：本页只做匿名计数（访问量、来源类别、设备/浏览器类别、板块点击、停留分桶），不记录姓名与输入内容，数据归站长私有访客后台查看。</p>
+    <p>全部方剂与分数均为数学模型<b>测试数据（模拟）</b>，不是真实人体 / 动物试验结果，不是处方，<b>不可照方服用</b>；用药请咨询中医师。药材性味归经与常用量为中药学通行记载的概括。</p>
   </footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -226,29 +476,32 @@ var sr=T.parseFormula(T.SHENRONG.text);
 var srA=T.analyze(sr.items),srP=T.formulaProfile(sr.items,srA);
 
 $("stats").innerHTML=
-  '<div class="stat"><b>120 方</b><span>模拟排行榜 · 快照 '+esc(T.SIM120_DATE)+'</span></div>'+
-  '<div class="stat"><b>'+rows[0].r.score.toFixed(1)+'</b><span>榜首综合分 · '+esc(rows[0].name)+'</span></div>'+
-  '<div class="stat"><b>'+T.HERBS.length+' 味</b><span>详细参数药材 + 11,495 名录</span></div>'+
-  '<div class="stat"><b>12 维</b><span>结构模型 · 六种测试模式</span></div>';
+  '<div class="stat"><small>方剂库</small><b>120 方</b><span>12 类模拟方 · '+esc(T.SIM120_DATE)+'</span></div>'+
+  '<div class="stat"><small>当前榜首</small><b>'+rows[0].r.score.toFixed(1)+'</b><span>'+esc(rows[0].name)+' · '+esc(rows[0].f.theme)+'</span></div>'+
+  '<div class="stat"><small>药材库</small><b>'+T.HERBS.length+' 味</b><span>参数药材 + 11,495 名录</span></div>'+
+  '<div class="stat"><small>结构模型</small><b>12 维</b><span>6 种模式 · 风险单列</span></div>';
 
 function riskCls(r){return r>=0.5?"risk-h":r>=0.2?"risk-m":"risk-l"}
 function riskTxt(r){return (r>=0.5?"高风险":r>=0.2?"中风险":"低风险")}
 function chips(items){return '<div class="chips">'+items.map(function(i){return '<span class="chip">'+esc(i.name)+' <b>'+i.dose+'g</b></span>'}).join("")+"</div>"}
 function profileHtml(p){
-  function ul(t,arr){return "<div><h3>"+t+"</h3><ul>"+arr.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}
-  return '<div class="cols3">'+ul("主治方向",p.treats)+ul("适合什么人",p.suitable)+ul("不合适什么人",p.unsuitable)+"</div>";
+  function ul(t,arr,cls){return '<div class="profile-box '+cls+'"><h3>'+t+"</h3><ul>"+arr.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}
+  return '<div class="cols3">'+ul("主治方向",p.treats,"treats")+ul("适合什么人",p.suitable,"suitable")+ul("不合适什么人",p.unsuitable,"unsuitable")+"</div>";
 }
 function detailHtml(name,theme,items,p,fangge,risk){
-  return '<div class="detail"><h3>方歌 · '+esc(name)+'</h3><p class="fangge">'+fangge.map(esc).join("<br>")+"</p>"+
-   "<h3>配方组成（"+items.length+" 味 · 共 "+items.reduce(function(s,i){return s+i.dose},0).toFixed(0)+"g）</h3>"+chips(items)+
-   "<h3>结构画像</h3>"+profileHtml(p)+
+  return '<div class="detail"><h3><span class="step">01</span>方歌 · '+esc(name)+'</h3><p class="fangge">'+fangge.map(esc).join("<br>")+"</p>"+
+   '<h3><span class="step">02</span>配方组成（'+items.length+" 味 · 共 "+items.reduce(function(s,i){return s+i.dose},0).toFixed(0)+"g）</h3>"+chips(items)+
+   '<h3><span class="step">03</span>结构画像</h3>'+profileHtml(p)+
    '<div class="actions"><button class="btn" data-load="'+esc(name)+'" data-text="'+esc(items.map(function(i){return i.name+i.dose+"g"}).join("，"))+'">载入测试台跑分</button>'+
    '<button class="btn ghost" data-copy="'+esc(name+"："+items.map(function(i){return i.name+i.dose+"g"}).join("，"))+'">复制组成</button></div></div>';
 }
 
 /* 参茸大补汤置顶 */
-$("pin").innerHTML='<h2>参茸大补汤 <span class="badge">置顶 · 原21味方</span></h2>'+
- '<p class="src">模型结构分 '+srA.overall.toFixed(1)+' · 风险 '+srA.risk.toFixed(2)+' '+riskTxt(srA.risk)+' · '+esc(srP.pattern)+' · 主治方向：'+esc(srP.treats[0]||"")+'</p>'+
+$("pin").innerHTML='<div class="pin-top"><h2>参茸大补汤</h2><span class="badge">置顶方 · 脾肾双补</span></div>'+
+ '<div class="metric-tags"><span class="metric-tag">模型结构分 <b>'+srA.overall.toFixed(1)+'</b></span>'+
+ '<span class="metric-tag">风险 <b class="'+riskCls(srA.risk)+'">'+srA.risk.toFixed(2)+' '+riskTxt(srA.risk)+'</b></span>'+
+ '<span class="metric-tag">结构 <b>'+esc(srP.pattern)+'</b></span></div>'+
+ '<p class="treat"><b>主治方向：</b>'+esc(srP.treats[0]||"")+'</p>'+
  '<div class="actions"><button class="btn ghost" id="pinToggle">展开方歌与组成</button></div><div id="pinDetail"></div>';
 $("pinToggle").onclick=function(){
   var d=$("pinDetail");
@@ -258,10 +511,46 @@ $("pinToggle").onclick=function(){
   this.textContent="收起";bindDetail(d);
 };
 
-/* ---------- 榜单 ---------- */
+/* ---------- 榜单分类与渲染 ---------- */
+var THEME_GROUPS=[
+  {label:"补益调养",desc:"精血 · 阴阳 · 气力",themes:["阴阳平补","肝肾精血","精气神同补","补气升阳","滋阴润养","温阳补肾"]},
+  {label:"脾胃菌群",desc:"运化 · 化湿 · 养菌",themes:["健脾养菌","健脾化湿"]},
+  {label:"安神清热",desc:"睡眠心神 · 热象",themes:["安神养心","清热解毒"]},
+  {label:"流通解表",desc:"活血行气 · 发散",themes:["活血行气","发散解表"]}
+];
+var activeTheme="",rankLimit=36;
+function themeStats(theme){
+  var list=theme?rows.filter(function(x){return x.f.theme===theme}):rows;
+  var avg=list.reduce(function(sum,x){return sum+x.r.score},0)/(list.length||1);
+  var low=list.filter(function(x){return x.r.risk<0.2}).length;
+  return {count:list.length,avg:avg,low:low};
+}
+function catChip(theme,label,meta,count,all){
+  return '<button type="button" class="cat-chip'+(all?" all":"")+(activeTheme===theme?" on":"")+'" data-theme="'+esc(theme)+'" aria-pressed="'+(activeTheme===theme)+'">'+
+    '<span><span class="cat-name">'+esc(label)+'</span><span class="cat-meta">'+esc(meta)+'</span></span>'+
+    '<span class="cat-count">'+count+'</span></button>';
+}
+function renderThemeCats(){
+  var all=themeStats("");
+  $("themeAll").innerHTML=catChip("","全部方剂","均分"+all.avg.toFixed(1)+" · 低风险"+all.low,all.count,true);
+  $("themeGroups").innerHTML=THEME_GROUPS.map(function(g){
+    return '<div class="cat-group"><div class="cat-group-head"><b>'+esc(g.label)+'</b><span>'+esc(g.desc)+'</span></div><div class="cat-chips">'+
+      g.themes.map(function(theme){
+        var st=themeStats(theme);
+        return catChip(theme,theme,"均分"+st.avg.toFixed(1)+" · 低风险"+st.low,st.count,false);
+      }).join("")+"</div></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"),function(b){
+    b.onclick=function(){
+      activeTheme=b.dataset.theme;rankLimit=36;
+      renderThemeCats();renderRank();
+    };
+  });
+}
 function renderRank(){
   var q=$("q").value.trim().toLowerCase(),sort=$("sort").value,rf=$("riskf").value;
   var list=rows.filter(function(x){
+    if(activeTheme&&x.f.theme!==activeTheme)return false;
     if(q&&x.search.indexOf(q)<0)return false;
     if(rf==="l"&&x.r.risk>=0.2)return false;
     if(rf==="m"&&(x.r.risk<0.2||x.r.risk>=0.5))return false;
@@ -272,20 +561,25 @@ function renderRank(){
     risk:function(x){return x.r.risk},delta:function(x){return -x.r.delta},
     eff:function(x){return -(x.r.score/(0.15+x.r.risk))}}[sort];
   list.sort(function(a,b){return key(a)-key(b)});
-  $("rankCount").textContent="显示 "+list.length+" / 120 方 · 点开看方歌、组成与适合人群";
-  $("rankList").innerHTML=list.length?list.map(function(x){
+  var shown=list.slice(0,rankLimit);
+  $("rankCount").innerHTML="当前分类 <b>"+esc(activeTheme||"全部方剂")+"</b> · 显示 "+shown.length+" / "+list.length+" 方（全榜 120 方）· 点开看方歌、组成与适合人群";
+  $("rankMore").style.display=list.length>shown.length?"":"none";
+  $("rankMore").textContent="继续显示（还剩 "+(list.length-shown.length)+" 方）";
+  $("rankAll").style.display=list.length>shown.length?"":"none";
+  $("rankList").innerHTML=shown.length?shown.map(function(x){
     var r=x.r,d=r.delta;
     return '<article class="row" data-id="'+r.id+'"><button class="rowhead" aria-expanded="false">'+
      '<span class="rank'+(r.rank<=3?" top3":"")+'">'+r.rank+"</span>"+
-     '<span class="rmain"><span class="rname">'+esc(x.name)+'<span class="no">模拟方'+r.id+" · "+esc(x.f.theme)+"</span>"+
+     '<span class="rmain"><span class="rname">'+esc(x.name)+
      '<span class="delta '+(d>=0?"up":"dn")+'">'+(d>=0?"▲ +":"▼ ")+d.toFixed(1)+"</span></span>"+
-     '<span class="rmeta" style="display:block">人体 '+r.human.toFixed(1)+" · 小白鼠 "+r.mouse.toFixed(1)+
-     ' · <span class="'+riskCls(r.risk)+'">风险 '+r.risk.toFixed(2)+" "+riskTxt(r.risk)+"</span> · "+x.f.items.length+"味</span>"+
+     '<span class="tags"><span class="tag theme">'+esc(x.f.theme)+'</span><span class="tag">模拟方'+r.id+'</span><span class="tag">'+x.f.items.length+'味</span>'+
+     '<span class="tag '+riskCls(r.risk)+'">风险 '+r.risk.toFixed(2)+" "+riskTxt(r.risk)+"</span></span>"+
+     '<span class="rmeta" style="display:block">人体模型 '+r.human.toFixed(1)+" · 小白鼠模型 "+r.mouse.toFixed(1)+"</span>"+
      '<span class="rtreat" style="display:block">主治方向：'+esc(x.p.treats[0]||"")+"</span>"+
      '<span class="bar" style="display:block"><i style="width:'+Math.min(100,r.score)+'%"></i></span></span>'+
-     '<span class="rscore"><b>'+r.score.toFixed(1)+"</b><span>综合 ▾</span></span></button>"+
+     '<span class="rscore"><b>'+r.score.toFixed(1)+"</b><span>综合分 ▾</span></span></button>"+
      '<div class="slot"></div></article>';
-  }).join(""):'<p class="empty">没找到符合的方，换个关键词试试。</p>';
+  }).join(""):'<p class="empty">没找到符合的方，换个分类或关键词试试。</p>';
   Array.prototype.forEach.call($("rankList").querySelectorAll(".row"),function(el){
     var head=el.querySelector(".rowhead"),slot=el.querySelector(".slot");
     head.onclick=function(){
@@ -299,7 +593,14 @@ function renderRank(){
     };
   });
 }
-["q","sort","riskf"].forEach(function(id){$(id).addEventListener("input",renderRank)});
+["q","sort","riskf"].forEach(function(id){$(id).addEventListener("input",function(){rankLimit=36;renderRank()})});
+$("rankMore").onclick=function(){rankLimit+=36;renderRank()};
+$("rankAll").onclick=function(){rankLimit=120;renderRank()};
+$("rankClear").onclick=function(){
+  activeTheme="";rankLimit=36;$("q").value="";$("sort").value="score";$("riskf").value="";
+  renderThemeCats();renderRank();
+};
+renderThemeCats();
 renderRank();
 
 function bindDetail(root){
@@ -324,20 +625,48 @@ function fallbackCopy(s){
 /* ---------- Tabs ---------- */
 function showTab(name){
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
-    b.classList.toggle("on",b.dataset.tab===name)});
+    b.classList.toggle("on",b.dataset.tab===name);b.setAttribute("aria-selected",b.dataset.tab===name)});
   Array.prototype.forEach.call(document.querySelectorAll(".panel"),function(p){
     p.classList.toggle("on",p.id==="panel-"+name)});
   hit("mod-"+name);
 }
 Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
-  b.onclick=function(){showTab(b.dataset.tab)};
+  b.onclick=function(){
+    showTab(b.dataset.tab);
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
 });
 
 /* ---------- 测试台 ---------- */
-$("presets").innerHTML=T.PRESETS.map(function(p,i){
-  return '<button data-i="'+i+'" title="'+esc(p.source)+'">'+esc(p.name)+"</button>"}).join("");
-Array.prototype.forEach.call($("presets").querySelectorAll("button"),function(b){
-  b.onclick=function(){var p=T.PRESETS[Number(b.dataset.i)];loadBench(p.name,p.text)};
+var PRESET_GROUPS=[
+  {label:"健脾安神",desc:"脾胃底盘与睡眠心神",names:["温和健脾安神平补方","四君子汤","归脾汤","健脾养菌食疗粥"]},
+  {label:"肝肾精血",desc:"精血、阴液与温阳平衡",names:["参茸大补汤","六味地黄汤","二至丸"]},
+  {label:"流通解表",desc:"活血行气与发散方向",names:["血府逐瘀汤","麻黄汤"]}
+];
+var PRESET_DESC={
+  "温和健脾安神平补方":"健脾安神 · 温和版",
+  "参茸大补汤":"脾肾双补 · 重点方",
+  "四君子汤":"经典方 · 健脾益气",
+  "归脾汤":"经典方 · 心脾两虚",
+  "六味地黄汤":"经典方 · 滋补肝肾",
+  "二至丸":"经典方 · 平补肝肾阴",
+  "血府逐瘀汤":"经典方 · 活血行气",
+  "麻黄汤":"经典方 · 发散解表",
+  "健脾养菌食疗粥":"药食同源 · 日常版"
+};
+$("presets").innerHTML=PRESET_GROUPS.map(function(g){
+  return '<div class="preset-group"><h3>'+esc(g.label)+'</h3><p>'+esc(g.desc)+'</p><div class="preset-list">'+
+    g.names.map(function(name){
+      var p=T.PRESETS.filter(function(x){return x.name===name})[0];
+      if(!p)return "";
+      return '<button type="button" data-preset="'+esc(p.name)+'"><b>'+esc(p.name)+'</b><span>'+esc(PRESET_DESC[p.name]||"预设方")+'</span></button>';
+    }).join("")+"</div></div>";
+}).join("");
+Array.prototype.forEach.call($("presets").querySelectorAll("[data-preset]"),function(b){
+  b.onclick=function(){
+    var p=T.PRESETS.filter(function(x){return x.name===b.dataset.preset})[0];
+    if(p)loadBench(p.name,p.text);
+  };
 });
 function loadBench(name,text){
   $("fname").value=name;$("ftext").value=text;showTab("bench");runBench();
@@ -355,17 +684,21 @@ function runBench(){
   var dims=T.DIMS.slice().sort(function(x,y){return a.dims[y.key]-a.dims[x.key]});
   var proj=T.projectJingQiShen(a,{jing:55,qi:55,shen:55}),last=proj[proj.length-1];
   $("result").innerHTML=
+   '<div class="result-head"><div><small>测试结果</small><h2>'+esc(name)+'</h2><p>'+esc(p.pattern)+" · "+tempTxt(a.tempIndex)+" · "+a.count+" 味 · 共 "+a.totalDose.toFixed(0)+'g</p></div>'+
+   '<div class="dom-tags"><span>主导维度</span>'+dims.slice(0,3).map(function(d){
+     return '<span class="tag theme">'+esc(d.label)+" "+a.dims[d.key].toFixed(0)+"</span>";
+   }).join("")+"</div></div>"+
    '<div class="scoregrid">'+
    '<div class="big"><b>'+a.overall.toFixed(1)+"</b><span>综合结构分</span></div>"+
    '<div class="big"><b class="'+riskCls(a.risk)+'">'+a.risk.toFixed(2)+"</b><span>风险分 · "+riskTxt(a.risk)+"</span></div>"+
    '<div class="big"><b>'+a.count+" 味</b><span>共 "+a.totalDose.toFixed(0)+"g</span></div>"+
    '<div class="big"><b style="font-size:22px;padding-top:6px">'+tempTxt(a.tempIndex)+"</b><span>寒热指数 "+a.tempIndex.toFixed(2)+"</span></div></div>"+
-   '<div class="card"><h3>'+esc(name)+" · "+esc(p.pattern)+"</h3>"+chips(items)+
+   '<div class="card"><h3>组成与人群画像</h3>'+chips(items)+
    (parsed.unknown.length?'<p class="note">未识别药味（未计入）：'+esc(parsed.unknown.join("、"))+"</p>":"")+
-   "<h3 style='margin-top:14px'>主治 / 适合 / 不合适</h3>"+profileHtml(p)+"</div>"+
-   '<div class="card"><h3>十二维结构分</h3>'+dims.map(function(d){
-     return '<div class="dimrow"><span>'+d.label+'</span><span class="bar"><i style="width:'+a.dims[d.key]+'%"></i></span><span class="v">'+a.dims[d.key].toFixed(0)+"</span></div>"}).join("")+
-   '<p class="note">流通分（活血/行气/发散均值，不进综合分）：'+a.flow.toFixed(1)+"</p></div>"+
+   "<h3 style='margin-top:16px'>主治 / 适合 / 不合适</h3>"+profileHtml(p)+"</div>"+
+   '<div class="card"><h3>十二维结构分 · 按强度排序</h3>'+dims.map(function(d,i){
+     return '<div class="dimrow"><span class="dim-no">'+String(i+1).padStart(2,"0")+'</span><span>'+d.label+'</span><span class="bar"><i style="width:'+a.dims[d.key]+'%"></i></span><span class="v">'+a.dims[d.key].toFixed(0)+"</span></div>"}).join("")+
+   '<p class="note">流通分（活血 / 行气 / 发散均值，不进综合分）：'+a.flow.toFixed(1)+"</p></div>"+
    '<div class="card"><h3>菌群友好度（模拟）</h3><div class="gut">'+
    [["短链脂肪酸",a.gut.scfa],["肠屏障",a.gut.barrier],["丁酸盐",a.gut.butyrate],["双歧杆菌友好",a.gut.bifido]].map(function(g){
      return '<div class="big"><b>'+g[1]+"</b><span>"+g[0]+"</span></div>"}).join("")+"</div></div>"+
@@ -392,30 +725,65 @@ $("copyBtn").onclick=function(){
   copyText(($("fname").value.trim()?$("fname").value.trim()+"：":"")+t);
 };
 
-/* ---------- 药材库 ---------- */
-var hcat=$("hcat");
-T.CATEGORIES.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;hcat.appendChild(o)});
-var herbLimit=60;
+/* ---------- 药材库分类与渲染 ---------- */
+var HERB_GROUPS=[
+  {label:"补益安神",desc:"补气 · 精血 · 睡眠",cats:["补气健脾","肝肾精血","安神"]},
+  {label:"脾胃湿热",desc:"化湿 · 清热 · 消食",cats:["化湿理气","清热","消食收涩"]},
+  {label:"温阳流通",desc:"温里 · 活血 · 行气 · 解表",cats:["温阳温里","利水活血","活血化瘀","行气破气","发散解表"]},
+  {label:"痰咳平肝",desc:"化痰止咳 · 平肝息风",cats:["化痰止咳","平肝息风"]}
+];
+var activeHerbCat="",herbLimit=60;
+function herbCatCount(cat){
+  return cat?T.HERBS.filter(function(h){return h.cat===cat}).length:T.HERBS.length;
+}
+function herbChip(cat,label,all){
+  return '<button type="button" class="cat-chip'+(all?" all":"")+(activeHerbCat===cat?" on":"")+'" data-herb-cat="'+esc(cat)+'" aria-pressed="'+(activeHerbCat===cat)+'">'+
+    '<span><span class="cat-name">'+esc(label)+'</span><span class="cat-meta">'+(all?"全部详细参数药材":"功效分类")+'</span></span>'+
+    '<span class="cat-count">'+herbCatCount(cat)+'</span></button>';
+}
+function renderHerbCats(){
+  $("herbAll").innerHTML=herbChip("","全部药材",true);
+  $("herbGroups").innerHTML=HERB_GROUPS.map(function(g){
+    return '<div class="cat-group"><div class="cat-group-head"><b>'+esc(g.label)+'</b><span>'+esc(g.desc)+'</span></div><div class="cat-chips">'+
+      g.cats.map(function(cat){return herbChip(cat,cat,false)}).join("")+"</div></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-herb-cat]"),function(b){
+    b.onclick=function(){
+      activeHerbCat=b.dataset.herbCat;herbLimit=60;
+      renderHerbCats();renderHerbs();
+    };
+  });
+}
 function herbDims(h){
   return Object.keys(h.s).sort(function(a,b){return h.s[b]-h.s[a]}).slice(0,3).map(function(k){
     var d=T.DIMS.filter(function(x){return x.key===k})[0];return d?d.label+" "+h.s[k]:""}).join(" · ");
 }
+function herbDimTags(h){
+  return Object.keys(h.s).sort(function(a,b){return h.s[b]-h.s[a]}).slice(0,3).map(function(k){
+    var d=T.DIMS.filter(function(x){return x.key===k})[0];
+    return d?'<span class="tag">'+esc(d.label)+" <b>"+h.s[k]+"</b></span>":"";
+  }).join("");
+}
 function renderHerbs(){
-  var q=$("hq").value.trim().toLowerCase(),cat=hcat.value;
+  var q=$("hq").value.trim().toLowerCase(),cat=activeHerbCat;
   var list=T.HERBS.filter(function(h){
     if(cat&&h.cat!==cat)return false;
     if(!q)return true;
     return (h.name+" "+(h.alias||[]).join(" ")+" "+h.cat+" "+herbDims(h)).toLowerCase().indexOf(q)>=0;
   });
-  $("herbCount").textContent="详细参数药材 "+list.length+" / "+T.HERBS.length+" 味（另有 11,495 种名录药，粘贴到测试台可识别）";
+  $("herbCount").innerHTML="当前分类 <b>"+esc(cat||"全部药材")+"</b> · 显示 "+Math.min(herbLimit,list.length)+" / "+list.length+" 味（详细参数共 "+T.HERBS.length+" 味，另有 11,495 种名录药可在测试台识别）";
   $("herbGrid").innerHTML=list.slice(0,herbLimit).map(function(h){
-    return '<article class="herb"><h3>'+esc(h.name)+'<span class="cat">'+esc(h.cat)+"</span></h3>"+
-     "<p>性"+T.tempLabel(h.temp)+" · 味"+esc(h.flavor)+" · 归"+esc(h.meridian)+"经 · 常用量 "+h.dose[0]+"–"+h.dose[1]+"g</p>"+
-     (herbDims(h)?"<p>维度："+esc(herbDims(h))+"</p>":"")+
+    return '<article class="herb"><div class="herb-top"><h3>'+esc(h.name)+'</h3><span class="cat">'+esc(h.cat)+"</span></div>"+
+     '<div class="herb-meta"><div><small>性味</small><b>性'+T.tempLabel(h.temp)+" · 味"+esc(h.flavor)+'</b></div>'+
+     '<div><small>归经</small><b>'+esc(h.meridian)+'经</b></div>'+
+     '<div><small>常用量</small><b>'+h.dose[0]+"–"+h.dose[1]+'g</b></div>'+
+     '<div><small>分类</small><b>'+esc(h.cat)+'</b></div></div>'+
+     (herbDimTags(h)?'<div class="tags">'+herbDimTags(h)+"</div>":"")+
      (h.warn?'<p class="risk-h">'+esc(h.warn)+"</p>":"")+
      '<button class="add" data-herb="'+esc(h.name)+'" data-dose="'+Math.round((h.dose[0]+h.dose[1])/2)+'">+ 加入测试台</button></article>';
-  }).join("")||'<p class="empty">没找到这味药。</p>';
+  }).join("")||'<p class="empty">没找到这味药，换个分类或关键词试试。</p>';
   $("herbMore").style.display=list.length>herbLimit?"":"none";
+  $("herbMore").textContent="显示更多（还剩 "+(list.length-herbLimit)+" 味）";
   Array.prototype.forEach.call($("herbGrid").querySelectorAll("[data-herb]"),function(b){
     b.onclick=function(){
       var cur=$("ftext").value.trim();
@@ -425,47 +793,58 @@ function renderHerbs(){
   });
 }
 $("hq").addEventListener("input",function(){herbLimit=60;renderHerbs()});
-hcat.addEventListener("input",function(){herbLimit=60;renderHerbs()});
+$("herbClear").onclick=function(){
+  activeHerbCat="";herbLimit=60;$("hq").value="";
+  renderHerbCats();renderHerbs();
+};
 $("herbMore").onclick=function(){herbLimit+=60;renderHerbs()};
+renderHerbCats();
 renderHerbs();
 
 /* ---------- 模式 ---------- */
 function renderModes(){
-  $("modeGrid").innerHTML=T.MODES.map(function(m){
-    var s=lastAnalysis?lastAnalysis.a.modes[m.key]:null;
-    return '<article class="mode">'+(s!==null&&s!==undefined?'<span class="ms">'+s.toFixed(1)+"</span>":"")+
-     "<h3>"+esc(m.label)+"</h3><p>"+esc(m.desc)+"</p>"+
-     '<p style="margin-top:8px">'+Object.keys(m.weights).map(function(k){
-       var d=T.DIMS.filter(function(x){return x.key===k})[0];
-       return (d?d.label:k)+" "+Math.round(m.weights[k]*100)+"%"}).join(" · ")+"</p></article>";
-  }).join("");
-  if(lastAnalysis)$("modeNote").textContent="当前方剂「"+lastAnalysis.name+"」在六种模式下的分（权重见卡片下方）：";
+  var meta={
+    yangjun:{group:"稳健底盘",tag:"养菌底盘"},
+    jianpihuashi:{group:"稳健底盘",tag:"脾胃底盘"},
+    anshen:{group:"稳健底盘",tag:"睡眠优先"},
+    pingbu:{group:"平衡调理",tag:"阴阳平衡"},
+    kuaiqi:{group:"强力方向",tag:"快速补气"},
+    huoxuexingqi:{group:"强力方向",tag:"流通测试"}
+  };
+  var groupDesc={
+    "稳健底盘":"先把脾胃、菌群与睡眠地基打稳",
+    "平衡调理":"阴阳与寒热同时兼顾",
+    "强力方向":"力道更集中，风险提示更重要"
+  };
+  var order=["yangjun","jianpihuashi","anshen","pingbu","kuaiqi","huoxuexingqi"];
+  var modes=order.map(function(k){return T.MODES.filter(function(m){return m.key===k})[0]}).filter(Boolean);
+  var html="",lastGroup="";
+  modes.forEach(function(m){
+    var info=meta[m.key]||{group:"其他模式",tag:"模式"};
+    if(info.group!==lastGroup){
+      lastGroup=info.group;
+      html+='<div class="mode-group-title"><b>'+esc(info.group)+'</b><span>'+esc(groupDesc[info.group]||"")+"</span></div>";
+    }
+    var score=lastAnalysis?lastAnalysis.a.modes[m.key]:null;
+    var maxW=Math.max.apply(null,Object.keys(m.weights).map(function(k){return m.weights[k]}));
+    html+='<article class="mode"><div class="mode-top"><div><h3>'+esc(m.label)+'</h3><span class="mode-tag">'+esc(info.tag)+"</span></div>"+
+      (score!==null&&score!==undefined?'<div class="ms">'+score.toFixed(1)+"<small>当前方剂分</small></div>":"")+"</div>"+
+      "<p>"+esc(m.desc)+"</p>"+
+      '<div class="weight-list">'+Object.keys(m.weights).sort(function(a,b){return m.weights[b]-m.weights[a]}).map(function(k){
+        var d=T.DIMS.filter(function(x){return x.key===k})[0];
+        var pct=Math.round(m.weights[k]*100);
+        return '<div class="weight-row"><span>'+esc(d?d.label:k)+'</span><span class="bar"><i style="width:'+Math.round(m.weights[k]/maxW*100)+'%"></i></span><span class="wv">'+pct+"%</span></div>";
+      }).join("")+"</div></article>";
+  });
+  $("modeGrid").innerHTML=html;
+  if(lastAnalysis)$("modeNote").textContent="当前方剂「"+lastAnalysis.name+"」在六种模式下的分，已按打法分组，权重见每张卡片：";
 }
+
 renderModes();
 
-/* ---------- 访客匿名计数（归私有访客后台） ----------
-   与抗衰老网页版同一套 key 口径，独立命名空间 tcm-test-kimi，
-   私有后台按此命名空间读取 visits、day-日期、src-、dev-、br-、mod-、dwell- 等 key。
-   只记类别计数，不记姓名、输入内容与 IP。 */
-var NS="tcm-test-kimi";
-function hit(key){
-  try{fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+key,{keepalive:true}).catch(function(){})}catch(e){}
-}
-(function(){
-  var now=new Date(),day=now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0");
-  hit("visits");hit("day-"+day);
-  var ref=document.referrer||"",ua=navigator.userAgent;
-  hit(/MicroMessenger/i.test(ua)?"src-wechat":/douyin|aweme/i.test(ref+ua)?"src-douyin":
-      /google|bing|baidu|sogou/i.test(ref)?"src-search":ref?"src-other":"src-direct");
-  hit(/iPad|Tablet/i.test(ua)?"dev-tablet":/Mobi|Android|iPhone/i.test(ua)?"dev-mobile":"dev-desktop");
-  hit(/MicroMessenger/i.test(ua)?"br-wechat":/Edg\//i.test(ua)?"br-edge":
-      /Chrome/i.test(ua)?"br-chrome":/Safari/i.test(ua)?"br-safari":"br-other");
-  var start=Date.now(),sent=false;
-  function dwell(){if(sent)return;sent=true;var s=(Date.now()-start)/1000;
-    hit(s<30?"dwell-0-30":s<120?"dwell-30-120":s<300?"dwell-120-300":"dwell-300p")}
-  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")dwell()});
-  window.addEventListener("pagehide",dwell);
-})();
+/* 静态页不向第三方发送访客数据。真正的私有访客统计需要带鉴权的服务端后端，
+   因此这里保留空的 hit() 兼容内部调用，不记录访问、设备、浏览器或停留数据。 */
+function hit(){}
 })();
 </script>
 </body>
